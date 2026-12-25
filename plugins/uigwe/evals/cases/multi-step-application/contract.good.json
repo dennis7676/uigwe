@@ -1,0 +1,2829 @@
+{
+  "contract_format": "uigwe-contract/0.3",
+  "meta": {
+    "generated_at": "2026-12-02T12:00:00+09:00",
+    "run_id": "eval-authoring"
+  },
+  "version": {
+    "number": 3,
+    "previous_hash": "sha256:4f50a72701566b036c28e1ec5ca684f1cd4db6932575211659c8121e2e536941",
+    "changes": [
+      "Added a summary to every picture."
+    ]
+  },
+  "project": {
+    "name": "Community garden plot application",
+    "summary": "An online application that replaces the paper form for renting a garden plot."
+  },
+  "sources": [
+    {
+      "id": "SRC-1",
+      "path": "prd.md",
+      "kind": "prd"
+    },
+    {
+      "id": "SRC-2",
+      "path": "answers.md",
+      "kind": "answers"
+    }
+  ],
+  "excerpts": [
+    {
+      "id": "EX-1",
+      "source": "SRC-1",
+      "location": {
+        "line": 5,
+        "column": 92
+      },
+      "quote": "We want an online application that takes people through a few short screens."
+    },
+    {
+      "id": "EX-2",
+      "source": "SRC-1",
+      "location": {
+        "line": 9,
+        "column": 3
+      },
+      "quote": "Applicants: residents who want a plot."
+    },
+    {
+      "id": "EX-3",
+      "source": "SRC-1",
+      "location": {
+        "line": 9,
+        "column": 42
+      },
+      "quote": "Many apply from a phone."
+    },
+    {
+      "id": "EX-4",
+      "source": "SRC-1",
+      "location": {
+        "line": 10,
+        "column": 3
+      },
+      "quote": "Coordinators: volunteers who review applications and run the lottery."
+    },
+    {
+      "id": "EX-5",
+      "source": "SRC-1",
+      "location": {
+        "line": 14,
+        "column": 4
+      },
+      "quote": "Eligibility: the applicant confirms they live in the service area."
+    },
+    {
+      "id": "EX-6",
+      "source": "SRC-1",
+      "location": {
+        "line": 15,
+        "column": 4
+      },
+      "quote": "Details: name, phone number, and email."
+    },
+    {
+      "id": "EX-7",
+      "source": "SRC-1",
+      "location": {
+        "line": 16,
+        "column": 4
+      },
+      "quote": "Preference: the applicant picks a plot size, small or large."
+    },
+    {
+      "id": "EX-8",
+      "source": "SRC-1",
+      "location": {
+        "line": 17,
+        "column": 4
+      },
+      "quote": "Review: the applicant checks the answers and submits."
+    },
+    {
+      "id": "EX-9",
+      "source": "SRC-1",
+      "location": {
+        "line": 18,
+        "column": 4
+      },
+      "quote": "Status: after submitting, the applicant sees whether the application is received, in the lottery, or accepted."
+    },
+    {
+      "id": "EX-10",
+      "source": "SRC-1",
+      "location": {
+        "line": 22,
+        "column": 3
+      },
+      "quote": "Applicants can edit their application at any time before the lottery."
+    },
+    {
+      "id": "EX-11",
+      "source": "SRC-1",
+      "location": {
+        "line": 23,
+        "column": 3
+      },
+      "quote": "Each household may submit one application."
+    },
+    {
+      "id": "EX-12",
+      "source": "SRC-1",
+      "location": {
+        "line": 24,
+        "column": 3
+      },
+      "quote": "The whole application should take under 5 minutes."
+    },
+    {
+      "id": "EX-13",
+      "source": "SRC-1",
+      "location": {
+        "line": 25,
+        "column": 3
+      },
+      "quote": "Coordinators can see all applications and export them as a spreadsheet."
+    },
+    {
+      "id": "EX-14",
+      "source": "SRC-2",
+      "location": {
+        "line": 5,
+        "column": 1
+      },
+      "quote": "Once submitted, the application cannot be changed."
+    },
+    {
+      "id": "EX-15",
+      "source": "SRC-2",
+      "location": {
+        "line": 5,
+        "column": 52
+      },
+      "quote": "If something is wrong, the applicant must contact a coordinator."
+    },
+    {
+      "id": "EX-16",
+      "source": "SRC-2",
+      "location": {
+        "line": 9,
+        "column": 1
+      },
+      "quote": "Do not let them continue."
+    },
+    {
+      "id": "EX-17",
+      "source": "SRC-2",
+      "location": {
+        "line": 9,
+        "column": 27
+      },
+      "quote": "Show the nearest other garden instead, but only if we have one on file."
+    },
+    {
+      "id": "EX-18",
+      "source": "SRC-2",
+      "location": {
+        "line": 13,
+        "column": 1
+      },
+      "quote": "I guessed it."
+    },
+    {
+      "id": "EX-19",
+      "source": "SRC-2",
+      "location": {
+        "line": 13,
+        "column": 15
+      },
+      "quote": "It is not measured."
+    },
+    {
+      "id": "EX-20",
+      "source": "SRC-2",
+      "location": {
+        "line": 17,
+        "column": 1
+      },
+      "quote": "No account."
+    },
+    {
+      "id": "EX-21",
+      "source": "SRC-2",
+      "location": {
+        "line": 17,
+        "column": 13
+      },
+      "quote": "If they want to check status later, send them a link by email."
+    },
+    {
+      "id": "EX-22",
+      "source": "SRC-2",
+      "location": {
+        "line": 7,
+        "column": 5
+      },
+      "quote": "Q2. What happens if the applicant does not live in the service area?"
+    },
+    {
+      "id": "EX-23",
+      "source": "SRC-2",
+      "location": {
+        "line": 11,
+        "column": 5
+      },
+      "quote": "Q3. Where did the 5 minute target come from?"
+    },
+    {
+      "id": "EX-24",
+      "source": "SRC-2",
+      "location": {
+        "line": 3,
+        "column": 5
+      },
+      "quote": "Q1. Can an applicant change the application after submitting?"
+    },
+    {
+      "id": "EX-25",
+      "source": "SRC-2",
+      "location": {
+        "line": 15,
+        "column": 5
+      },
+      "quote": "Q4. Should applicants need an account?"
+    }
+  ],
+  "user_types": [
+    {
+      "id": "UT-1",
+      "name": "Applicant on a phone",
+      "description": "A resident who applies from a phone. The PRD says many applicants do.",
+      "excerpts": [
+        "EX-2",
+        "EX-3"
+      ]
+    },
+    {
+      "id": "UT-2",
+      "name": "Applicant on a computer",
+      "description": "A resident who applies from a computer. Implied because the PRD says many, not all, apply from a phone.",
+      "excerpts": [
+        "EX-2",
+        "EX-3"
+      ]
+    },
+    {
+      "id": "UT-3",
+      "name": "Coordinator",
+      "description": "A volunteer who reviews applications and runs the lottery.",
+      "excerpts": [
+        "EX-4"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "priority": "must",
+      "status": "active",
+      "statement": "The application is split into these screens in order: eligibility, details, plot preference, review and submit, status.",
+      "interpretation": "The PRD lists the screens as a numbered flow.",
+      "excerpts": [
+        "EX-1",
+        "EX-5",
+        "EX-6",
+        "EX-7",
+        "EX-8",
+        "EX-9"
+      ],
+      "user_types": [
+        "UT-1",
+        "UT-2"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "priority": "must",
+      "status": "active",
+      "statement": "An applicant who does not live in the service area cannot continue, and sees the nearest other garden only if one is on file.",
+      "interpretation": "The eligibility screen is a hard stop; the alternative garden is conditional.",
+      "excerpts": [
+        "EX-5",
+        "EX-16",
+        "EX-17",
+        "EX-22"
+      ],
+      "user_types": [
+        "UT-1",
+        "UT-2"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "priority": "must",
+      "status": "active",
+      "statement": "The details screen collects name, phone number, and email.",
+      "interpretation": "Exactly these three fields are named.",
+      "excerpts": [
+        "EX-6"
+      ],
+      "user_types": [
+        "UT-1",
+        "UT-2"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "priority": "must",
+      "status": "active",
+      "statement": "The applicant picks a plot size: small or large.",
+      "interpretation": "Two sizes only.",
+      "excerpts": [
+        "EX-7"
+      ],
+      "user_types": [
+        "UT-1",
+        "UT-2"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "priority": "must",
+      "status": "active",
+      "statement": "After submitting, the applicant sees whether the application is received, in the lottery, or accepted.",
+      "interpretation": "Three status values are named.",
+      "excerpts": [
+        "EX-9"
+      ],
+      "user_types": [
+        "UT-1",
+        "UT-2"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "priority": "must",
+      "status": "active",
+      "statement": "Applicants can edit their application at any time before the lottery.",
+      "interpretation": "Edits after submit are allowed until the lottery.",
+      "excerpts": [
+        "EX-10"
+      ],
+      "user_types": [
+        "UT-1",
+        "UT-2"
+      ],
+      "asserts": [
+        {
+          "key": "application.edit_after_submit",
+          "value": "allowed_until_lottery"
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "priority": "must",
+      "status": "active",
+      "statement": "Once submitted, the application cannot be changed; to fix a mistake the applicant contacts a coordinator.",
+      "interpretation": "The later answer forbids edits after submit.",
+      "excerpts": [
+        "EX-14",
+        "EX-15",
+        "EX-24"
+      ],
+      "user_types": [
+        "UT-1",
+        "UT-2"
+      ],
+      "asserts": [
+        {
+          "key": "application.edit_after_submit",
+          "value": "not_allowed"
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "priority": "must",
+      "status": "active",
+      "statement": "Each household may submit one application.",
+      "interpretation": "A second application from the same household is not accepted.",
+      "excerpts": [
+        "EX-11"
+      ],
+      "user_types": [
+        "UT-1",
+        "UT-2"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "priority": "should",
+      "status": "active",
+      "statement": "The whole application should take under 5 minutes.",
+      "interpretation": "The owner says the figure is a guess and is not measured.",
+      "excerpts": [
+        "EX-12",
+        "EX-18",
+        "EX-19",
+        "EX-23"
+      ],
+      "user_types": [
+        "UT-1",
+        "UT-2"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "priority": "must",
+      "status": "active",
+      "statement": "Coordinators can see all applications and export them as a spreadsheet.",
+      "interpretation": "Coordinators need a list view and an export.",
+      "excerpts": [
+        "EX-13"
+      ],
+      "user_types": [
+        "UT-3"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "priority": "must",
+      "status": "active",
+      "statement": "There is no account; an applicant who wants to check status later receives a link by email.",
+      "interpretation": "The status link is sent only if the applicant wants it.",
+      "excerpts": [
+        "EX-20",
+        "EX-21",
+        "EX-25"
+      ],
+      "user_types": [
+        "UT-1",
+        "UT-2"
+      ]
+    }
+  ],
+  "constraints": [],
+  "decisions": [
+    {
+      "id": "DEC-1",
+      "component": "structure",
+      "status": "decided",
+      "title": "Screen order",
+      "choice": "Screens appear in a fixed order: eligibility, details, plot preference, review, status.",
+      "evidence": [
+        "EX-5",
+        "EX-6",
+        "EX-7",
+        "EX-8",
+        "EX-9"
+      ],
+      "addresses": [
+        "REQ-1",
+        "REQ-3",
+        "REQ-4"
+      ]
+    },
+    {
+      "id": "DEC-2",
+      "component": "ui",
+      "status": "decided",
+      "title": "Eligibility stop",
+      "choice": "The eligibility screen blocks the next step when the applicant does not live in the service area, and shows the nearest other garden only when one is on file.",
+      "evidence": [
+        "EX-16",
+        "EX-17"
+      ],
+      "addresses": [
+        "REQ-2"
+      ]
+    },
+    {
+      "id": "DEC-3",
+      "component": "backend",
+      "status": "decided",
+      "title": "Editing after submit",
+      "choice": "Submitted applications are read-only for applicants; corrections go through a coordinator.",
+      "rationale": "The answer to Q1 is later and explicit, so it replaces the PRD rule.",
+      "evidence": [
+        "EX-14",
+        "EX-15",
+        "EX-24"
+      ],
+      "addresses": [
+        "REQ-6",
+        "REQ-7"
+      ],
+      "resolves": [
+        "REQ-6",
+        "REQ-7"
+      ]
+    },
+    {
+      "id": "DEC-4",
+      "component": "ui",
+      "status": "decided",
+      "title": "Status labels",
+      "choice": "The status screen shows one of these labels: received, in the lottery, accepted.",
+      "evidence": [
+        "EX-9"
+      ],
+      "addresses": [
+        "REQ-5"
+      ]
+    },
+    {
+      "id": "DEC-5",
+      "component": "backend",
+      "status": "decided",
+      "title": "One application per household",
+      "choice": "A second application from the same household is refused at submit.",
+      "evidence": [
+        "EX-11"
+      ],
+      "addresses": [
+        "REQ-8"
+      ]
+    },
+    {
+      "id": "DEC-6",
+      "component": "ui",
+      "status": "decided",
+      "title": "Status link",
+      "choice": "An applicant who wants to check the status later gets a link by email. There is no account.",
+      "evidence": [
+        "EX-20",
+        "EX-21"
+      ],
+      "addresses": [
+        "REQ-11"
+      ]
+    },
+    {
+      "id": "DEC-7",
+      "component": "ui",
+      "status": "decided",
+      "title": "Coordinator list",
+      "choice": "Coordinators get a list of all applications with a spreadsheet export.",
+      "evidence": [
+        "EX-13"
+      ],
+      "addresses": [
+        "REQ-10"
+      ],
+      "applies_to": [
+        "UT-3"
+      ]
+    },
+    {
+      "id": "DEC-8",
+      "component": "ui",
+      "status": "proposed",
+      "title": "Review screen validation",
+      "choice": "The review screen marks missing or invalid fields and links back to their screen.",
+      "bounds": "The applicant can reach every field that needs a fix from the review screen.",
+      "evidence": [
+        "EX-8"
+      ],
+      "addresses": [
+        "REQ-1"
+      ],
+      "rationale": "The PRD says the applicant checks the answers and submits. Marking missing fields and linking back to their screen is the agent's proposal."
+    },
+    {
+      "id": "DEC-10",
+      "component": "ui",
+      "status": "proposed",
+      "title": "Status-link box",
+      "choice": "The review screen offers a box to receive the status link by email; the link is sent only if the box is ticked.",
+      "evidence": [
+        "EX-21"
+      ],
+      "addresses": [
+        "REQ-11"
+      ],
+      "rationale": "The answer to Q4 says to send a link if they want to check status later. Asking with a box on the review screen is the agent's reading of 'if they want'."
+    },
+    {
+      "id": "DEC-11",
+      "component": "design",
+      "status": "proposed",
+      "title": "Display rules",
+      "choice": "No source names colours or type sizes, so default display rules are used until the design studio sets them.",
+      "evidence": [],
+      "addresses": [
+        "REQ-1"
+      ],
+      "rationale": "Neither the PRD nor the answers name design material."
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "HYP-1",
+      "statement": "Applicants finish the application in under 5 minutes.",
+      "basis": "The owner says the 5 minute target is a guess and is not measured.",
+      "severity": "minor",
+      "status": "unverified",
+      "affects": [
+        "REQ-9"
+      ],
+      "check": {
+        "method": "small_test",
+        "description": "Time a few people completing the screens on a phone."
+      }
+    }
+  ],
+  "open_items": [
+    {
+      "id": "OPEN-1",
+      "question": "What does an applicant who is not selected in the lottery see?",
+      "kind": "blank",
+      "situation_report": "The PRD names three status values: received, in the lottery, accepted. No outcome is described for applicants who are not selected.",
+      "severity": "critical",
+      "status": "open",
+      "affects": [
+        "REQ-5",
+        "DEC-4"
+      ],
+      "anchor": "STEP-11"
+    },
+    {
+      "id": "OPEN-2",
+      "question": "How is a household identified?",
+      "kind": "blank",
+      "situation_report": "The PRD allows one application per household, but the form collects only name, phone number, and email. No rule says which of these, if any, identifies a household.",
+      "severity": "critical",
+      "status": "open",
+      "affects": [
+        "REQ-8",
+        "DEC-5"
+      ],
+      "anchor": "STEP-6"
+    },
+    {
+      "id": "OPEN-3",
+      "question": "Which screens do coordinators use to review applications and run the lottery?",
+      "kind": "blank",
+      "situation_report": "Coordinators are listed as users, but the PRD describes only the applicant flow and the export.",
+      "severity": "critical",
+      "status": "open",
+      "affects": [
+        "REQ-10"
+      ],
+      "anchor": "STEP-8"
+    },
+    {
+      "id": "OPEN-4",
+      "question": "What does the applicant see if the submission cannot be saved?",
+      "kind": "options",
+      "options": [
+        "Keep the answers on the review screen and offer a retry",
+        "Show an error and ask the applicant to start over"
+      ],
+      "severity": "minor",
+      "status": "open",
+      "affects": [
+        "OP-1"
+      ],
+      "anchor": "STEP-6",
+      "option_effects": [
+        "The applicant stays on the review screen with the answers kept and tries again.",
+        "The applicant sees an error and fills in every screen again."
+      ]
+    },
+    {
+      "id": "OPEN-5",
+      "question": "What does the status link show if the status cannot be loaded?",
+      "kind": "options",
+      "options": [
+        "A retry message",
+        "The last known status with its date"
+      ],
+      "severity": "minor",
+      "status": "open",
+      "affects": [
+        "OP-2"
+      ],
+      "anchor": "STEP-7",
+      "option_effects": [
+        "The applicant sees a message and opens the link again later.",
+        "The applicant sees the last status that was known and its date."
+      ]
+    },
+    {
+      "id": "OPEN-7",
+      "question": "How long are submitted applications kept?",
+      "kind": "blank",
+      "situation_report": "Applications hold a name, a phone number and an email. No source says when they are deleted after the lottery.",
+      "severity": "minor",
+      "status": "open",
+      "affects": [
+        "REQ-5",
+        "DEC-3"
+      ],
+      "anchor": "STEP-6"
+    },
+    {
+      "id": "OPEN-8",
+      "question": "Who keeps the list of other gardens, and how does the service get it?",
+      "kind": "blank",
+      "situation_report": "The answer to Q2 says to show the nearest other garden only if one is on file. No source says where that list is kept or who keeps it up to date.",
+      "severity": "minor",
+      "status": "open",
+      "affects": [
+        "REQ-2",
+        "DEC-2"
+      ],
+      "anchor": "STEP-2"
+    }
+  ],
+  "operations": [
+    {
+      "id": "OP-1",
+      "name": "Submit application",
+      "kind": "submit",
+      "for": [
+        "REQ-1"
+      ],
+      "states": {
+        "success": {
+          "ref": "DEC-4"
+        },
+        "validation_error": {
+          "ref": "DEC-8"
+        },
+        "failure": {
+          "ref": "OPEN-4"
+        },
+        "duplicate": {
+          "ref": "DEC-5"
+        }
+      }
+    },
+    {
+      "id": "OP-2",
+      "name": "Show application status",
+      "kind": "display",
+      "for": [
+        "REQ-5"
+      ],
+      "states": {
+        "ready": {
+          "ref": "DEC-4"
+        },
+        "empty": {
+          "not_applicable": "The status screen is reached only after a successful submit, so an application always exists."
+        },
+        "load_error": {
+          "ref": "OPEN-5"
+        }
+      }
+    }
+  ],
+  "design": {
+    "asset_source": {
+      "bundle": null,
+      "version": null,
+      "fallback": "minimal-default-tokens"
+    },
+    "handoff_points": [
+      {
+        "id": "HAND-1",
+        "description": "Visual design of the plot size choice.",
+        "decisions": [
+          "DEC-1"
+        ],
+        "screens": [
+          "SCR-3"
+        ]
+      }
+    ]
+  },
+  "walk": {
+    "user_conditions": [
+      {
+        "id": "UC-1",
+        "user_type": "UT-1",
+        "start_situation": "Applies for a plot from a phone for the first time.",
+        "knows": [
+          "Their address and the plot size they want"
+        ],
+        "does_not_know": [
+          "That the status link is sent only if a box is ticked",
+          "When the lottery runs"
+        ],
+        "device": "Phone",
+        "basis": [
+          "EX-2",
+          "EX-3"
+        ]
+      },
+      {
+        "id": "UC-2",
+        "user_type": "UT-2",
+        "start_situation": "Applies from a computer.",
+        "knows": [
+          "Their address"
+        ],
+        "does_not_know": [
+          "Whether they are inside the service area"
+        ],
+        "device": "Computer",
+        "basis": [
+          "EX-2",
+          "EX-3"
+        ]
+      },
+      {
+        "id": "UC-3",
+        "user_type": "UT-3",
+        "start_situation": "A coordinator opens the list of applications.",
+        "knows": [
+          "How the lottery is run on paper"
+        ],
+        "does_not_know": [],
+        "basis": [
+          "EX-4",
+          "EX-13"
+        ]
+      }
+    ],
+    "components": {
+      "screens": [
+        {
+          "id": "SCR-1",
+          "name": "Eligibility",
+          "basis": [
+            "DEC-1",
+            "DEC-2"
+          ],
+          "step": "STEP-2",
+          "blocks": [
+            {
+              "kind": "selection",
+              "label": "Lives in the service area: yes or no"
+            },
+            {
+              "kind": "notice",
+              "label": "Nearest other garden, only if one is on file"
+            },
+            {
+              "kind": "action",
+              "label": "Next"
+            }
+          ]
+        },
+        {
+          "id": "SCR-2",
+          "name": "Details",
+          "basis": [
+            "DEC-1"
+          ],
+          "step": "STEP-3",
+          "blocks": [
+            {
+              "kind": "input",
+              "label": "Name"
+            },
+            {
+              "kind": "input",
+              "label": "Phone number"
+            },
+            {
+              "kind": "input",
+              "label": "Email"
+            },
+            {
+              "kind": "action",
+              "label": "Next"
+            }
+          ]
+        },
+        {
+          "id": "SCR-3",
+          "name": "Plot preference",
+          "basis": [
+            "DEC-1"
+          ],
+          "step": "STEP-4",
+          "blocks": [
+            {
+              "kind": "selection",
+              "label": "Plot size: small or large"
+            },
+            {
+              "kind": "action",
+              "label": "Next"
+            }
+          ]
+        },
+        {
+          "id": "SCR-4",
+          "name": "Review with status-link box",
+          "basis": [
+            "DEC-6",
+            "DEC-8",
+            "DEC-10"
+          ],
+          "step": "STEP-5",
+          "blocks": [
+            {
+              "kind": "list",
+              "label": "Answers to check"
+            },
+            {
+              "kind": "notice",
+              "label": "Missing or invalid fields, each linked to its screen",
+              "open": "DEC-8"
+            },
+            {
+              "kind": "selection",
+              "label": "Box to get a status link by email",
+              "open": "MIS-4"
+            },
+            {
+              "kind": "action",
+              "label": "Submit"
+            }
+          ]
+        },
+        {
+          "id": "SCR-5",
+          "name": "Status screen",
+          "basis": [
+            "DEC-4"
+          ],
+          "step": "STEP-7",
+          "blocks": [
+            {
+              "kind": "status",
+              "label": "Received, in the lottery, or accepted"
+            }
+          ]
+        },
+        {
+          "id": "SCR-6",
+          "name": "Save failure",
+          "basis": [
+            "OPEN-4"
+          ],
+          "description": "Not decided.",
+          "step": "STEP-6"
+        },
+        {
+          "id": "SCR-7",
+          "name": "Not-selected result",
+          "basis": [
+            "OPEN-1"
+          ],
+          "description": "Not decided.",
+          "step": "STEP-11"
+        },
+        {
+          "id": "SCR-8",
+          "name": "Coordinator list",
+          "basis": [
+            "DEC-7"
+          ],
+          "step": "STEP-12",
+          "blocks": [
+            {
+              "kind": "list",
+              "label": "All applications"
+            },
+            {
+              "kind": "action",
+              "label": "Export as a spreadsheet"
+            }
+          ]
+        },
+        {
+          "id": "SCR-9",
+          "name": "Status through the email link",
+          "basis": [
+            "DEC-4",
+            "DEC-6"
+          ],
+          "step": "STEP-7",
+          "blocks": [
+            {
+              "kind": "status",
+              "label": "Received, in the lottery, or accepted"
+            },
+            {
+              "kind": "notice",
+              "label": "When the status cannot be loaded",
+              "open": "OPEN-5"
+            }
+          ]
+        }
+      ],
+      "data": [
+        {
+          "id": "DATA-1",
+          "name": "Answers in progress",
+          "basis": [
+            "DEC-1"
+          ],
+          "lifetime": "Until submit; not specified."
+        },
+        {
+          "id": "DATA-2",
+          "name": "Submitted application",
+          "basis": [
+            "DEC-3"
+          ],
+          "lifetime": "Read-only for the applicant after submit."
+        },
+        {
+          "id": "DATA-3",
+          "name": "Household identity",
+          "basis": [
+            "DEC-5",
+            "OPEN-2"
+          ],
+          "description": "No rule says what identifies a household."
+        }
+      ],
+      "permissions": [
+        {
+          "id": "PERM-1",
+          "name": "Run the lottery and set results",
+          "basis": [
+            "REQ-10",
+            "OPEN-3"
+          ],
+          "granted_to": [
+            "UT-3"
+          ]
+        },
+        {
+          "id": "PERM-2",
+          "name": "See and export applications",
+          "basis": [
+            "DEC-7"
+          ],
+          "granted_to": [
+            "UT-3"
+          ]
+        }
+      ],
+      "timings": [
+        {
+          "id": "TIME-1",
+          "name": "Immediate",
+          "basis": [
+            "DEC-1"
+          ],
+          "wait": false
+        },
+        {
+          "id": "TIME-2",
+          "name": "Until the lottery",
+          "basis": [
+            "DEC-4",
+            "OPEN-3"
+          ],
+          "wait": true,
+          "duration": null,
+          "notice": {
+            "says": "Status: received, then in the lottery.",
+            "screen": "SCR-5",
+            "progress": "not_shown",
+            "cancellable": false,
+            "can_leave": true
+          }
+        }
+      ],
+      "recoveries": [
+        {
+          "id": "REC-1",
+          "name": "Go back to a screen from review",
+          "basis": [
+            "DEC-8"
+          ],
+          "kind": "edit"
+        },
+        {
+          "id": "REC-2",
+          "name": "Contact a coordinator",
+          "basis": [
+            "DEC-3"
+          ],
+          "kind": "contact"
+        },
+        {
+          "id": "REC-3",
+          "name": "After a failed save",
+          "basis": [
+            "OPEN-4"
+          ],
+          "kind": "undecided"
+        },
+        {
+          "id": "REC-4",
+          "name": "Status link by email",
+          "basis": [
+            "DEC-6"
+          ],
+          "kind": "return_link"
+        },
+        {
+          "id": "REC-5",
+          "name": "No way back without the link",
+          "basis": [
+            "DEC-6",
+            "REQ-11"
+          ],
+          "kind": "none",
+          "description": "Without an account or the status link, the applicant cannot reopen the status."
+        }
+      ]
+    },
+    "tasks": [
+      {
+        "id": "TASK-1",
+        "name": "Apply for a plot and learn the result",
+        "goal": "The applicant submits one application and later learns the lottery result.",
+        "user_conditions": [
+          "UC-1",
+          "UC-2"
+        ],
+        "requirements": [
+          "REQ-1",
+          "REQ-2",
+          "REQ-3",
+          "REQ-4",
+          "REQ-5",
+          "REQ-8",
+          "REQ-11"
+        ],
+        "start": "ST-1",
+        "done": [
+          "ST-6"
+        ],
+        "states": [
+          {
+            "id": "ST-1",
+            "name": "Eligibility screen",
+            "kind": "start"
+          },
+          {
+            "id": "ST-2",
+            "name": "Details screen",
+            "kind": "step"
+          },
+          {
+            "id": "ST-3",
+            "name": "Preference screen",
+            "kind": "step"
+          },
+          {
+            "id": "ST-4",
+            "name": "Review screen",
+            "kind": "step"
+          },
+          {
+            "id": "ST-5",
+            "name": "Submitted with a status link, waiting for the lottery",
+            "kind": "waiting"
+          },
+          {
+            "id": "ST-6",
+            "name": "Sees 'accepted'",
+            "kind": "done"
+          },
+          {
+            "id": "ST-7",
+            "name": "Not in the service area",
+            "kind": "failure",
+            "end": {
+              "reason": "Do not let them continue; show the nearest other garden only if one is on file.",
+              "basis": [
+                "EX-16",
+                "EX-17",
+                "DEC-2"
+              ]
+            }
+          },
+          {
+            "id": "ST-8",
+            "name": "Not selected",
+            "kind": "failure",
+            "end": {
+              "mismatch": "MIS-1"
+            }
+          },
+          {
+            "id": "ST-9",
+            "name": "Save failed",
+            "kind": "failure",
+            "end": {
+              "mismatch": "MIS-2"
+            }
+          },
+          {
+            "id": "ST-10",
+            "name": "Refused as a second application from the household",
+            "kind": "failure",
+            "end": {
+              "reason": "Each household may submit one application.",
+              "basis": [
+                "EX-11",
+                "DEC-5"
+              ]
+            }
+          },
+          {
+            "id": "ST-11",
+            "name": "Submitted without a status link, page closed",
+            "kind": "away",
+            "end": {
+              "mismatch": "MIS-4"
+            }
+          }
+        ],
+        "transitions": [
+          {
+            "id": "TR-1",
+            "from": "ST-1",
+            "to": "ST-2",
+            "actor": "user",
+            "action": "Confirms living in the service area",
+            "screen": {
+              "ref": "SCR-1"
+            },
+            "data": {
+              "ref": "DATA-1"
+            },
+            "permission": {
+              "not_applicable": "No account (DEC-6)."
+            },
+            "time": {
+              "ref": "TIME-1"
+            },
+            "recovery": {
+              "not_applicable": "Nothing is stored yet."
+            }
+          },
+          {
+            "id": "TR-2",
+            "from": "ST-1",
+            "to": "ST-7",
+            "actor": "user",
+            "action": "Says they live outside the service area",
+            "screen": {
+              "ref": "SCR-1"
+            },
+            "data": {
+              "not_applicable": "Nothing is stored."
+            },
+            "permission": {
+              "not_applicable": "No account (DEC-6)."
+            },
+            "time": {
+              "ref": "TIME-1"
+            },
+            "recovery": {
+              "not_applicable": "Stopped by the rule."
+            }
+          },
+          {
+            "id": "TR-3",
+            "from": "ST-2",
+            "to": "ST-3",
+            "actor": "user",
+            "action": "Enters name, phone number and email",
+            "screen": {
+              "ref": "SCR-2"
+            },
+            "data": {
+              "ref": "DATA-1"
+            },
+            "permission": {
+              "not_applicable": "No account (DEC-6)."
+            },
+            "time": {
+              "ref": "TIME-1"
+            },
+            "recovery": {
+              "ref": "REC-1"
+            }
+          },
+          {
+            "id": "TR-4",
+            "from": "ST-3",
+            "to": "ST-4",
+            "actor": "user",
+            "action": "Picks small or large",
+            "screen": {
+              "ref": "SCR-3"
+            },
+            "data": {
+              "ref": "DATA-1"
+            },
+            "permission": {
+              "not_applicable": "No account (DEC-6)."
+            },
+            "time": {
+              "ref": "TIME-1"
+            },
+            "recovery": {
+              "ref": "REC-1"
+            }
+          },
+          {
+            "id": "TR-5",
+            "from": "ST-4",
+            "to": "ST-5",
+            "actor": "user",
+            "action": "Ticks the status-link box and submits",
+            "screen": {
+              "ref": "SCR-5"
+            },
+            "data": {
+              "ref": "DATA-2"
+            },
+            "permission": {
+              "not_applicable": "No account (DEC-6)."
+            },
+            "time": {
+              "ref": "TIME-1"
+            },
+            "recovery": {
+              "ref": "REC-2"
+            }
+          },
+          {
+            "id": "TR-6",
+            "from": "ST-4",
+            "to": "ST-9",
+            "actor": "system",
+            "action": "Saving the application fails",
+            "screen": {
+              "ref": "SCR-6"
+            },
+            "data": {
+              "ref": "DATA-1"
+            },
+            "permission": {
+              "not_applicable": "A system event."
+            },
+            "time": {
+              "ref": "TIME-1"
+            },
+            "recovery": {
+              "ref": "REC-3"
+            }
+          },
+          {
+            "id": "TR-7",
+            "from": "ST-4",
+            "to": "ST-10",
+            "actor": "system",
+            "action": "A second application from the same household is refused",
+            "screen": {
+              "ref": "SCR-4"
+            },
+            "data": {
+              "ref": "DATA-3"
+            },
+            "permission": {
+              "not_applicable": "A system event."
+            },
+            "time": {
+              "ref": "TIME-1"
+            },
+            "recovery": {
+              "ref": "REC-2"
+            }
+          },
+          {
+            "id": "TR-8",
+            "from": "ST-5",
+            "to": "ST-6",
+            "actor": "UT-3",
+            "action": "The lottery accepts the application; the status link shows 'accepted'",
+            "screen": {
+              "ref": "SCR-9"
+            },
+            "data": {
+              "ref": "DATA-2"
+            },
+            "permission": {
+              "ref": "PERM-1"
+            },
+            "time": {
+              "ref": "TIME-2"
+            },
+            "recovery": {
+              "ref": "REC-4"
+            }
+          },
+          {
+            "id": "TR-9",
+            "from": "ST-4",
+            "to": "ST-11",
+            "actor": "user",
+            "action": "Submits without ticking the box, then closes the page",
+            "screen": {
+              "ref": "SCR-5"
+            },
+            "data": {
+              "ref": "DATA-2"
+            },
+            "permission": {
+              "not_applicable": "No account (DEC-6)."
+            },
+            "time": {
+              "ref": "TIME-1"
+            },
+            "recovery": {
+              "ref": "REC-5"
+            }
+          },
+          {
+            "id": "TR-10",
+            "from": "ST-5",
+            "to": "ST-8",
+            "actor": "UT-3",
+            "action": "The lottery does not select the application",
+            "screen": {
+              "ref": "SCR-7"
+            },
+            "data": {
+              "ref": "DATA-2"
+            },
+            "permission": {
+              "ref": "PERM-1"
+            },
+            "time": {
+              "ref": "TIME-2"
+            },
+            "recovery": {
+              "ref": "REC-4"
+            }
+          }
+        ]
+      },
+      {
+        "id": "TASK-2",
+        "name": "Review all applications and export them",
+        "goal": "A coordinator sees every application and exports a spreadsheet.",
+        "user_conditions": [
+          "UC-3"
+        ],
+        "requirements": [
+          "REQ-10"
+        ],
+        "start": "ST-12",
+        "done": [
+          "ST-13"
+        ],
+        "states": [
+          {
+            "id": "ST-12",
+            "name": "Coordinator list opened",
+            "kind": "start"
+          },
+          {
+            "id": "ST-13",
+            "name": "Spreadsheet exported",
+            "kind": "done"
+          }
+        ],
+        "transitions": [
+          {
+            "id": "TR-11",
+            "from": "ST-12",
+            "to": "ST-13",
+            "actor": "user",
+            "action": "Exports the list",
+            "screen": {
+              "ref": "SCR-8"
+            },
+            "data": {
+              "ref": "DATA-2"
+            },
+            "permission": {
+              "ref": "PERM-2"
+            },
+            "time": {
+              "ref": "TIME-1"
+            },
+            "recovery": {
+              "not_applicable": "Export is read-only and can be repeated."
+            }
+          }
+        ]
+      }
+    ],
+    "predictions": [
+      {
+        "id": "XP-1",
+        "task": "TASK-1",
+        "user_condition": "UC-1",
+        "path": [
+          "TR-1",
+          "TR-3",
+          "TR-4",
+          "TR-5"
+        ],
+        "scene": "A phone applicant goes through four short screens, ticks the status-link box and submits. The status screen shows 'received'.",
+        "detail": {
+          "situation": "First-time applicant on a phone",
+          "action": "Answers four screens, ticks the box and submits",
+          "visible_response": "Status screen showing 'received'",
+          "hidden_behavior": "The application is stored read-only; a status link is emailed",
+          "wait": "The lottery date is not shown",
+          "next_actions": "Close the page and wait for the link",
+          "result": "Application received",
+          "verify": "Run the four screens on a phone and check the status label and the email"
+        },
+        "evidence": [
+          "SCR-5",
+          "DATA-2",
+          "REC-2",
+          "DEC-4",
+          "DEC-6"
+        ],
+        "evidence_level": "derived",
+        "intent": {
+          "refs": [
+            "REQ-1",
+            "REQ-5"
+          ],
+          "verdict": "met"
+        }
+      },
+      {
+        "id": "XP-2",
+        "task": "TASK-1",
+        "user_condition": "UC-1",
+        "path": [
+          "TR-1",
+          "TR-3",
+          "TR-4",
+          "TR-9"
+        ],
+        "scene": "An applicant who does not tick the status-link box sees 'received' once. After closing the page nothing leads back to the status, so they cannot learn the lottery result.",
+        "detail": {
+          "situation": "Applicant who skips the status-link box",
+          "action": "Submits and closes the page",
+          "visible_response": "'Received' once",
+          "hidden_behavior": "No status link is sent; there is no account",
+          "wait": "Until the lottery, with nothing to watch",
+          "next_actions": "Contact a coordinator, if they know to",
+          "result": "The applicant does not learn the result in the service",
+          "verify": "Submit without ticking the box, close the page and try to reach the status"
+        },
+        "evidence": [
+          "SCR-5",
+          "REC-5",
+          "DEC-6"
+        ],
+        "evidence_level": "derived",
+        "intent": {
+          "refs": [
+            "REQ-5",
+            "REQ-11",
+            "EX-9"
+          ],
+          "verdict": "mismatch",
+          "mismatch": "MIS-4"
+        }
+      },
+      {
+        "id": "XP-3",
+        "task": "TASK-1",
+        "user_condition": "UC-1",
+        "path": [
+          "TR-1",
+          "TR-3",
+          "TR-4",
+          "TR-5",
+          "TR-8"
+        ],
+        "scene": "An applicant with the status link opens it after the lottery and sees 'accepted'. How coordinators set the result is not decided.",
+        "detail": {
+          "situation": "Applicant with the status link",
+          "action": "Opens the link after the lottery",
+          "visible_response": "Status 'accepted'",
+          "hidden_behavior": "A coordinator records the lottery result",
+          "wait": "Until the lottery; date not known",
+          "next_actions": "Come to the garden",
+          "result": "Learns the result",
+          "verify": "Decide the coordinator screens, then run the lottery once (OPEN-3)"
+        },
+        "evidence": [
+          "SCR-9",
+          "PERM-1",
+          "TIME-2"
+        ],
+        "evidence_level": "hypothesis",
+        "hypotheses": [
+          "OPEN-3"
+        ],
+        "intent": {
+          "refs": [
+            "REQ-5"
+          ],
+          "verdict": "met"
+        }
+      },
+      {
+        "id": "XP-4",
+        "task": "TASK-1",
+        "user_condition": "UC-2",
+        "path": [
+          "TR-2"
+        ],
+        "scene": "An applicant outside the service area cannot continue and sees the nearest other garden only if one is on file.",
+        "detail": {
+          "situation": "Applicant on a computer who lives outside the area",
+          "action": "Says they live outside the area",
+          "visible_response": "A stop message, with the nearest other garden if one is on file",
+          "hidden_behavior": "Nothing is stored",
+          "wait": "None",
+          "next_actions": "Go to the other garden, if shown",
+          "result": "The application stops",
+          "verify": "Answer 'outside the area' with and without a garden on file"
+        },
+        "evidence": [
+          "SCR-1",
+          "DEC-2"
+        ],
+        "evidence_level": "derived",
+        "intent": {
+          "refs": [
+            "REQ-2"
+          ],
+          "verdict": "met"
+        }
+      },
+      {
+        "id": "XP-5",
+        "task": "TASK-1",
+        "user_condition": "UC-1",
+        "path": [
+          "TR-1",
+          "TR-3",
+          "TR-4",
+          "TR-5",
+          "TR-10"
+        ],
+        "scene": "An applicant who is not selected opens the status link. What they see is not decided.",
+        "detail": {
+          "situation": "Applicant with the status link",
+          "action": "Opens the link after the lottery",
+          "visible_response": "Not decided",
+          "hidden_behavior": "A coordinator records 'not selected'",
+          "wait": "Until the lottery",
+          "next_actions": "Not decided",
+          "result": "Not decided",
+          "verify": "Decide the not-selected outcome first (OPEN-1)"
+        },
+        "evidence": [
+          "SCR-7",
+          "PERM-1",
+          "TIME-2"
+        ],
+        "evidence_level": "hypothesis",
+        "hypotheses": [
+          "OPEN-1",
+          "OPEN-3"
+        ],
+        "intent": {
+          "refs": [
+            "REQ-5"
+          ],
+          "verdict": "mismatch",
+          "mismatch": "MIS-1"
+        }
+      },
+      {
+        "id": "XP-6",
+        "task": "TASK-1",
+        "user_condition": "UC-1",
+        "path": [
+          "TR-1",
+          "TR-3",
+          "TR-4",
+          "TR-7"
+        ],
+        "scene": "A second member of the same household applies. Whether they are refused depends on a household rule that does not exist.",
+        "detail": {
+          "situation": "Second applicant from one household",
+          "action": "Submits",
+          "visible_response": "Refusal, or acceptance",
+          "hidden_behavior": "Household matching on an undefined key",
+          "wait": "None",
+          "next_actions": "Contact a coordinator",
+          "result": "Not known",
+          "verify": "Define the household key first (OPEN-2)"
+        },
+        "evidence": [
+          "DATA-3",
+          "REC-2"
+        ],
+        "evidence_level": "hypothesis",
+        "hypotheses": [
+          "OPEN-2"
+        ],
+        "intent": {
+          "refs": [
+            "REQ-8",
+            "EX-11"
+          ],
+          "verdict": "mismatch",
+          "mismatch": "MIS-3"
+        }
+      },
+      {
+        "id": "XP-7",
+        "task": "TASK-1",
+        "user_condition": "UC-1",
+        "path": [
+          "TR-1",
+          "TR-3",
+          "TR-4",
+          "TR-6"
+        ],
+        "scene": "If saving fails on the review screen, what the applicant sees is one of two open options.",
+        "detail": {
+          "situation": "Applicant on the review screen",
+          "action": "Submits",
+          "visible_response": "Not decided (two options)",
+          "hidden_behavior": "Saving fails",
+          "wait": "None",
+          "next_actions": "Retry or start over, depending on the option",
+          "result": "Not known",
+          "verify": "Try both options with a few applicants on a phone"
+        },
+        "evidence": [
+          "SCR-6",
+          "REC-3"
+        ],
+        "evidence_level": "hypothesis",
+        "hypotheses": [
+          "OPEN-4"
+        ],
+        "intent": {
+          "refs": [
+            "REQ-1"
+          ],
+          "verdict": "mismatch",
+          "mismatch": "MIS-2"
+        }
+      },
+      {
+        "id": "XP-8",
+        "task": "TASK-2",
+        "user_condition": "UC-3",
+        "path": [
+          "TR-11"
+        ],
+        "scene": "A coordinator opens the list of all applications and exports a spreadsheet.",
+        "detail": {
+          "situation": "Coordinator",
+          "action": "Opens the list and exports",
+          "visible_response": "A list of all applications and a download",
+          "hidden_behavior": "None",
+          "wait": "None",
+          "next_actions": "Open the spreadsheet",
+          "result": "Has every application in a spreadsheet",
+          "verify": "Export with a few test applications"
+        },
+        "evidence": [
+          "SCR-8",
+          "PERM-2",
+          "DEC-7"
+        ],
+        "evidence_level": "derived",
+        "intent": {
+          "refs": [
+            "REQ-10"
+          ],
+          "verdict": "met"
+        }
+      }
+    ],
+    "mismatches": [
+      {
+        "id": "MIS-1",
+        "kind": "blank",
+        "cause": "requirement",
+        "severity": "critical",
+        "intent_refs": [
+          "REQ-5",
+          "EX-9"
+        ],
+        "predictions": [
+          "XP-5"
+        ],
+        "basis": "The PRD names three status values and no outcome for applicants who are not selected.",
+        "scope": [
+          "TASK-1"
+        ],
+        "status": "open",
+        "handling": {
+          "planning": {
+            "open_item": "OPEN-1"
+          }
+        }
+      },
+      {
+        "id": "MIS-2",
+        "kind": "options",
+        "cause": "design",
+        "severity": "minor",
+        "intent_refs": [
+          "REQ-1"
+        ],
+        "predictions": [
+          "XP-7"
+        ],
+        "basis": "A failed save has two candidate behaviors and neither is chosen.",
+        "scope": [
+          "TASK-1"
+        ],
+        "status": "open",
+        "handling": {
+          "small_test": {
+            "options": [
+              "Keep the answers on the review screen and offer a retry",
+              "Show an error and ask the applicant to start over"
+            ],
+            "test": "Show both to a few applicants on a phone and ask which they expect after a failed save."
+          }
+        }
+      },
+      {
+        "id": "MIS-3",
+        "kind": "blank",
+        "cause": "requirement",
+        "severity": "critical",
+        "intent_refs": [
+          "REQ-8",
+          "EX-11"
+        ],
+        "predictions": [
+          "XP-6"
+        ],
+        "basis": "One application per household cannot be enforced or predicted without a household rule.",
+        "scope": [
+          "TASK-1"
+        ],
+        "status": "open",
+        "handling": {
+          "planning": {
+            "open_item": "OPEN-2"
+          }
+        }
+      },
+      {
+        "id": "MIS-4",
+        "kind": "options",
+        "cause": "design",
+        "severity": "critical",
+        "intent_refs": [
+          "REQ-5",
+          "REQ-11",
+          "EX-9",
+          "EX-21"
+        ],
+        "predictions": [
+          "XP-2"
+        ],
+        "basis": "The PRD says the applicant sees the status after submitting, and the answer to Q4 ties later checks to an email link. The service sends the link only if the box is ticked, so an applicant who skips it loses the status once the page is closed, although the details screen already collected an email.",
+        "scope": [
+          "TASK-1"
+        ],
+        "status": "open",
+        "handling": {
+          "small_test": {
+            "options": [
+              "Always send the status link to the email from the details screen",
+              "Keep the box, and say on the review screen that the status cannot be checked later without it"
+            ],
+            "test": "Show both review screens to a few applicants and ask how they will learn the lottery result."
+          }
+        },
+        "anchor": "STEP-5",
+        "option_effects": [
+          "Every applicant gets the status link by email without ticking anything.",
+          "An applicant who leaves the box empty is told on the review screen that the status cannot be checked later."
+        ],
+        "question": "How does an applicant who leaves the status-link box empty learn the lottery result?"
+      }
+    ],
+    "observations": []
+  },
+  "picture": {
+    "architecture": [
+      {"id": "SCR-1", "mode": "online", "refs": ["EX-1", "EX-5"]},
+      {"id": "SCR-2", "mode": "online", "refs": ["EX-1", "EX-6"]},
+      {"id": "SCR-3", "mode": "online", "refs": ["EX-1", "EX-7"]},
+      {"id": "SCR-4", "mode": "online", "refs": ["EX-1", "EX-8"]},
+      {"id": "SCR-5", "mode": "online", "refs": ["EX-1", "EX-9"]},
+      {"id": "SCR-8", "mode": "online", "refs": ["EX-13"]},
+      {"id": "SCR-9", "mode": "online", "refs": ["EX-21"]},
+      {"id": "PART-15", "mode": "online", "refs": ["EX-1", "EX-14"]},
+      {"id": "PART-16", "mode": "online", "refs": ["EX-1", "EX-11"]},
+      {"id": "PART-17", "mode": "online", "refs": ["EX-21"]},
+      {"id": "CH-1", "mode": "online", "refs": ["EX-21"]},
+      {"id": "STEP-6", "mode": "online", "refs": ["EX-1", "EX-8"]},
+      {"id": "STEP-8", "mode": "offline", "refs": ["EX-4"]}
+    ],
+    "facts": [
+      {
+        "label": "No account",
+        "refs": [
+          "EX-20"
+        ]
+      },
+      {
+        "label": "A few short screens",
+        "refs": [
+          "EX-1",
+          "DEC-1"
+        ]
+      },
+      {
+        "label": "Many apply from a phone",
+        "refs": [
+          "EX-3"
+        ]
+      },
+      {
+        "label": "One application per household",
+        "refs": [
+          "EX-11",
+          "DEC-5"
+        ]
+      },
+      {
+        "label": "No changes after submitting",
+        "refs": [
+          "EX-14",
+          "DEC-3"
+        ]
+      }
+    ],
+    "summaries": {
+      "service_flow": [
+        {
+          "text": "An applicant in the area fills in four screens and submits.",
+          "refs": [
+            "EX-5",
+            "DEC-1"
+          ]
+        },
+        {
+          "text": "The lottery result for those not selected is not decided.",
+          "refs": [
+            "OPEN-1"
+          ]
+        }
+      ],
+      "structure": [
+        {
+          "text": "It has four screens, a status email and a coordinator list.",
+          "refs": [
+            "DEC-1",
+            "DEC-6",
+            "DEC-7"
+          ]
+        },
+        {
+          "text": "How a household is identified is not decided.",
+          "refs": [
+            "OPEN-2"
+          ]
+        }
+      ],
+      "data_flows": [
+        {
+          "text": "Answers are stored at submit; coordinators export them all.",
+          "refs": [
+            "DEC-1",
+            "DEC-7"
+          ]
+        },
+        {
+          "text": "The status link is emailed to those who ask for it.",
+          "refs": [
+            "DEC-6",
+            "EX-21"
+          ]
+        }
+      ],
+      "intent_links": [
+        {
+          "text": "Without the status link, the result cannot be learned.",
+          "refs": [
+            "MIS-4"
+          ]
+        },
+        {
+          "text": "A failed save and 'not selected' are not decided.",
+          "refs": [
+            "OPEN-4",
+            "OPEN-1"
+          ]
+        }
+      ]
+    },
+    "service_flow": {
+      "lanes": [
+        {
+          "id": "LANE-1",
+          "label": "Applicant",
+          "user_types": [
+            "UT-1",
+            "UT-2"
+          ]
+        },
+        {
+          "id": "LANE-2",
+          "label": "Service",
+          "system": true
+        },
+        {
+          "id": "LANE-3",
+          "label": "Coordinator",
+          "user_types": [
+            "UT-3"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "id": "STEP-1",
+          "lane": "LANE-1",
+          "kind": "start",
+          "label": "Start the application",
+          "refs": [
+            "ST-1",
+            "EX-5"
+          ]
+        },
+        {
+          "id": "STEP-2",
+          "lane": "LANE-1",
+          "kind": "decision",
+          "label": "In the service area?",
+          "refs": [
+            "TR-1",
+            "TR-2",
+            "DEC-2",
+            "EX-5"
+          ]
+        },
+        {
+          "id": "STEP-3",
+          "lane": "LANE-1",
+          "kind": "action",
+          "label": "Enter name, phone, email",
+          "refs": [
+            "TR-3",
+            "DEC-1",
+            "EX-6"
+          ]
+        },
+        {
+          "id": "STEP-4",
+          "lane": "LANE-1",
+          "kind": "action",
+          "label": "Pick small or large",
+          "refs": [
+            "TR-4",
+            "DEC-1",
+            "EX-7"
+          ]
+        },
+        {
+          "id": "STEP-5",
+          "lane": "LANE-1",
+          "kind": "action",
+          "label": "Review and submit",
+          "refs": [
+            "TR-5",
+            "DEC-6",
+            "DEC-8",
+            "EX-8"
+          ]
+        },
+        {
+          "id": "STEP-6",
+          "lane": "LANE-2",
+          "kind": "action",
+          "label": "Save the application",
+          "refs": [
+            "TR-5",
+            "TR-6",
+            "TR-7",
+            "DEC-3",
+            "DEC-5"
+          ]
+        },
+        {
+          "id": "STEP-7",
+          "lane": "LANE-1",
+          "kind": "wait",
+          "label": "Wait for the lottery",
+          "refs": [
+            "ST-5",
+            "DEC-4",
+            "EX-9"
+          ]
+        },
+        {
+          "id": "STEP-8",
+          "lane": "LANE-3",
+          "kind": "decision",
+          "label": "Selected in the lottery?",
+          "refs": [
+            "TR-8",
+            "TR-10",
+            "EX-4"
+          ]
+        },
+        {
+          "id": "STEP-9",
+          "lane": "LANE-1",
+          "kind": "end",
+          "label": "Sees 'accepted'",
+          "refs": [
+            "ST-6",
+            "TR-8",
+            "DEC-4"
+          ]
+        },
+        {
+          "id": "STEP-10",
+          "lane": "LANE-1",
+          "kind": "end",
+          "label": "Stopped at eligibility",
+          "refs": [
+            "ST-7",
+            "TR-2",
+            "DEC-2",
+            "EX-16"
+          ]
+        },
+        {
+          "id": "STEP-11",
+          "lane": "LANE-1",
+          "kind": "end",
+          "label": "Not-selected result",
+          "refs": [
+            "ST-8",
+            "TR-10"
+          ]
+        },
+        {
+          "id": "STEP-12",
+          "lane": "LANE-3",
+          "kind": "end",
+          "label": "Export all applications",
+          "refs": [
+            "TASK-2",
+            "TR-11",
+            "DEC-7",
+            "EX-13"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "id": "FLOW-1",
+          "from": "STEP-1",
+          "to": "STEP-2",
+          "kind": "main"
+        },
+        {
+          "id": "FLOW-2",
+          "from": "STEP-2",
+          "to": "STEP-3",
+          "kind": "main",
+          "label": "Yes"
+        },
+        {
+          "id": "FLOW-3",
+          "from": "STEP-3",
+          "to": "STEP-4",
+          "kind": "main"
+        },
+        {
+          "id": "FLOW-4",
+          "from": "STEP-4",
+          "to": "STEP-5",
+          "kind": "main"
+        },
+        {
+          "id": "FLOW-5",
+          "from": "STEP-5",
+          "to": "STEP-6",
+          "kind": "main"
+        },
+        {
+          "id": "FLOW-6",
+          "from": "STEP-6",
+          "to": "STEP-7",
+          "kind": "main"
+        },
+        {
+          "id": "FLOW-7",
+          "from": "STEP-7",
+          "to": "STEP-8",
+          "kind": "main"
+        },
+        {
+          "id": "FLOW-8",
+          "from": "STEP-8",
+          "to": "STEP-9",
+          "kind": "main",
+          "label": "Selected"
+        },
+        {
+          "id": "FLOW-9",
+          "from": "STEP-2",
+          "to": "STEP-10",
+          "kind": "branch",
+          "label": "No",
+          "refs": [
+            "DEC-2"
+          ]
+        },
+        {
+          "id": "FLOW-10",
+          "from": "STEP-8",
+          "to": "STEP-11",
+          "kind": "branch",
+          "label": "Not selected",
+          "refs": [
+            "OPEN-1"
+          ]
+        },
+        {
+          "id": "FLOW-11",
+          "from": "STEP-6",
+          "to": "STEP-12",
+          "kind": "branch",
+          "label": "Listed for coordinators",
+          "refs": [
+            "DEC-7"
+          ]
+        }
+      ]
+    },
+    "structure": {
+      "ui": [
+        {
+          "id": "PART-1",
+          "label": "Four application screens",
+          "status": "decided",
+          "refs": [
+            "SCR-1",
+            "SCR-2",
+            "SCR-3",
+            "SCR-4",
+            "DEC-1"
+          ]
+        },
+        {
+          "id": "PART-2",
+          "label": "Status screen and email link",
+          "status": "decided",
+          "refs": [
+            "SCR-5",
+            "SCR-9",
+            "DEC-4",
+            "DEC-6"
+          ]
+        },
+        {
+          "id": "PART-18",
+          "label": "Box on the review screen for the status link",
+          "status": "proposed",
+          "refs": [
+            "SCR-4",
+            "DEC-10"
+          ]
+        },
+        {
+          "id": "PART-3",
+          "label": "Coordinator list with export",
+          "status": "decided",
+          "refs": [
+            "SCR-8",
+            "DEC-7"
+          ]
+        },
+        {
+          "id": "PART-4",
+          "label": "Save failure screen",
+          "status": "open",
+          "refs": [
+            "SCR-6",
+            "OPEN-4"
+          ]
+        },
+        {
+          "id": "PART-5",
+          "label": "Not-selected result",
+          "status": "open",
+          "refs": [
+            "SCR-7",
+            "OPEN-1"
+          ]
+        },
+        {
+          "id": "PART-6",
+          "label": "Coordinator lottery screens",
+          "status": "open",
+          "refs": [
+            "OPEN-3"
+          ]
+        }
+      ],
+      "design": [
+        {
+          "id": "PART-7",
+          "label": "Visual design of the plot size choice",
+          "status": "decided",
+          "refs": [
+            "HAND-1"
+          ]
+        },
+        {
+          "id": "PART-8",
+          "label": "Display rules (colours, type sizes)",
+          "status": "proposed",
+          "refs": [
+            "DEC-11"
+          ]
+        }
+      ],
+      "structure": [
+        {
+          "id": "PART-9",
+          "label": "Fixed screen order",
+          "status": "decided",
+          "refs": [
+            "DEC-1"
+          ]
+        },
+        {
+          "id": "PART-10",
+          "label": "Eligibility stop",
+          "status": "decided",
+          "refs": [
+            "DEC-2"
+          ]
+        },
+        {
+          "id": "PART-11",
+          "label": "Read only after submit; fixes go through a coordinator",
+          "status": "decided",
+          "refs": [
+            "DEC-3"
+          ]
+        },
+        {
+          "id": "PART-12",
+          "label": "Review marks missing fields",
+          "status": "proposed",
+          "refs": [
+            "DEC-8"
+          ]
+        },
+        {
+          "id": "PART-13",
+          "label": "How a household is identified",
+          "status": "open",
+          "refs": [
+            "OPEN-2"
+          ]
+        }
+      ],
+      "backend": [
+        {
+          "id": "PART-15",
+          "label": "Submitted applications",
+          "status": "decided",
+          "refs": [
+            "DATA-2",
+            "DEC-3"
+          ],
+          "kind": "store",
+          "retention": {
+            "text": "undecided",
+            "refs": [
+              "OPEN-7"
+            ]
+          }
+        },
+        {
+          "id": "PART-19",
+          "label": "Other gardens on file",
+          "status": "open",
+          "refs": [
+            "DEC-2",
+            "EX-17",
+            "OPEN-8"
+          ],
+          "kind": "store",
+          "retention": {
+            "text": "undecided",
+            "refs": [
+              "OPEN-8"
+            ]
+          }
+        },
+        {
+          "id": "PART-16",
+          "label": "One application per household check",
+          "status": "decided",
+          "refs": [
+            "DEC-5"
+          ]
+        },
+        {
+          "id": "PART-17",
+          "label": "Status link email",
+          "status": "decided",
+          "refs": [
+            "DEC-6"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "from": "ui",
+          "to": "backend",
+          "label": "Submits the application",
+          "refs": [
+            "DEC-3",
+            "TR-5"
+          ]
+        },
+        {
+          "from": "backend",
+          "to": "ui",
+          "label": "Status for the status screen",
+          "refs": [
+            "DEC-4"
+          ]
+        },
+        {
+          "from": "structure",
+          "to": "ui",
+          "label": "Screen order and stops",
+          "refs": [
+            "DEC-1",
+            "DEC-2"
+          ]
+        },
+        {
+          "from": "structure",
+          "to": "backend",
+          "label": "Read only, one per household",
+          "refs": [
+            "DEC-3",
+            "DEC-5"
+          ]
+        },
+        {
+          "from": "design",
+          "to": "ui",
+          "label": "Plot choice design handed off",
+          "refs": [
+            "HAND-1"
+          ]
+        }
+      ]
+    },
+    "channels": [
+      {
+        "id": "CH-1",
+        "label": "Email",
+        "refs": [
+          "EX-21",
+          "DEC-6"
+        ]
+      }
+    ],
+    "data_flows": [
+      {
+        "id": "MOVE-7",
+        "from": "PART-19",
+        "to": "LANE-1",
+        "label": "Nearest other garden, if one is on file",
+        "refs": [
+          "DEC-2",
+          "EX-17",
+          "OPEN-8"
+        ]
+      },
+      {
+        "id": "MOVE-1",
+        "from": "LANE-1",
+        "to": "PART-15",
+        "label": "Answers from the four screens, at submit",
+        "refs": [
+          "DEC-1",
+          "DEC-3",
+          "TR-5"
+        ],
+        "data": "DATA-2"
+      },
+      {
+        "id": "MOVE-3",
+        "from": "PART-15",
+        "to": "LANE-3",
+        "label": "All applications, as a spreadsheet",
+        "refs": [
+          "DEC-7",
+          "EX-13"
+        ],
+        "data": "DATA-2"
+      },
+      {
+        "id": "MOVE-4",
+        "from": "LANE-3",
+        "to": "PART-15",
+        "label": "Lottery result",
+        "refs": [
+          "TR-8",
+          "OPEN-3"
+        ],
+        "data": "DATA-2"
+      },
+      {
+        "id": "MOVE-8",
+        "from": "PART-15",
+        "to": "PART-17",
+        "label": "Email address, if the box is ticked",
+        "refs": [
+          "DEC-6",
+          "DEC-10"
+        ]
+      },
+      {
+        "id": "MOVE-5",
+        "from": "PART-17",
+        "to": "CH-1",
+        "label": "Status link",
+        "refs": [
+          "DEC-6"
+        ]
+      },
+      {
+        "id": "MOVE-6",
+        "from": "CH-1",
+        "to": "LANE-1",
+        "label": "Status link",
+        "refs": [
+          "DEC-6",
+          "EX-21"
+        ]
+      }
+    ],
+    "intent_links": [
+      {
+        "id": "LINE-1",
+        "intent": {
+          "label": "See the status after submitting",
+          "refs": [
+            "REQ-5",
+            "REQ-11"
+          ]
+        },
+        "rule": {
+          "label": "Status link only when the box is ticked",
+          "refs": [
+            "DEC-6",
+            "DEC-10"
+          ]
+        },
+        "experience": {
+          "label": "Without the box, no way to learn the result",
+          "refs": [
+            "XP-2"
+          ]
+        },
+        "alignment": "conflict",
+        "note": "An applicant who leaves the box empty sees 'received' once and then has no way back to the status.",
+        "refs": [
+          "MIS-4"
+        ]
+      },
+      {
+        "id": "LINE-2",
+        "intent": {
+          "label": "Learn the lottery result",
+          "refs": [
+            "REQ-5"
+          ]
+        },
+        "rule": {
+          "label": "Three status labels, none for 'not selected'",
+          "refs": [
+            "DEC-4",
+            "OPEN-1"
+          ]
+        },
+        "experience": {
+          "label": "A not-selected applicant sees nothing decided",
+          "refs": [
+            "XP-5"
+          ]
+        },
+        "alignment": "blank",
+        "note": "The PRD names three status values and no outcome for applicants who are not selected.",
+        "refs": [
+          "MIS-1",
+          "OPEN-1"
+        ]
+      },
+      {
+        "id": "LINE-3",
+        "intent": {
+          "label": "One application per household",
+          "refs": [
+            "REQ-8"
+          ]
+        },
+        "rule": {
+          "label": "Second application refused at submit",
+          "refs": [
+            "DEC-5",
+            "OPEN-2"
+          ]
+        },
+        "experience": {
+          "label": "Whether a second member is refused is unknown",
+          "refs": [
+            "XP-6"
+          ]
+        },
+        "alignment": "blank",
+        "note": "No rule says what identifies a household, so the refusal cannot be built or predicted.",
+        "refs": [
+          "MIS-3",
+          "OPEN-2"
+        ]
+      },
+      {
+        "id": "LINE-4",
+        "intent": {
+          "label": "Apply through a few short screens",
+          "refs": [
+            "REQ-1"
+          ]
+        },
+        "rule": {
+          "label": "Fixed order of four screens",
+          "refs": [
+            "DEC-1"
+          ]
+        },
+        "experience": {
+          "label": "Four short screens, then 'received'",
+          "refs": [
+            "XP-1"
+          ]
+        },
+        "alignment": "aligned",
+        "note": "A phone applicant goes through four screens and sees 'received'.",
+        "refs": []
+      },
+      {
+        "id": "LINE-5",
+        "intent": {
+          "label": "Outside the area cannot continue",
+          "refs": [
+            "REQ-2"
+          ]
+        },
+        "rule": {
+          "label": "Eligibility screen blocks the next step",
+          "refs": [
+            "DEC-2"
+          ]
+        },
+        "experience": {
+          "label": "Stops and sees the nearest garden if one is on file",
+          "refs": [
+            "XP-4"
+          ]
+        },
+        "alignment": "aligned",
+        "note": "The applicant cannot go on past the first screen.",
+        "refs": []
+      },
+      {
+        "id": "LINE-6",
+        "intent": {
+          "label": "Coordinators see and export all",
+          "refs": [
+            "REQ-10"
+          ]
+        },
+        "rule": {
+          "label": "List of all applications with export",
+          "refs": [
+            "DEC-7"
+          ]
+        },
+        "experience": {
+          "label": "A coordinator exports the list",
+          "refs": [
+            "XP-8"
+          ]
+        },
+        "alignment": "aligned",
+        "note": "A coordinator sees every application and exports them.",
+        "refs": []
+      },
+      {
+        "id": "LINE-7",
+        "intent": {
+          "label": "Fix a mistake after submitting",
+          "refs": [
+            "REQ-6",
+            "REQ-7"
+          ]
+        },
+        "rule": {
+          "label": "Read only after submit; ask a coordinator",
+          "refs": [
+            "DEC-3"
+          ]
+        },
+        "experience": {
+          "label": "The applicant contacts a coordinator",
+          "refs": []
+        },
+        "alignment": "aligned",
+        "note": "The answer to Q1 replaces the PRD rule that applicants can edit before the lottery.",
+        "refs": []
+      },
+      {
+        "id": "LINE-8",
+        "intent": {
+          "label": "Submit the application",
+          "refs": [
+            "REQ-1"
+          ]
+        },
+        "rule": {
+          "label": "Behaviour after a failed save is not chosen",
+          "refs": [
+            "OPEN-4"
+          ]
+        },
+        "experience": {
+          "label": "Answers kept, or start over",
+          "refs": [
+            "XP-7"
+          ]
+        },
+        "alignment": "conflict",
+        "note": "What the applicant sees after a failed save is one of two options, and neither is chosen.",
+        "refs": [
+          "MIS-2",
+          "OPEN-4"
+        ]
+      },
+      {
+        "id": "LINE-9",
+        "intent": {
+          "label": "Finish in under 5 minutes",
+          "refs": [
+            "REQ-9"
+          ]
+        },
+        "rule": {
+          "label": "Four short screens in a fixed order",
+          "refs": [
+            "DEC-1",
+            "HYP-1"
+          ]
+        },
+        "experience": {
+          "label": "How long it takes is not measured",
+          "refs": []
+        },
+        "alignment": "unverified",
+        "note": "The owner guessed the 5 minute target and nobody has timed it.",
+        "refs": [
+          "HYP-1"
+        ]
+      }
+    ]
+  }
+}

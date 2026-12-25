@@ -1,0 +1,406 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:uigwe:schema:contract:0.3",
+  "title": "Uigwe contract",
+  "description": "Source excerpts, requirements, constraints, decisions, hypotheses, open items and versions for one service. Optional 'picture' section (what the Illustrate page draws: service flow, four components, data movement, intent to experience). Optional 'walk' section (Walk step): user conditions, provisional components, tasks with state transitions, experience predictions, intent mismatches and a place for post-build observations. Chain: excerpt -> requirement (interpretation) -> constraint -> decision. Only the keywords type, const, enum, required, properties, additionalProperties, items, minItems, minLength, minimum, pattern, oneOf and $ref are used, so the bundled standard-library validator can check it.",
+  "type": "object",
+  "required": ["contract_format", "version", "project", "sources", "excerpts", "user_types", "requirements", "constraints", "decisions", "hypotheses", "open_items", "operations", "design"],
+  "additionalProperties": false,
+  "properties": {
+    "contract_format": {"description": "Version 0.3 added the optional picture section. Contracts marked 0.1 or 0.2 are rejected; change the value to 0.3, and a contract without picture still passes.", "const": "uigwe-contract/0.3"},
+    "meta": {
+      "description": "Run metadata. Excluded from the canonical hash.",
+      "type": "object",
+      "properties": {
+        "generated_at": {"type": "string"},
+        "run_id": {"type": "string"}
+      }
+    },
+    "version": {
+      "type": "object",
+      "required": ["number"],
+      "additionalProperties": false,
+      "properties": {
+        "number": {"type": "integer", "minimum": 1},
+        "previous_hash": {"type": ["string", "null"], "pattern": "^sha256:[0-9a-f]{64}$"},
+        "changes": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "project": {
+      "type": "object",
+      "required": ["name", "summary"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "summary": {"type": "string", "minLength": 1}
+      }
+    },
+    "sources": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/source"}},
+    "excerpts": {"type": "array", "items": {"$ref": "#/$defs/excerpt"}},
+    "user_types": {"type": "array", "items": {"$ref": "#/$defs/user_type"}},
+    "requirements": {"type": "array", "items": {"$ref": "#/$defs/requirement"}},
+    "constraints": {"type": "array", "items": {"$ref": "#/$defs/constraint"}},
+    "decisions": {"type": "array", "items": {"$ref": "#/$defs/decision"}},
+    "hypotheses": {"type": "array", "items": {"$ref": "#/$defs/hypothesis"}},
+    "open_items": {"type": "array", "items": {"$ref": "#/$defs/open_item"}},
+    "operations": {"type": "array", "items": {"$ref": "#/$defs/operation"}},
+    "design": {"$ref": "#/$defs/design"},
+    "walk": {"$ref": "#/$defs/walk"},
+    "picture": {"$ref": "#/$defs/picture"},
+    "rounds": {"description": "Question rounds: what was asked, the answers word for word, and what each answer changed. Present (even empty) once question rounds are in use; then every question and proposal needs importance.", "type": "array", "items": {"$ref": "#/$defs/round"}},
+    "start_policy": {"const": "core_questions", "description": "Use core questions as the approval gate and build with documented proposals. Omit for legacy contracts."},
+    "implementer_probe": {"$ref": "#/$defs/implementer_probe"}
+  },
+  "$defs": {
+    "option_outcomes": {"type": "array", "items": {"type": "object", "required": ["storage", "screens", "raises", "adds_steps"], "additionalProperties": false, "properties": {"storage": {"type": "string", "minLength": 1}, "screens": {"type": "string", "minLength": 1}, "raises": {"type": "array", "items": {"type": "string", "minLength": 1}}, "adds_steps": {"type": "array", "items": {"type": "string", "minLength": 1}}}}},
+    "start_impact": {"type": "object", "required": ["level", "reason"], "additionalProperties": false,
+      "properties": {"level": {"enum": ["core", "other"]}, "reason": {"type": "string", "minLength": 1}}},
+    "probe_sources": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["run", "finding"],
+      "additionalProperties": false, "properties": {"run": {"type": "string", "minLength": 1},
+        "finding": {"type": "integer", "minimum": 1}}}},
+    "implementer_probe": {"type": "object", "required": ["run", "input_hash", "contract_hash", "findings"],
+      "additionalProperties": false, "properties": {"run": {"type": "string", "minLength": 1},
+        "input_hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+        "contract_hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+        "findings": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "ready_steps": {"type": "array", "items": {"type": "string", "pattern": "^STEP-[0-9]+$"}},
+        "set_aside": {"description": "Findings kept out of the questions: about the draft itself (draft), or a non-core decision on steps outside the tested scope (held_step), asked again when a later probe tests those steps.", "type": "array", "items": {"type": "object", "required": ["finding", "kind", "reason"], "additionalProperties": false,
+          "properties": {"finding": {"type": "integer", "minimum": 1}, "kind": {"enum": ["draft", "held_step"]},
+            "reason": {"type": "string", "minLength": 1},
+            "steps": {"type": "array", "items": {"type": "string", "pattern": "^STEP-[0-9]+$"}}}}},
+        "previous_runs": {"type": "array", "items": {"$ref": "#/$defs/implementer_probe"}}}},
+    "importance": {"description": "What makes a question come first: the effect of a wrong answer on the user (failure_impact), how many other decisions rest on it (reach), and how hard it is to change after building (change_cost).", "type": "object", "required": ["failure_impact", "reach", "change_cost"], "additionalProperties": false, "properties": {"failure_impact": {"enum": ["high", "medium", "low"]}, "reach": {"enum": ["high", "medium", "low"]}, "change_cost": {"enum": ["high", "medium", "low"]}}},
+    "depends_on": {"description": "Questions, proposals or hypotheses that must be settled before this one is asked.", "type": "array", "items": {"type": "string", "pattern": "^(OPEN|DEC|HYP|MIS)-[0-9]+$"}},
+    "round_asked": {"type": "object", "required": ["question", "pictured"], "additionalProperties": false, "properties": {"question": {"type": "string", "pattern": "^(OPEN|DEC|MIS)-[0-9]+$"}, "pictured": {"description": "Picture items (flow steps and lines, component items, data movements, intent lines, screens) that pointed at the question when it was asked, as next_questions.py lists them.", "$ref": "#/$defs/id_list"}}},
+    "round_answer": {"type": "object", "required": ["id", "question", "kind", "excerpts"], "additionalProperties": false, "properties": {"id": {"type": "string", "pattern": "^ANS-[0-9]+$"}, "question": {"type": "string", "pattern": "^(OPEN|DEC|MIS)-[0-9]+$"}, "kind": {"description": "option: the choice line names an option number. none_fit: the choice line says no option fits. free: an answer or comment without an option (a question that needs planning, or a comment only). no_answer: every line is empty.", "enum": ["option", "none_fit", "free", "no_answer", "bulk_accept"]}, "option": {"type": "integer", "minimum": 1}, "excerpts": {"description": "The answer lines word for word, as record_answers.py cuts them, including empty lines.", "$ref": "#/$defs/excerpt_ids"}}},
+    "round_change": {"type": "object", "required": ["answer", "decisions", "items"], "additionalProperties": false, "properties": {"answer": {"type": "string", "pattern": "^ANS-[0-9]+$"}, "decisions": {"description": "Decisions made or confirmed from this answer.", "type": "array", "items": {"type": "string", "pattern": "^DEC-[0-9]+$"}}, "items": {"description": "Picture items, open items and walk items changed by this answer.", "$ref": "#/$defs/id_list"}, "note": {"type": "string", "minLength": 1}}},
+    "round": {"type": "object", "required": ["number", "asked_version", "asked"], "additionalProperties": false, "properties": {"pending_followups": {"type": "array", "items": {"type": "string", "minLength": 1}}, "pending_work": {"type": "array", "items": {"type": "string", "minLength": 1}}, "pending_agent": {"type": "array", "items": {"type": "string", "pattern": "^ANS-[0-9]+$"}}, "agent_review": {"type": "array", "items": {"type": "string", "minLength": 1}}, "previous_questions": {"$ref": "#/$defs/id_list"}, "previous_scope": {"type": "array", "items": {"type": "object", "required": ["id", "label", "verdict", "reasons"], "additionalProperties": false, "properties": {"id": {"type": "string", "pattern": "^STEP-[0-9]+$"}, "label": {"type": "string"}, "verdict": {"type": "string"}, "reasons": {"type": "array", "items": {"type": "string"}}}}}, "mode": {"enum": ["interview"]}, "number": {"type": "integer", "minimum": 1}, "asked_version": {"description": "Contract version the questions were asked from.", "type": "integer", "minimum": 1}, "version": {"description": "Contract version in which the answers were applied.", "type": "integer", "minimum": 1}, "source": {"description": "The saved answer file.", "type": "string", "pattern": "^SRC-[0-9]+$"}, "asked": {"type": "array", "items": {"$ref": "#/$defs/round_asked"}}, "answers": {"type": "array", "items": {"$ref": "#/$defs/round_answer"}}, "changes": {"type": "array", "items": {"$ref": "#/$defs/round_change"}}}},
+    "id_list": {"type": "array", "items": {"type": "string", "pattern": "^[A-Z]+-[0-9]+$"}},
+    "excerpt_ids": {"type": "array", "items": {"type": "string", "pattern": "^EX-[0-9]+$"}},
+    "user_type_ids": {"type": "array", "items": {"type": "string", "pattern": "^UT-[0-9]+$"}},
+    "source": {
+      "type": "object",
+      "required": ["id", "path", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^SRC-[0-9]+$"},
+        "path": {"description": "Path relative to the contract file. Absolute paths and '..' segments are not allowed.", "type": "string", "pattern": "^(?!/)(?!.*(^|/)\\.\\.(/|$))[^\\\\]+$"},
+        "kind": {"enum": ["prd", "concept", "answers", "other", "test_answers"]}
+      }
+    },
+    "excerpt": {
+      "type": "object",
+      "required": ["id", "source", "location", "quote"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^EX-[0-9]+$"},
+        "source": {"type": "string", "pattern": "^SRC-[0-9]+$"},
+        "location": {
+          "description": "1-based line and 1-based column (Unicode code points) where the quote starts.",
+          "type": "object",
+          "required": ["line", "column"],
+          "additionalProperties": false,
+          "properties": {
+            "line": {"type": "integer", "minimum": 1},
+            "column": {"type": "integer", "minimum": 1}
+          }
+        },
+        "quote": {"description": "The source text copied character for character, made of whole sentences.", "type": "string", "minLength": 1}
+      }
+    },
+    "user_type": {
+      "type": "object",
+      "required": ["id", "name", "excerpts"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^UT-[0-9]+$"},
+        "name": {"type": "string", "minLength": 1},
+        "description": {"type": "string"},
+        "excerpts": {"$ref": "#/$defs/excerpt_ids"}
+      }
+    },
+    "assertion": {
+      "description": "A normalized value that a requirement fixes. Two active requirements with the same key and different values conflict.",
+      "type": "object",
+      "required": ["key", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "key": {"type": "string", "pattern": "^[a-z0-9_.]+$"},
+        "value": {"type": "string", "minLength": 1}
+      }
+    },
+    "assumed_number": {
+      "type": "object",
+      "required": ["value", "hypothesis"],
+      "additionalProperties": false,
+      "properties": {
+        "value": {"type": "string", "pattern": "^[0-9][0-9.,]*$"},
+        "hypothesis": {"type": "string", "pattern": "^HYP-[0-9]+$"}
+      }
+    },
+    "requirement": {
+      "type": "object",
+      "required": ["id", "priority", "status", "statement", "interpretation", "excerpts", "user_types"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^REQ-[0-9]+$"},
+        "priority": {"enum": ["must", "should", "could"]},
+        "status": {"enum": ["active", "withdrawn"]},
+        "statement": {"type": "string", "minLength": 1},
+        "interpretation": {"type": "string", "minLength": 1},
+        "excerpts": {"$ref": "#/$defs/excerpt_ids"},
+        "user_types": {"$ref": "#/$defs/user_type_ids"},
+        "asserts": {"type": "array", "items": {"$ref": "#/$defs/assertion"}},
+        "assumed_numbers": {"type": "array", "items": {"$ref": "#/$defs/assumed_number"}}
+      }
+    },
+    "constraint": {
+      "type": "object",
+      "required": ["id", "statement", "derived_from", "reasoning"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^CON-[0-9]+$"},
+        "statement": {"type": "string", "minLength": 1},
+        "derived_from": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^REQ-[0-9]+$"}},
+        "reasoning": {"type": "string", "minLength": 1},
+        "excerpts": {"$ref": "#/$defs/excerpt_ids"},
+        "assumed_numbers": {"type": "array", "items": {"$ref": "#/$defs/assumed_number"}}
+      }
+    },
+    "exclusion": {
+      "type": "object",
+      "required": ["user_type", "evidence"],
+      "additionalProperties": false,
+      "properties": {
+        "user_type": {"type": "string", "pattern": "^UT-[0-9]+$"},
+        "evidence": {"$ref": "#/$defs/excerpt_ids"}
+      }
+    },
+    "decision": {
+      "type": "object",
+      "required": ["id", "component", "status", "title", "choice", "evidence", "addresses"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^DEC-[0-9]+$"},
+        "component": {"enum": ["ui", "design", "structure", "backend", "scope"]},
+        "status": {"description": "decided: the source says it. discretion: the source fixes the outcome (bounds) and leaves the means to the implementer. proposed: the agent filled it in and the user has to confirm it; needs a rationale.", "enum": ["decided", "discretion", "proposed"]},
+        "title": {"type": "string", "minLength": 1},
+        "choice": {"type": "string", "minLength": 1},
+        "bounds": {"description": "Required when status is discretion: what the implementer may not violate.", "type": "string", "minLength": 1},
+        "rationale": {"type": "string"},
+        "rework": {"description": "What to implement again if this proposal changes.", "type": "string", "minLength": 1},
+        "steps": {"description": "Service-flow steps where the proposal applies.", "type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^STEP-[0-9]+$"}},
+        "probe_sources": {"$ref": "#/$defs/probe_sources"},
+        "evidence": {"description": "Excerpt ids. At least one is required for decided and discretion decisions; the checker reports an empty list as UNSUPPORTED_DECISION. A proposed decision may cite the tentative words it rests on, or none.", "$ref": "#/$defs/excerpt_ids"},
+        "addresses": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^(REQ|CON)-[0-9]+$"}},
+        "resolves": {"type": "array", "items": {"type": "string", "pattern": "^REQ-[0-9]+$"}},
+        "applies_to": {"description": "User types the decision covers. Omit to cover every user type.", "$ref": "#/$defs/user_type_ids"},
+        "excluded_user_types": {"type": "array", "items": {"$ref": "#/$defs/exclusion"}},
+        "assumed_numbers": {"type": "array", "items": {"$ref": "#/$defs/assumed_number"}},
+        "display_number": {"description": "The number the page shows for this question, proposal or hypothesis. It stays the same from round to round. Without it the number is computed from the whole ledger (closed items included) in id order.", "type": "integer", "minimum": 1}, "importance": {"$ref": "#/$defs/importance"},
+        "depends_on": {"$ref": "#/$defs/depends_on"}
+      }
+    },
+    "hypothesis": {
+      "type": "object",
+      "required": ["id", "statement", "basis", "severity", "status", "affects"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^HYP-[0-9]+$"},
+        "statement": {"type": "string", "minLength": 1},
+        "basis": {"type": "string", "minLength": 1},
+        "severity": {"enum": ["critical", "minor"]},
+        "status": {"enum": ["unverified", "confirmed", "rejected"]},
+        "affects": {"$ref": "#/$defs/id_list"},
+        "check": {
+          "type": "object",
+          "required": ["method", "description"],
+          "additionalProperties": false,
+          "properties": {
+            "method": {"enum": ["small_test"]},
+            "description": {"type": "string", "minLength": 1}
+          }
+        },
+        "open_item": {"description": "Set when the hypothesis has no options to test and needs planning.", "type": "string", "pattern": "^OPEN-[0-9]+$"},
+        "display_number": {"description": "The number the page shows for this question, proposal or hypothesis. It stays the same from round to round. Without it the number is computed from the whole ledger (closed items included) in id order.", "type": "integer", "minimum": 1}, "importance": {"$ref": "#/$defs/importance"},
+        "depends_on": {"$ref": "#/$defs/depends_on"}
+      }
+    },
+    "open_item": {
+      "type": "object",
+      "required": ["id", "question", "kind", "severity", "status", "affects"],
+      "additionalProperties": false,
+      "properties": {
+        "interview_batch": {"description": "Detail interview queue batch. Use 1 for the initial questions and increase it for questions raised by an answer.", "type": "integer", "minimum": 1},
+        "closure_reason": {"description": "Why an interview question no longer applies after another decision.", "type": "string", "minLength": 1},
+        "default_proposal": {"type": "string", "pattern": "^DEC-[0-9]+$", "description": "Revisable default for a non-core question."},
+        "start_impact": {"$ref": "#/$defs/start_impact"},
+        "probe_sources": {"$ref": "#/$defs/probe_sources"},
+        "id": {"type": "string", "pattern": "^OPEN-[0-9]+$"},
+        "question": {"type": "string", "minLength": 1},
+        "kind": {"description": "options: the answer can be chosen from listed options. blank: no options exist yet; planning is needed and the situation is reported to the user.", "enum": ["options", "blank"]},
+        "options": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "situation_report": {"type": "string", "minLength": 1},
+        "severity": {"enum": ["critical", "minor"]},
+        "status": {"enum": ["open", "resolved"]},
+        "resolved_by": {"type": "string", "pattern": "^DEC-[0-9]+$"},
+        "affects": {"$ref": "#/$defs/id_list"},
+        "conflict": {"description": "Requirement ids whose conflict this item registers.", "type": "array", "items": {"type": "string", "pattern": "^REQ-[0-9]+$"}},
+        "anchor": {"$ref": "#/$defs/flow_anchor"},
+        "option_outcomes": {"$ref": "#/$defs/option_outcomes"}, "option_effects": {"$ref": "#/$defs/option_effects"},
+        "recommendation": {"description": "Why the first option is recommended, in one sentence. Options are listed with the recommended one first.", "type": "string", "minLength": 1},
+        "display_number": {"description": "The number the page shows for this question, proposal or hypothesis. It stays the same from round to round. Without it the number is computed from the whole ledger (closed items included) in id order.", "type": "integer", "minimum": 1}, "importance": {"$ref": "#/$defs/importance"},
+        "depends_on": {"$ref": "#/$defs/depends_on"}
+      }
+    },
+    "state_entry": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["ref"],
+          "additionalProperties": false,
+          "properties": {"ref": {"type": "string", "pattern": "^(DEC|OPEN|HYP|REQ)-[0-9]+$"}}
+        },
+        {
+          "type": "object",
+          "required": ["not_applicable"],
+          "additionalProperties": false,
+          "properties": {"not_applicable": {"type": "string", "minLength": 1}}
+        }
+      ]
+    },
+    "operation": {
+      "description": "A user-visible action. Required states by kind: display = ready, empty, load_error; submit = success, validation_error, failure, duplicate; async = pending, success, failure, revisit.",
+      "type": "object",
+      "required": ["id", "name", "kind", "for", "states"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^OP-[0-9]+$"},
+        "name": {"type": "string", "minLength": 1},
+        "kind": {"enum": ["display", "submit", "async"]},
+        "for": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^REQ-[0-9]+$"}},
+        "states": {"type": "object", "additionalProperties": {"$ref": "#/$defs/state_entry"}}
+      }
+    },
+    "design": {
+      "type": "object",
+      "required": ["asset_source", "handoff_points"],
+      "additionalProperties": false,
+      "properties": {
+        "asset_source": {
+          "description": "Design asset bundle (tokens, components) from a separate design tool. Uigwe stops at mockup-level concept sketches. If no bundle exists, bundle and version are null and fallback is minimal-default-tokens.",
+          "type": "object",
+          "required": ["bundle", "version", "fallback"],
+          "additionalProperties": false,
+          "properties": {
+            "bundle": {"type": ["string", "null"], "minLength": 1},
+            "version": {"type": ["string", "null"], "minLength": 1},
+            "fallback": {"type": ["string", "null"], "enum": ["minimal-default-tokens", null]}
+          }
+        },
+        "handoff_points": {
+          "description": "Places where detailed visual design is handed to the design tool.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "description", "decisions"],
+            "additionalProperties": false,
+            "properties": {
+              "id": {"type": "string", "pattern": "^HAND-[0-9]+$"},
+              "description": {"type": "string", "minLength": 1},
+              "decisions": {"type": "array", "items": {"type": "string", "pattern": "^DEC-[0-9]+$"}},
+              "screens": {"description": "The screens (SCR-n) whose visual design is handed over. The page prints the hand-off only on these screens.", "type": "array", "items": {"type": "string", "pattern": "^SCR-[0-9]+$"}}
+            }
+          }
+        }
+      }
+    },
+    "basis_ids": {"type": "array", "items": {"type": "string", "pattern": "^(EX|REQ|CON|DEC|HYP|OPEN)-[0-9]+$"}, "description": "Contract items a walk entry rests on. An entry that rests on a HYP or OPEN id is hypothesis-level.", "minItems": 1},
+    "model_refs": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^(EX|DEC|OPEN)-[0-9]+$"}},
+    "screen_frame": {
+      "type": "object", "required": ["id", "name", "refs"], "additionalProperties": false,
+      "properties": {"id": {"type": "string", "pattern": "^FRAME-[0-9]+$"}, "name": {"type": "string", "minLength": 1}, "refs": {"$ref": "#/$defs/model_refs"}}
+    },
+    "entity": {
+      "type": "object", "required": ["id", "name"], "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^ENT-[0-9]+$"},
+        "name": {"type": "string", "minLength": 1},
+        "identifier": {"type": "string", "minLength": 1},
+        "attributes": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "entity_relation": {
+      "type": "object", "required": ["id", "from", "to", "label", "refs"], "additionalProperties": false,
+      "properties": {"review_pending": {"type": "boolean"},
+        "id": {"type": "string", "pattern": "^REL-[0-9]+$"},
+        "from": {"type": "string", "pattern": "^ENT-[0-9]+$"},
+        "to": {"type": "string", "pattern": "^ENT-[0-9]+$"},
+        "label": {"type": "string", "minLength": 1},
+        "cardinality": {"enum": ["1:1", "1:N", "N:M"]},
+        "owner": {"enum": ["from", "to", "none"]},
+        "cascade_delete": {"type": "boolean", "description": "Whether deleting the from entity also deletes the related to entity."},
+        "refs": {"$ref": "#/$defs/model_refs"}
+      }
+    },
+    "screen": {
+      "type": "object", "description": "A screen or message the user sees.", "required": ["id","name","basis"], "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^SCR-[0-9]+$"},
+        "name": {"type": "string", "minLength": 1},
+        "description": {"type": "string"},
+        "basis": {"$ref": "#/$defs/basis_ids"},
+        "step": {"description": "The service flow step (picture) this screen belongs to.", "type": "string", "pattern": "^STEP-[0-9]+$"},
+        "frame": {"description": "The common frame from walk.components.frames.", "type": "string", "pattern": "^FRAME-[0-9]+$"},
+        "route": {"description": "The documented application path.", "type": "string", "minLength": 1},
+        "parent": {"description": "The enclosing screen, not the preceding step.", "type": "string", "pattern": "^SCR-[0-9]+$"},
+        "placement_refs": {"$ref": "#/$defs/model_refs"},
+        "blocks": {"description": "Concept blocks of the screen, in order. Without blocks the page says the screen is not specified.", "type": "array", "items": {"$ref": "#/$defs/screen_block"}}
+      }
+    },
+    "data_item": {"type": "object", "description": "Stored or sent data and its lifetime.", "required": ["id", "name", "basis"], "additionalProperties": false, "properties": {"id": {"type": "string", "pattern": "^DATA-[0-9]+$"}, "name": {"type": "string", "minLength": 1}, "description": {"type": "string"}, "basis": {"$ref": "#/$defs/basis_ids"}, "lifetime": {"type": "string"}}},
+    "permission": {"type": "object", "description": "Who may perform an action.", "required": ["id", "name", "basis", "granted_to"], "additionalProperties": false, "properties": {"id": {"type": "string", "pattern": "^PERM-[0-9]+$"}, "name": {"type": "string", "minLength": 1}, "description": {"type": "string"}, "basis": {"$ref": "#/$defs/basis_ids"}, "granted_to": {"$ref": "#/$defs/user_type_ids"}}},
+    "wait_notice": {"type": "object", "description": "What the user is told while waiting. Progress, cancelling and leaving are stated separately.", "required": ["says", "screen", "progress", "cancellable", "can_leave"], "additionalProperties": false, "properties": {"says": {"type": "string", "minLength": 1}, "screen": {"type": ["string", "null"], "pattern": "^SCR-[0-9]+$"}, "progress": {"enum": ["shown", "not_shown"]}, "cancellable": {"type": "boolean"}, "can_leave": {"type": "boolean"}}},
+    "timing": {"type": "object", "description": "How long a transition takes for the user. A timing with wait true needs a notice.", "required": ["id", "name", "basis", "wait"], "additionalProperties": false, "properties": {"id": {"type": "string", "pattern": "^TIME-[0-9]+$"}, "name": {"type": "string", "minLength": 1}, "description": {"type": "string"}, "basis": {"$ref": "#/$defs/basis_ids"}, "wait": {"type": "boolean"}, "duration": {"description": "Known or assumed duration. null when unknown. Do not invent one.", "type": ["string", "null"]}, "notice": {"$ref": "#/$defs/wait_notice"}}},
+    "recovery": {"type": "object", "description": "How the user gets back on track. kind none means recovery is impossible; undecided means nobody has decided.", "required": ["id", "name", "basis", "kind"], "additionalProperties": false, "properties": {"id": {"type": "string", "pattern": "^REC-[0-9]+$"}, "name": {"type": "string", "minLength": 1}, "description": {"type": "string"}, "basis": {"$ref": "#/$defs/basis_ids"}, "kind": {"enum": ["retry", "edit", "restart", "contact", "return_link", "none", "undecided"]}}},
+    "transition_ref": {"oneOf": [{"type": "object", "required": ["ref"], "additionalProperties": false, "properties": {"ref": {"type": "string", "pattern": "^(SCR|DATA|PERM|TIME|REC)-[0-9]+$"}}}, {"type": "object", "required": ["not_applicable"], "additionalProperties": false, "properties": {"not_applicable": {"type": "string", "minLength": 1}}}]},
+    "state_end": {"oneOf": [{"type": "object", "description": "An accepted end: the task stops here on purpose.", "required": ["reason", "basis"], "additionalProperties": false, "properties": {"reason": {"type": "string", "minLength": 1}, "basis": {"$ref": "#/$defs/basis_ids"}}}, {"type": "object", "description": "A known gap recorded as a mismatch.", "required": ["mismatch"], "additionalProperties": false, "properties": {"mismatch": {"type": "string", "pattern": "^MIS-[0-9]+$"}}}]},
+    "task_state": {"type": "object", "required": ["id", "name", "kind"], "additionalProperties": false, "properties": {"id": {"type": "string", "pattern": "^ST-[0-9]+$"}, "name": {"type": "string", "minLength": 1}, "kind": {"enum": ["start", "step", "waiting", "away", "done", "failure"]}, "end": {"description": "Required for a reachable non-done state with no way to a done state.", "$ref": "#/$defs/state_end"}, "notify": {"description": "For a failure state: how the user learns it (a decision or an excerpt), or the question that asks it. Without it the screen of the transition into it, or its open mismatch, is used.", "$ref": "#/$defs/id_list"}}},
+    "transition": {"type": "object", "description": "One step between two states. screen, data, permission, time and recovery are each a component reference or a not_applicable reason. The checker reports a missing one.", "required": ["id", "from", "to", "actor", "action"], "additionalProperties": false, "properties": {"id": {"type": "string", "pattern": "^TR-[0-9]+$"}, "from": {"type": "string", "pattern": "^ST-[0-9]+$"}, "to": {"type": "string", "pattern": "^ST-[0-9]+$"}, "actor": {"description": "user: the person in the task's user condition. system: the service. UT-n: another user type.", "type": "string", "pattern": "^(user|system|UT-[0-9]+)$"}, "action": {"type": "string", "minLength": 1}, "screen": {"$ref": "#/$defs/transition_ref"}, "data": {"$ref": "#/$defs/transition_ref"}, "permission": {"$ref": "#/$defs/transition_ref"}, "time": {"$ref": "#/$defs/transition_ref"}, "recovery": {"$ref": "#/$defs/transition_ref"}}},
+    "user_condition": {"type": "object", "description": "One kind of user in one starting situation.", "required": ["id", "user_type", "start_situation", "knows", "does_not_know", "basis"], "additionalProperties": false, "properties": {"id": {"type": "string", "pattern": "^UC-[0-9]+$"}, "user_type": {"type": "string", "pattern": "^UT-[0-9]+$"}, "start_situation": {"type": "string", "minLength": 1}, "knows": {"type": "array", "items": {"type": "string", "minLength": 1}}, "does_not_know": {"type": "array", "items": {"type": "string", "minLength": 1}}, "device": {"type": "string"}, "basis": {"$ref": "#/$defs/basis_ids"}}},
+    "task": {"type": "object", "description": "A representative task: what a user condition tries to finish, as states and transitions.", "required": ["id", "name", "goal", "user_conditions", "requirements", "start", "done", "states", "transitions"], "additionalProperties": false, "properties": {"id": {"type": "string", "pattern": "^TASK-[0-9]+$"}, "name": {"type": "string", "minLength": 1}, "goal": {"type": "string", "minLength": 1}, "user_conditions": {"type": "array", "items": {"type": "string", "pattern": "^UC-[0-9]+$"}, "minItems": 1}, "requirements": {"type": "array", "items": {"type": "string", "pattern": "^REQ-[0-9]+$"}}, "start": {"type": "string", "pattern": "^ST-[0-9]+$"}, "done": {"type": "array", "items": {"type": "string", "pattern": "^ST-[0-9]+$"}, "minItems": 1}, "via": {"type": "array", "items": {"type": "string", "pattern": "^ST-[0-9]+$"}, "description": "States the task scenario must pass through, in order (for example 'page closed' in a task about leaving and coming back)."}, "states": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/task_state"}}, "transitions": {"type": "array", "items": {"$ref": "#/$defs/transition"}}}},
+    "prediction": {"type": "object", "description": "Pre-build experience prediction, derived from components along a path of transitions. Not an observation.", "required": ["id", "task", "user_condition", "path", "scene", "detail", "intent"], "additionalProperties": false, "properties": {"review_pending": {"type": "boolean"}, "id": {"type": "string", "pattern": "^XP-[0-9]+$"}, "task": {"type": "string", "pattern": "^TASK-[0-9]+$"}, "user_condition": {"type": "string", "pattern": "^UC-[0-9]+$"}, "path": {"description": "Transition ids in order.", "type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^TR-[0-9]+$"}}, "scene": {"description": "Short sentences: what happens to the user.", "type": "string", "minLength": 1}, "detail": {"type": "object", "description": "Required by the checker: situation, action, visible_response, hidden_behavior, wait, next_actions, result, verify.", "additionalProperties": false, "properties": {"situation": {"type": "string"}, "action": {"type": "string"}, "visible_response": {"type": "string"}, "hidden_behavior": {"type": "string"}, "wait": {"type": "string"}, "next_actions": {"type": "string"}, "result": {"type": "string"}, "verify": {"type": "string"}}}, "evidence": {"type": "array", "items": {"type": "string", "pattern": "^(SCR|DATA|PERM|TIME|REC|DEC|REQ|CON|EX)-[0-9]+$"}, "description": "Components and contract items the prediction is derived from."}, "evidence_level": {"description": "derived: every input is confirmed. hypothesis: at least one input is a hypothesis or open item, listed in hypotheses. Required by the checker.", "enum": ["derived", "hypothesis"]}, "hypotheses": {"type": "array", "items": {"type": "string", "pattern": "^(HYP|OPEN)-[0-9]+$"}}, "intent": {"type": "object", "required": ["refs", "verdict"], "additionalProperties": false, "properties": {"refs": {"type": "array", "items": {"type": "string", "pattern": "^(REQ|EX)-[0-9]+$"}, "minItems": 1}, "verdict": {"enum": ["met", "mismatch", "unknown"]}, "mismatch": {"type": "string", "pattern": "^MIS-[0-9]+$"}}}}},
+    "mismatch": {"type": "object", "description": "A difference between the intent and the predicted experience. kind options is handled by a small test; kind blank needs planning and is reported to the user through a blank open item.", "required": ["id", "kind", "cause", "severity", "intent_refs", "predictions", "basis", "scope", "status"], "additionalProperties": false, "properties": {"start_impact": {"$ref": "#/$defs/start_impact"}, "id": {"type": "string", "pattern": "^MIS-[0-9]+$"}, "kind": {"enum": ["options", "blank"]}, "cause": {"enum": ["requirement", "design", "implementation", "user_hypothesis"]}, "severity": {"enum": ["critical", "minor"]}, "intent_refs": {"type": "array", "items": {"type": "string", "pattern": "^(REQ|EX)-[0-9]+$"}, "minItems": 1}, "predictions": {"type": "array", "items": {"type": "string", "pattern": "^XP-[0-9]+$"}}, "basis": {"type": "string", "minLength": 1}, "scope": {"type": "array", "items": {"type": "string", "pattern": "^TASK-[0-9]+$"}, "minItems": 1}, "blocks_completion": {"description": "True when the mismatch is that a task in scope cannot be completed. Only an open critical mismatch with this flag holds TASK_CANNOT_COMPLETE.", "type": "boolean"}, "status": {"enum": ["open", "resolved", "accepted"]}, "handling": {"oneOf": [{"type": "object", "required": ["small_test"], "additionalProperties": false, "properties": {"small_test": {"type": "object", "required": ["options", "test"], "additionalProperties": false, "properties": {"options": {"type": "array", "items": {"type": "string", "minLength": 1}}, "test": {"type": "string", "minLength": 1}}}}}, {"type": "object", "required": ["planning"], "additionalProperties": false, "properties": {"planning": {"type": "object", "required": ["open_item"], "additionalProperties": false, "properties": {"open_item": {"type": "string", "pattern": "^OPEN-[0-9]+$"}}}}}]}, "resolved_by": {"type": "string", "pattern": "^DEC-[0-9]+$"}, "question": {"description": "The question this mismatch asks the user, in one sentence. Shown as the title of its card; basis is shown under it.", "type": "string", "minLength": 1}, "anchor": {"$ref": "#/$defs/flow_anchor"}, "option_outcomes": {"$ref": "#/$defs/option_outcomes"}, "option_effects": {"$ref": "#/$defs/option_effects"}, "display_number": {"description": "The number the page shows for this question, proposal or hypothesis. It stays the same from round to round. Without it the number is computed from the whole ledger (closed items included) in id order.", "type": "integer", "minimum": 1}, "importance": {"$ref": "#/$defs/importance"}, "depends_on": {"$ref": "#/$defs/depends_on"}, "observations": {"type": "array", "items": {"type": "string", "pattern": "^OBS-[0-9]+$"}, "description": "Post-build: the observations this mismatch records. A mismatch with observations is a build finding and not part of the contract hash; with cause implementation it is not a question."}}},
+    "observation": {"type": "object", "description": "Post-build observation (Enforce step): what was seen when one check of the hand-off's verification contract, or one prediction, was tried on the build. Kept apart from predictions. Not part of the contract hash.", "required": ["id", "check", "source", "note", "evidence", "contract"], "additionalProperties": false, "properties": {"id": {"type": "string", "pattern": "^OBS-[0-9]+$"}, "check": {"type": "object", "description": "What was observed: a check of the verification contract (done state, failure path, experience line), a prediction, or something built that the scope does not hold (extra).", "required": ["kind"], "additionalProperties": false, "properties": {"kind": {"enum": ["done", "failure", "experience", "prediction", "extra"]}, "task": {"type": "string", "pattern": "^TASK-[0-9]+$"}, "state": {"type": "string", "pattern": "^ST-[0-9]+$"}, "line": {"type": "string", "pattern": "^LINE-[0-9]+$"}, "prediction": {"type": "string", "pattern": "^XP-[0-9]+$"}, "target": {"type": "string", "pattern": "^(STEP|DEC)-[0-9]+$", "description": "extra: the held step or the proposal that was built"}, "feature": {"type": "string", "minLength": 1, "description": "extra: something built that the contract does not have"}}}, "prediction": {"type": "string", "pattern": "^XP-[0-9]+$", "description": "The prediction the observation is compared with."}, "user_condition": {"type": "string", "pattern": "^UC-[0-9]+$"}, "input": {"type": "string", "description": "Input and data state the check was tried with."}, "note": {"type": "string", "minLength": 1, "description": "What was seen, in one or two sentences."}, "evidence": {"type": "array", "items": {"type": "string", "minLength": 1}, "description": "References to captures, logs or test output (file names). Their content is not stored."}, "source": {"enum": ["implementation", "user_test"]}, "contract": {"type": "object", "required": ["version", "hash"], "additionalProperties": false, "properties": {"version": {"type": "integer", "minimum": 1}, "hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}}}, "handoff": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$", "description": "Hash of the handoff.json the build was made from."}, "trials": {"type": "integer", "minimum": 1, "description": "How many times the check was tried in this condition. Default 1."}, "contract_result": {"enum": ["complies", "violates"], "description": "Written by the agent that records the observation: whether what was seen is what the contract says."}, "purpose_result": {"enum": ["met", "not_met", "unknown"], "description": "Written by the agent that records the observation: whether the intent of the check was reached."}, "prediction_result": {"enum": ["same", "differs"]}, "correction": {"type": "object", "required": ["evidence_level", "note"], "additionalProperties": false, "description": "When the observation differs from the prediction: the corrected basis of the prediction.", "properties": {"evidence_level": {"enum": ["derived", "hypothesis", "implementation", "user_test"]}, "hypotheses": {"type": "array", "items": {"type": "string", "pattern": "^(HYP|OPEN)-[0-9]+$"}}, "note": {"type": "string", "minLength": 1}}}, "mismatch": {"type": "string", "pattern": "^MIS-[0-9]+$"}}},
+    "build": {"type": "object", "description": "What the build was made from and what the implementer decided (Enforce step). Not part of the contract hash.", "additionalProperties": false, "properties": {"handoff": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}, "virtual": {"type": "boolean", "description": "True for made-up observation material (evaluation cases)."}, "assumed_released": {"type": "array", "items": {"type": "string", "pattern": "^STEP-[0-9]+$"}, "description": "Only with virtual: steps the made-up build treats as in scope."}, "note": {"type": "string"}, "tasks_done": {"type": "array", "items": {"type": "string", "pattern": "^TASK-[0-9]+$"}, "description": "Tasks recorded as checked to the end."}, "implementer_decisions": {"type": "array", "items": {"type": "object", "required": ["id", "text", "area"], "additionalProperties": false, "properties": {"id": {"type": "string", "pattern": "^IMPL-[0-9]+$"}, "text": {"type": "string", "minLength": 1}, "area": {"enum": ["library", "storage_structure", "communication", "file_layout", "wording", "waiting", "failure", "retention", "visibility", "other"]}, "step": {"type": "string", "pattern": "^STEP-[0-9]+$"}, "mismatch": {"type": "string", "pattern": "^MIS-[0-9]+$"}}}}}},
+    "walk": {"type": "object", "required": ["user_conditions", "components", "tasks", "predictions", "mismatches", "observations"], "additionalProperties": false, "properties": {"user_conditions": {"type": "array", "items": {"$ref": "#/$defs/user_condition"}}, "components": {"type": "object", "description": "Provisional components the experience is derived from.", "required": ["screens", "data", "permissions", "timings", "recoveries"], "additionalProperties": false, "properties": {"frames": {"type": "array", "items": {"$ref": "#/$defs/screen_frame"}}, "screens": {"type": "array", "items": {"$ref": "#/$defs/screen"}}, "data": {"type": "array", "items": {"$ref": "#/$defs/data_item"}}, "permissions": {"type": "array", "items": {"$ref": "#/$defs/permission"}}, "timings": {"type": "array", "items": {"$ref": "#/$defs/timing"}}, "recoveries": {"type": "array", "items": {"$ref": "#/$defs/recovery"}}}}, "tasks": {"type": "array", "items": {"$ref": "#/$defs/task"}}, "predictions": {"description": "Pre-build predictions.", "type": "array", "items": {"$ref": "#/$defs/prediction"}}, "mismatches": {"type": "array", "items": {"$ref": "#/$defs/mismatch"}}, "observations": {"description": "Post-build observations (Enforce step). Not part of the contract hash.", "type": "array", "items": {"$ref": "#/$defs/observation"}}, "build": {"$ref": "#/$defs/build"}}},
+    "screen_block": {"type": "object", "description": "One concept block of a screen. open names the question, or the proposal (a proposed DEC), when the block is not decided.", "required": ["kind", "label"], "additionalProperties": false, "properties": {"kind": {"enum": ["input", "selection", "list", "action", "notice", "status"]}, "label": {"type": "string", "minLength": 1}, "open": {"type": "string", "pattern": "^(OPEN|HYP|MIS|DEC)-[0-9]+$"}}},
+    "flow_anchor": {"description": "Where a question sits in picture.service_flow: a step id or an edge id.", "type": "string", "pattern": "^(STEP|FLOW)-[0-9]+$"},
+    "option_effects": {"description": "For a question with options: one sentence per option, in option order, on what the user goes through with that option. No recommendation.", "type": "array", "items": {"type": "string", "minLength": 1}},
+    "picture_refs": {"type": "array", "items": {"type": "string", "pattern": "^[A-Z]+-[0-9]+$"}},
+    "picture_fact": {"type": "object", "description": "A short mark on what kind of service this is (free, no account). refs: excerpts or decisions.", "required": ["label", "refs"], "additionalProperties": false, "properties": {"label": {"type": "string", "minLength": 1}, "refs": {"$ref": "#/$defs/picture_refs"}}},
+    "flow_lane": {"description": "A role lane: one or more user types, or the service itself (system).", "oneOf": [{"type": "object", "required": ["id", "label", "user_types"], "additionalProperties": false, "properties": {"id": {"type": "string", "pattern": "^LANE-[0-9]+$"}, "label": {"type": "string", "minLength": 1}, "user_types": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^UT-[0-9]+$"}}}}, {"type": "object", "required": ["id", "label", "system"], "additionalProperties": false, "properties": {"id": {"type": "string", "pattern": "^LANE-[0-9]+$"}, "label": {"type": "string", "minLength": 1}, "system": {"const": true}}}]},
+    "flow_step": {"type": "object", "description": "One step of the whole service flow. outside: a step outside the service (picking up a tool), which needs an excerpt.", "required": ["id", "lane", "kind", "label", "refs"], "additionalProperties": false, "properties": {"id": {"type": "string", "pattern": "^STEP-[0-9]+$"}, "lane": {"type": "string", "pattern": "^LANE-[0-9]+$"}, "kind": {"enum": ["start", "action", "decision", "wait", "end", "outside"]}, "label": {"description": "At most 16 characters in Korean, 28 in English.", "type": "string", "minLength": 1}, "refs": {"$ref": "#/$defs/picture_refs"}, "dialogue": {"description": "An excerpt that explicitly records words a person says at this step. The storyboard quotes it verbatim.", "type": "string", "pattern": "^EX-[0-9]+$"}, "criterion": {"description": "For a step that two or more lines leave: what decides which line is taken (a decision or an excerpt), or the question that asks it.", "$ref": "#/$defs/id_list"}, "notify": {"description": "For an end step: how the user learns the result (a decision or an excerpt, including a decision that the user is not told), or the question that asks it. Without it the result is known from a screen of the step or a message through a channel.", "$ref": "#/$defs/id_list"}, "empty": {"description": "A field of the hand-off that has nothing in it for this step: the decision or excerpt that says it has none, or the question that asks it. Without an entry an empty field is not decided.", "type": "object", "additionalProperties": false, "properties": {"screens": {"$ref": "#/$defs/id_list"}, "rules": {"$ref": "#/$defs/id_list"}, "storage": {"$ref": "#/$defs/id_list"}, "notices": {"$ref": "#/$defs/id_list"}}}}},
+    "flow_edge": {"type": "object", "description": "main: the normal path, one chain from a start step to an end step. branch: another way forward. return: back to an earlier step. label: the condition; required on edges that leave a decision step.", "required": ["id", "from", "to", "kind"], "additionalProperties": false, "properties": {"id": {"type": "string", "pattern": "^FLOW-[0-9]+$"}, "from": {"type": "string", "pattern": "^STEP-[0-9]+$"}, "to": {"type": "string", "pattern": "^STEP-[0-9]+$"}, "kind": {"enum": ["main", "branch", "return"]}, "label": {"type": "string", "minLength": 1}, "refs": {"description": "Optional source of the line. A line that rests on an OPEN or HYP id is drawn dashed.", "$ref": "#/$defs/picture_refs"}}},
+    "structure_item": {"type": "object", "description": "One item of a component. status decided needs refs and no proposal; proposed needs a proposed DEC ref; open and not_specified need the OPEN or HYP id they wait on. kind store draws a cylinder (stored data) and needs retention.", "required": ["id", "label", "status", "refs"], "additionalProperties": false, "properties": {"id": {"type": "string", "pattern": "^PART-[0-9]+$"}, "label": {"type": "string", "minLength": 1}, "status": {"enum": ["decided", "proposed", "open", "not_specified"]}, "kind": {"enum": ["part", "store"]}, "refs": {"$ref": "#/$defs/picture_refs"}, "retention": {"description": "Stores only: how long what is stored is kept. text is a sentence or undecided; refs give its source, and an undecided retention cites the open question (OPEN) that asks it.", "type": "object", "required": ["text", "refs"], "additionalProperties": false, "properties": {"text": {"type": "string", "minLength": 1}, "refs": {"$ref": "#/$defs/picture_refs"}}}}},
+    "structure_relation": {"type": "object", "description": "A named relation between two of the four components.", "required": ["from", "to", "label", "refs"], "additionalProperties": false, "properties": {"from": {"enum": ["ui", "design", "structure", "backend"]}, "to": {"enum": ["ui", "design", "structure", "backend"]}, "label": {"type": "string", "minLength": 1}, "refs": {"$ref": "#/$defs/picture_refs"}}},
+    "data_channel": {"type": "object", "description": "A channel outside the service that data passes through (text message, email).", "required": ["id", "label", "refs"], "additionalProperties": false, "properties": {"id": {"type": "string", "pattern": "^CH-[0-9]+$"}, "label": {"type": "string", "minLength": 1}, "refs": {"$ref": "#/$defs/picture_refs"}}},
+    "data_flow": {"type": "object", "description": "One movement of data. from and to: a lane, a structure item or a channel. How long data is kept belongs to the store it reaches (structure item retention), not to the movement. kind delete marks a movement that only removes data from the item it reaches.", "required": ["id", "from", "to", "label", "refs"], "additionalProperties": false, "properties": {"id": {"type": "string", "pattern": "^MOVE-[0-9]+$"}, "data": {"type": "string", "pattern": "^DATA-[0-9]+$"}, "kind": {"enum": ["delete"]}, "from": {"type": "string", "pattern": "^(LANE|PART|CH)-[0-9]+$"}, "to": {"type": "string", "pattern": "^(LANE|PART|CH)-[0-9]+$"}, "label": {"type": "string", "minLength": 1}, "refs": {"$ref": "#/$defs/picture_refs"}}},
+    "intent_end": {"type": "object", "required": ["label", "refs"], "additionalProperties": false, "properties": {"label": {"type": "string", "minLength": 1}, "refs": {"$ref": "#/$defs/picture_refs"}}},
+    "intent_link": {"type": "object", "description": "One line from the intent (REQ) through the service rule (DEC or OPEN) to what the user goes through (XP). conflict and blank need a MIS or OPEN ref.", "required": ["id", "intent", "rule", "experience", "alignment", "note", "refs"], "additionalProperties": false, "properties": {"review_pending": {"type": "boolean"}, "id": {"type": "string", "pattern": "^LINE-[0-9]+$"}, "intent": {"$ref": "#/$defs/intent_end"}, "rule": {"$ref": "#/$defs/intent_end"}, "experience": {"$ref": "#/$defs/intent_end"}, "alignment": {"enum": ["aligned", "conflict", "unverified", "blank"]}, "note": {"type": "string", "minLength": 1}, "refs": {"$ref": "#/$defs/picture_refs"}}},
+    "architecture_mode": {
+      "type": "object",
+      "description": "Source-supported mode of an existing screen, backend part, channel, flow step or data item. Omit an entry when the mode is unknown.",
+      "required": ["id", "mode", "refs"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^(SCR|PART|CH|STEP|DATA)-[0-9]+$"},
+        "mode": {"enum": ["online", "offline"]},
+        "refs": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^(EX|DEC)-[0-9]+$"}}
+      }
+    },
+    "picture": {"type": "object", "description": "Material for the pictures of the Illustrate page. The renderer draws only what is here.", "required": ["facts", "service_flow", "structure", "data_flows", "intent_links"], "additionalProperties": false, "properties": {"facts": {"type": "array", "items": {"$ref": "#/$defs/picture_fact"}}, "service_flow": {"type": "object", "required": ["lanes", "steps", "edges"], "additionalProperties": false, "properties": {"lanes": {"type": "array", "items": {"$ref": "#/$defs/flow_lane"}}, "steps": {"type": "array", "items": {"$ref": "#/$defs/flow_step"}}, "edges": {"type": "array", "items": {"$ref": "#/$defs/flow_edge"}}}}, "structure": {"type": "object", "description": "The four components. The checker reports a missing or empty one.", "additionalProperties": false, "properties": {"ui": {"type": "array", "items": {"$ref": "#/$defs/structure_item"}}, "design": {"type": "array", "items": {"$ref": "#/$defs/structure_item"}}, "structure": {"type": "array", "items": {"$ref": "#/$defs/structure_item"}}, "backend": {"type": "array", "items": {"$ref": "#/$defs/structure_item"}}, "relations": {"type": "array", "items": {"$ref": "#/$defs/structure_relation"}}}}, "architecture": {"type": "array", "items": {"$ref": "#/$defs/architecture_mode"}}, "channels": {"type": "array", "items": {"$ref": "#/$defs/data_channel"}}, "data_flows": {"type": "array", "items": {"$ref": "#/$defs/data_flow"}}, "entities": {"type": "array", "items": {"$ref": "#/$defs/entity"}}, "relations": {"type": "array", "items": {"$ref": "#/$defs/entity_relation"}}, "intent_links": {"type": "array", "items": {"$ref": "#/$defs/intent_link"}}, "summaries": {"$ref": "#/$defs/picture_summaries"}}},
+    "picture_summaries": {"type": "object", "description": "One summary per picture, written by the agent: one or two sentences of at most 60 characters each that repeat only what the picture shows. No internal ids. A sentence that rests on a proposal says so. The renderer adds the counts.", "additionalProperties": false, "properties": {"service_flow": {"$ref": "#/$defs/summary_sentences"}, "structure": {"$ref": "#/$defs/summary_sentences"}, "data_flows": {"$ref": "#/$defs/summary_sentences"}, "intent_links": {"$ref": "#/$defs/summary_sentences"}}},
+    "summary_sentences": {"type": "array", "items": {"type": "object", "required": ["text", "refs"], "additionalProperties": false, "properties": {"text": {"type": "string", "minLength": 1}, "refs": {"$ref": "#/$defs/id_list"}}}}
+  }
+}

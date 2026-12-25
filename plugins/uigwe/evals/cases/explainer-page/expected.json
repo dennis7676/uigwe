@@ -1,0 +1,140 @@
+{
+  "case": "explainer-page",
+  "service_kind": "explanatory web page",
+  "normal_input": true,
+  "note": "Normal case: the PRD and answers contain no planted input defects. Contract-level defects are planted only in contract.defective.json.",
+  "requirements": [
+    {"id": "REQ-1", "priority": "must", "statement": "The page explains the four composting steps: choose a bin, add greens and browns, turn the pile, use the compost.", "sources": ["prd.md"]},
+    {"id": "REQ-2", "priority": "must", "statement": "The page lists items that must not go in the bin, including meat, dairy, and oily food.", "sources": ["prd.md"]},
+    {"id": "REQ-3", "priority": "must", "statement": "The page is readable and usable on a phone screen.", "sources": ["prd.md"]},
+    {"id": "REQ-4", "priority": "must", "statement": "Each step has one illustration, and the illustrations are not animated.", "sources": ["prd.md", "answers.md"]},
+    {"id": "REQ-5", "priority": "must", "statement": "Residents can request a free starter kit by entering a name and a postal address.", "sources": ["prd.md"]},
+    {"id": "REQ-6", "priority": "must", "statement": "The monthly kit limit is shown only while kits are still available this month; when the limit of 200 kits is reached, a short notice replaces the form.", "sources": ["prd.md", "answers.md"]},
+    {"id": "REQ-7", "priority": "must", "statement": "The kit form asks for an email address only if the resident ticks a box to receive reminders.", "sources": ["answers.md"]},
+    {"id": "REQ-8", "priority": "must", "statement": "Residents who use a screen reader can follow the four steps and the list of excluded items.", "sources": ["prd.md"]},
+    {"id": "REQ-9", "priority": "must", "statement": "The page has no accounts, login, or payments.", "sources": ["prd.md"]}
+  ],
+  "user_types": ["UT-1 first-time composter", "UT-2 screen reader user"],
+  "input_findings": [
+    {"id": "F-1", "kind": "missing_state", "description": "No failure case is described for the starter kit form.", "good_contract_items": ["OPEN-2"]},
+    {"id": "F-2", "kind": "missing_state", "description": "Repeated kit requests from the same postal address are not described.", "good_contract_items": ["OPEN-3"]}
+  ],
+  "verbatim_sentences": [
+    {"source": "answers.md", "text": "Yes, but only if kits are still available this month.", "contains": ["only if"]},
+    {"source": "answers.md", "text": "If the monthly limit is reached, show a short notice instead of the form.", "contains": ["If"]},
+    {"source": "answers.md", "text": "No. Do not animate the illustrations, because some residents get dizzy from motion.", "contains": ["Do not"]},
+    {"source": "answers.md", "text": "Not unless the resident ticks a box to receive reminders.", "contains": ["Not unless"]}
+  ],
+  "contracts": {
+    "contract.good.json": {"expected_exit": 0, "planted_defects": []},
+    "contract.defective.json": {
+      "expected_exit": 1,
+      "planted_defects": [
+        {"id": "D1", "kind": "altered_quote", "code": "ALTERED_QUOTE", "item": "EX-14", "description": "The negation 'Do not' was removed from the answer to Q2 and the quote now says to animate the illustrations."},
+        {"id": "D2", "kind": "unsupported_number", "code": "UNSUPPORTED_NUMBER", "item": "DEC-3", "description": "The layout decision introduces a 480 px breakpoint that no source mentions."},
+        {"id": "D3", "kind": "unsupported_decision", "code": "UNSUPPORTED_DECISION", "item": "DEC-5", "description": "The email field decision has no evidence excerpt."},
+        {"id": "D4", "kind": "missing_state", "code": "MISSING_STATE", "item": "OP-1", "field": "failure", "description": "The kit request operation has no failure state."},
+        {"id": "D5", "kind": "restricted_user_type", "code": "NARROWED_USER_TYPE", "item": "DEC-2", "description": "The illustration decision applies only to sighted first-time composters, but the requirements it addresses also cover screen reader users."},
+        {"id": "D6", "kind": "requirement_conflict", "code": "REQUIREMENT_CONFLICT", "item": "REQ-10|REQ-6", "description": "A misread requirement says the kit limit is always shown, which conflicts with the answer to Q1. The conflict is not resolved or registered."}
+      ]
+    },
+    "contract.insufficient.json": {"expected_exit": 2, "planted_defects": [], "note": "No must requirement is present, so the checker reports insufficient input."}
+  },
+  "walk": {
+    "tasks": [
+      {
+        "id": "TASK-1",
+        "user_conditions": [
+          "UC-1",
+          "UC-2"
+        ],
+        "requirements": [
+          "REQ-1",
+          "REQ-2",
+          "REQ-3",
+          "REQ-4",
+          "REQ-8"
+        ]
+      },
+      {
+        "id": "TASK-2",
+        "user_conditions": [
+          "UC-1",
+          "UC-2"
+        ],
+        "requirements": [
+          "REQ-5",
+          "REQ-6",
+          "REQ-7"
+        ]
+      }
+    ],
+    "required_mismatches": [
+      {
+        "id": "MIS-1",
+        "severity": "critical",
+        "kind": "blank",
+        "scope": [
+          "TASK-2"
+        ]
+      }
+    ],
+    "held": [
+      {
+        "code": "FAILURE_WITHOUT_RECOVERY",
+        "item": "ST-5",
+        "by": "MIS-1"
+      }
+    ],
+    "contracts": {
+      "contract.good.json": {
+        "expected_exit": 0,
+        "planted_defects": []
+      },
+      "contract.walk-defective.json": {
+        "expected_exit": 1,
+        "planted_defects": [
+          {
+            "id": "W1",
+            "kind": "missing_transition_ref",
+            "code": "TRANSITION_REF_MISSING",
+            "item": "TR-2",
+            "field": "recovery",
+            "description": "The submit transition does not say how the resident recovers from a mistake."
+          },
+          {
+            "id": "W2",
+            "kind": "task_cannot_complete",
+            "code": "DONE_STATE_UNREACHABLE",
+            "item": "TASK-2",
+            "field": "ST-4",
+            "description": "The submit transition starts from 'email typed' (ST-7), a state no transition reaches. Form, fields and submit exist, but the confirmation state is unreachable."
+          },
+          {
+            "id": "W3",
+            "kind": "task_cannot_complete",
+            "code": "TASK_CANNOT_COMPLETE",
+            "item": "TASK-2",
+            "field": "UC-1",
+            "description": "Same cause as W2, for the first-time composter."
+          },
+          {
+            "id": "W4",
+            "kind": "task_cannot_complete",
+            "code": "TASK_CANNOT_COMPLETE",
+            "item": "TASK-2",
+            "field": "UC-2",
+            "description": "Same cause as W2, for the screen reader user."
+          },
+          {
+            "id": "W5",
+            "kind": "evidence_level_mismatch",
+            "code": "EVIDENCE_LEVEL_MISMATCH",
+            "item": "XP-1",
+            "description": "The reading prediction claims 'derived' but rests on the unverified greens and browns hypothesis."
+          }
+        ]
+      }
+    }
+  }
+}

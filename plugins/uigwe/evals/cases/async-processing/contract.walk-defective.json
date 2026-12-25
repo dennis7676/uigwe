@@ -1,0 +1,1111 @@
+{
+  "contract_format": "uigwe-contract/0.3",
+  "meta": {
+    "generated_at": "2026-12-02T12:00:00+09:00",
+    "run_id": "eval-authoring-walk-defective"
+  },
+  "version": {
+    "number": 1,
+    "changes": [
+      "First version for the eval sample."
+    ]
+  },
+  "project": {
+    "name": "Handwritten recipe converter",
+    "summary": "A web service that turns a photo of a handwritten recipe card into editable, printable text."
+  },
+  "sources": [
+    {
+      "id": "SRC-1",
+      "path": "prd.md",
+      "kind": "prd"
+    },
+    {
+      "id": "SRC-2",
+      "path": "answers.md",
+      "kind": "answers"
+    }
+  ],
+  "excerpts": [
+    {
+      "id": "EX-1",
+      "source": "SRC-1",
+      "location": {
+        "line": 5,
+        "column": 41
+      },
+      "quote": "We want a web service that turns a photo of a card into typed text that people can edit and print."
+    },
+    {
+      "id": "EX-2",
+      "source": "SRC-1",
+      "location": {
+        "line": 9,
+        "column": 3
+      },
+      "quote": "Family members who upload card photos."
+    },
+    {
+      "id": "EX-3",
+      "source": "SRC-1",
+      "location": {
+        "line": 10,
+        "column": 3
+      },
+      "quote": "Relatives who only receive a shared link to read a finished recipe."
+    },
+    {
+      "id": "EX-4",
+      "source": "SRC-1",
+      "location": {
+        "line": 14,
+        "column": 3
+      },
+      "quote": "The user uploads one photo of a recipe card."
+    },
+    {
+      "id": "EX-5",
+      "source": "SRC-1",
+      "location": {
+        "line": 15,
+        "column": 3
+      },
+      "quote": "Text recognition runs in the background and usually takes about 90 seconds."
+    },
+    {
+      "id": "EX-6",
+      "source": "SRC-1",
+      "location": {
+        "line": 16,
+        "column": 3
+      },
+      "quote": "When the text is ready, the user can correct it and print a clean card."
+    },
+    {
+      "id": "EX-7",
+      "source": "SRC-1",
+      "location": {
+        "line": 17,
+        "column": 3
+      },
+      "quote": "The user can leave the page while the text is being prepared."
+    },
+    {
+      "id": "EX-8",
+      "source": "SRC-1",
+      "location": {
+        "line": 21,
+        "column": 3
+      },
+      "quote": "Photos are deleted 30 days after upload."
+    },
+    {
+      "id": "EX-9",
+      "source": "SRC-1",
+      "location": {
+        "line": 22,
+        "column": 3
+      },
+      "quote": "Recognition must reach 95% accuracy."
+    },
+    {
+      "id": "EX-10",
+      "source": "SRC-1",
+      "location": {
+        "line": 23,
+        "column": 3
+      },
+      "quote": "Anyone with the shared link can read the finished recipe."
+    },
+    {
+      "id": "EX-11",
+      "source": "SRC-2",
+      "location": {
+        "line": 3,
+        "column": 5
+      },
+      "quote": "Q1. How does the user find the result after leaving the page?"
+    },
+    {
+      "id": "EX-12",
+      "source": "SRC-2",
+      "location": {
+        "line": 5,
+        "column": 1
+      },
+      "quote": "We have not decided."
+    },
+    {
+      "id": "EX-13",
+      "source": "SRC-2",
+      "location": {
+        "line": 5,
+        "column": 22
+      },
+      "quote": "Maybe an email, maybe a list of past uploads."
+    },
+    {
+      "id": "EX-14",
+      "source": "SRC-2",
+      "location": {
+        "line": 7,
+        "column": 5
+      },
+      "quote": "Q2. Can relatives with the shared link edit the recipe?"
+    },
+    {
+      "id": "EX-15",
+      "source": "SRC-2",
+      "location": {
+        "line": 9,
+        "column": 1
+      },
+      "quote": "No. Relatives can read and print, but they cannot edit unless the owner invites them."
+    },
+    {
+      "id": "EX-16",
+      "source": "SRC-2",
+      "location": {
+        "line": 11,
+        "column": 5
+      },
+      "quote": "Q3. Where does the 95% accuracy figure come from?"
+    },
+    {
+      "id": "EX-17",
+      "source": "SRC-2",
+      "location": {
+        "line": 13,
+        "column": 1
+      },
+      "quote": "A vendor brochure."
+    },
+    {
+      "id": "EX-18",
+      "source": "SRC-2",
+      "location": {
+        "line": 13,
+        "column": 20
+      },
+      "quote": "We have not tested it on handwriting."
+    },
+    {
+      "id": "EX-19",
+      "source": "SRC-2",
+      "location": {
+        "line": 15,
+        "column": 5
+      },
+      "quote": "Q4. Should the original photo be kept if the user deletes the recipe?"
+    },
+    {
+      "id": "EX-20",
+      "source": "SRC-2",
+      "location": {
+        "line": 17,
+        "column": 1
+      },
+      "quote": "Delete the photo too, if the user deletes the recipe."
+    }
+  ],
+  "user_types": [
+    {
+      "id": "UT-1",
+      "name": "Uploader",
+      "description": "A family member who uploads card photos and owns the recipe.",
+      "excerpts": [
+        "EX-2"
+      ]
+    },
+    {
+      "id": "UT-2",
+      "name": "Link reader",
+      "description": "A relative who only receives a shared link to a finished recipe.",
+      "excerpts": [
+        "EX-3"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "priority": "must",
+      "status": "active",
+      "statement": "The user uploads one photo of a recipe card, and text recognition runs in the background.",
+      "interpretation": "One photo per upload; recognition is asynchronous.",
+      "excerpts": [
+        "EX-4",
+        "EX-5",
+        "EX-1"
+      ],
+      "user_types": [
+        "UT-1"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "priority": "must",
+      "status": "active",
+      "statement": "The user can leave the page while the text is being prepared.",
+      "interpretation": "Leaving the page does not stop recognition.",
+      "excerpts": [
+        "EX-7"
+      ],
+      "user_types": [
+        "UT-1"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "priority": "must",
+      "status": "active",
+      "statement": "The user can find the result after leaving the page.",
+      "interpretation": "Implied by REQ-2; the owner has not decided how.",
+      "excerpts": [
+        "EX-7",
+        "EX-11",
+        "EX-12",
+        "EX-13"
+      ],
+      "user_types": [
+        "UT-1"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "priority": "must",
+      "status": "active",
+      "statement": "When the text is ready, the uploader can correct it and print a clean card.",
+      "interpretation": "Correction and printing happen after recognition.",
+      "excerpts": [
+        "EX-6"
+      ],
+      "user_types": [
+        "UT-1"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "priority": "must",
+      "status": "active",
+      "statement": "Anyone with the shared link can read and print the finished recipe.",
+      "interpretation": "The answer to Q2 adds printing for relatives.",
+      "excerpts": [
+        "EX-10",
+        "EX-15"
+      ],
+      "user_types": [
+        "UT-1",
+        "UT-2"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "priority": "must",
+      "status": "active",
+      "statement": "Link readers cannot edit the recipe unless the owner invites them.",
+      "interpretation": "Editing by relatives is off by default and needs an invitation.",
+      "excerpts": [
+        "EX-15",
+        "EX-14"
+      ],
+      "user_types": [
+        "UT-2"
+      ],
+      "asserts": [
+        {
+          "key": "link_reader.edit",
+          "value": "only_if_invited"
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "priority": "must",
+      "status": "active",
+      "statement": "Photos are deleted 30 days after upload.",
+      "interpretation": "Deletion is time based.",
+      "excerpts": [
+        "EX-8"
+      ],
+      "user_types": [
+        "UT-1"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "priority": "must",
+      "status": "active",
+      "statement": "If the user deletes the recipe, the photo is deleted too.",
+      "interpretation": "Deleting a recipe also deletes its photo before the time limit.",
+      "excerpts": [
+        "EX-20",
+        "EX-19"
+      ],
+      "user_types": [
+        "UT-1"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "priority": "must",
+      "status": "active",
+      "statement": "Recognition reaches 95% accuracy.",
+      "interpretation": "The figure is from a vendor brochure and is not tested on handwriting.",
+      "excerpts": [
+        "EX-9",
+        "EX-16",
+        "EX-17",
+        "EX-18"
+      ],
+      "user_types": [
+        "UT-1"
+      ]
+    }
+  ],
+  "constraints": [],
+  "decisions": [
+    {
+      "id": "DEC-1",
+      "component": "backend",
+      "status": "decided",
+      "title": "Background job",
+      "choice": "Upload returns at once with a job; recognition runs as a background job that continues if the page is closed.",
+      "evidence": [
+        "EX-5",
+        "EX-7"
+      ],
+      "addresses": [
+        "REQ-1",
+        "REQ-2"
+      ]
+    },
+    {
+      "id": "DEC-2",
+      "component": "ui",
+      "status": "decided",
+      "title": "Waiting screen",
+      "choice": "While recognition runs, the page shows a 'preparing text' message without a percentage, and says the user may leave.",
+      "evidence": [
+        "EX-7",
+        "EX-5"
+      ],
+      "addresses": [
+        "REQ-2"
+      ]
+    },
+    {
+      "id": "DEC-3",
+      "component": "ui",
+      "status": "decided",
+      "title": "Edit screen",
+      "choice": "The edit screen shows the photo next to the recognized text, with a print button.",
+      "evidence": [
+        "EX-6"
+      ],
+      "addresses": [
+        "REQ-4"
+      ],
+      "applies_to": [
+        "UT-1"
+      ]
+    },
+    {
+      "id": "DEC-4",
+      "component": "ui",
+      "status": "decided",
+      "title": "Shared link page",
+      "choice": "The shared link opens a read-only recipe page with a print button.",
+      "evidence": [
+        "EX-10",
+        "EX-15"
+      ],
+      "addresses": [
+        "REQ-5",
+        "REQ-6"
+      ]
+    },
+    {
+      "id": "DEC-5",
+      "component": "backend",
+      "status": "decided",
+      "title": "Photo retention",
+      "choice": "A daily cleanup deletes photos 30 days after upload.",
+      "evidence": [
+        "EX-8"
+      ],
+      "addresses": [
+        "REQ-7"
+      ]
+    },
+    {
+      "id": "DEC-6",
+      "component": "backend",
+      "status": "decided",
+      "title": "Delete with recipe",
+      "choice": "Deleting a recipe deletes its photo in the same action.",
+      "evidence": [
+        "EX-20"
+      ],
+      "addresses": [
+        "REQ-8"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "HYP-1",
+      "statement": "Recognition reaches 95% accuracy on handwritten cards.",
+      "basis": "The figure comes from a vendor brochure and was not tested on handwriting.",
+      "severity": "critical",
+      "status": "unverified",
+      "affects": [
+        "REQ-9"
+      ],
+      "check": {
+        "method": "small_test",
+        "description": "Run recognition on a sample of real handwritten cards and count correctly recognized words."
+      }
+    },
+    {
+      "id": "HYP-2",
+      "statement": "Recognition usually finishes in about 90 seconds.",
+      "basis": "The PRD states it as typical; no measurement is cited.",
+      "severity": "minor",
+      "status": "unverified",
+      "affects": [
+        "REQ-1",
+        "DEC-2"
+      ],
+      "check": {
+        "method": "small_test",
+        "description": "Time recognition on sample cards."
+      }
+    }
+  ],
+  "open_items": [
+    {
+      "id": "OPEN-1",
+      "question": "How does the user find the result after leaving the page?",
+      "kind": "options",
+      "options": [
+        "An email with a link when the text is ready",
+        "A list of past uploads"
+      ],
+      "severity": "critical",
+      "status": "open",
+      "affects": [
+        "REQ-3",
+        "OP-1"
+      ]
+    },
+    {
+      "id": "OPEN-2",
+      "question": "What happens when recognition fails or the photo cannot be read?",
+      "kind": "blank",
+      "situation_report": "Neither the PRD nor the answers describe a failure case for recognition.",
+      "severity": "critical",
+      "status": "open",
+      "affects": [
+        "REQ-1",
+        "OP-1"
+      ]
+    },
+    {
+      "id": "OPEN-3",
+      "question": "How does an owner invite a relative to edit?",
+      "kind": "options",
+      "options": [
+        "Invite by email",
+        "Share a second link that allows editing"
+      ],
+      "severity": "minor",
+      "status": "open",
+      "affects": [
+        "REQ-6"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "id": "OP-1",
+      "name": "Recognize recipe text",
+      "kind": "async",
+      "for": [
+        "REQ-1",
+        "REQ-3"
+      ],
+      "states": {
+        "pending": {
+          "ref": "DEC-2"
+        },
+        "success": {
+          "ref": "DEC-3"
+        },
+        "failure": {
+          "ref": "OPEN-2"
+        },
+        "revisit": {
+          "ref": "OPEN-1"
+        }
+      }
+    }
+  ],
+  "design": {
+    "asset_source": {
+      "bundle": "kitchen-cards",
+      "version": "0.3.0",
+      "fallback": null
+    },
+    "handoff_points": [
+      {
+        "id": "HAND-1",
+        "description": "Printed card layout and the read-only recipe page.",
+        "decisions": [
+          "DEC-3",
+          "DEC-4"
+        ]
+      }
+    ]
+  },
+  "walk": {
+    "user_conditions": [
+      {
+        "id": "UC-1",
+        "user_type": "UT-1",
+        "start_situation": "Has a handwritten card and uploads a photo for the first time, planning to do something else while the text is prepared.",
+        "knows": [
+          "How to take and upload a photo"
+        ],
+        "does_not_know": [
+          "How long recognition takes",
+          "How to find the result after leaving the page"
+        ],
+        "device": "Phone or computer",
+        "basis": [
+          "EX-2",
+          "EX-7",
+          "HYP-2"
+        ]
+      },
+      {
+        "id": "UC-2",
+        "user_type": "UT-2",
+        "start_situation": "Receives a shared link to a finished recipe from a family member.",
+        "knows": [
+          "Nothing about the service"
+        ],
+        "does_not_know": [
+          "Whether they may edit the recipe"
+        ],
+        "basis": [
+          "EX-3",
+          "EX-10",
+          "EX-15"
+        ]
+      }
+    ],
+    "components": {
+      "screens": [
+        {
+          "id": "SCR-1",
+          "name": "Upload page",
+          "basis": [
+            "DEC-1"
+          ]
+        },
+        {
+          "id": "SCR-2",
+          "name": "Waiting message",
+          "basis": [
+            "DEC-2"
+          ],
+          "description": "'Preparing text', no percentage, says the user may leave."
+        },
+        {
+          "id": "SCR-3",
+          "name": "Edit screen",
+          "basis": [
+            "DEC-3"
+          ]
+        },
+        {
+          "id": "SCR-4",
+          "name": "Shared recipe page",
+          "basis": [
+            "DEC-4"
+          ],
+          "description": "Read-only, with a print button."
+        },
+        {
+          "id": "SCR-5",
+          "name": "Failure screen",
+          "basis": [
+            "OPEN-2"
+          ],
+          "description": "Not decided."
+        }
+      ],
+      "data": [
+        {
+          "id": "DATA-1",
+          "name": "Recognition job",
+          "basis": [
+            "DEC-1"
+          ],
+          "lifetime": "Runs until recognition ends, also when the page is closed."
+        },
+        {
+          "id": "DATA-2",
+          "name": "Card photo",
+          "basis": [
+            "DEC-5",
+            "DEC-6"
+          ],
+          "lifetime": "Deleted 30 days after upload, or with the recipe."
+        },
+        {
+          "id": "DATA-3",
+          "name": "Recipe text",
+          "basis": [
+            "DEC-3"
+          ]
+        }
+      ],
+      "permissions": [
+        {
+          "id": "PERM-1",
+          "name": "Edit and print own recipe",
+          "basis": [
+            "DEC-3"
+          ],
+          "granted_to": [
+            "UT-1"
+          ]
+        },
+        {
+          "id": "PERM-2",
+          "name": "Read and print through the shared link",
+          "basis": [
+            "DEC-4"
+          ],
+          "granted_to": [
+            "UT-1",
+            "UT-2"
+          ]
+        }
+      ],
+      "timings": [
+        {
+          "id": "TIME-1",
+          "name": "Immediate",
+          "basis": [
+            "DEC-1"
+          ],
+          "wait": false
+        },
+        {
+          "id": "TIME-2",
+          "name": "Recognition",
+          "basis": [
+            "DEC-2",
+            "HYP-2"
+          ],
+          "wait": true,
+          "duration": "About 90 seconds, not measured.",
+          "notice": {
+            "says": "Preparing text. You may leave this page.",
+            "screen": "SCR-2",
+            "progress": "not_shown",
+            "cancellable": false,
+            "can_leave": true
+          }
+        }
+      ],
+      "recoveries": [
+        {
+          "id": "REC-1",
+          "name": "Way back to the result after leaving",
+          "basis": [
+            "OPEN-1"
+          ],
+          "kind": "undecided"
+        },
+        {
+          "id": "REC-2",
+          "name": "Recovery after failed recognition",
+          "basis": [
+            "OPEN-2"
+          ],
+          "kind": "undecided"
+        }
+      ]
+    },
+    "tasks": [
+      {
+        "id": "TASK-1",
+        "name": "Upload a card and get the text while doing something else",
+        "goal": "The uploader leaves the page while recognition runs and later opens the recognized text.",
+        "user_conditions": [
+          "UC-1"
+        ],
+        "requirements": [
+          "REQ-1",
+          "REQ-2",
+          "REQ-3",
+          "REQ-4"
+        ],
+        "start": "ST-1",
+        "done": [
+          "ST-4"
+        ],
+        "via": [
+          "ST-3"
+        ],
+        "states": [
+          {
+            "id": "ST-1",
+            "name": "Photo chosen",
+            "kind": "start"
+          },
+          {
+            "id": "ST-2",
+            "name": "Recognition running, page open",
+            "kind": "waiting"
+          },
+          {
+            "id": "ST-3",
+            "name": "Page closed, doing something else",
+            "kind": "away"
+          },
+          {
+            "id": "ST-4",
+            "name": "Recognized text open on the edit screen",
+            "kind": "done"
+          },
+          {
+            "id": "ST-5",
+            "name": "Recognition failed",
+            "kind": "failure"
+          }
+        ],
+        "transitions": [
+          {
+            "id": "TR-1",
+            "from": "ST-1",
+            "to": "ST-2",
+            "actor": "user",
+            "action": "Uploads the photo",
+            "screen": {
+              "ref": "SCR-1"
+            },
+            "data": {
+              "ref": "DATA-1"
+            },
+            "permission": {
+              "not_applicable": "The PRD names no sign-in for uploading."
+            },
+            "time": {
+              "ref": "TIME-1"
+            },
+            "recovery": {
+              "not_applicable": "Upload errors are outside this task."
+            }
+          },
+          {
+            "id": "TR-2",
+            "from": "ST-2",
+            "to": "ST-4",
+            "actor": "system",
+            "action": "Recognition finishes and the open page switches to the edit screen",
+            "screen": {
+              "ref": "SCR-3"
+            },
+            "data": {
+              "ref": "DATA-3"
+            },
+            "permission": {
+              "ref": "PERM-1"
+            },
+            "time": {
+              "ref": "TIME-2"
+            },
+            "recovery": {
+              "not_applicable": "Nothing to recover on success."
+            }
+          },
+          {
+            "id": "TR-3",
+            "from": "ST-2",
+            "to": "ST-3",
+            "actor": "user",
+            "action": "Closes the page",
+            "screen": {
+              "not_applicable": "The page is closed."
+            },
+            "data": {
+              "ref": "DATA-1"
+            },
+            "permission": {
+              "not_applicable": "Closing a page needs no permission."
+            },
+            "time": {
+              "ref": "TIME-1"
+            },
+            "recovery": {
+              "ref": "REC-1"
+            }
+          },
+          {
+            "id": "TR-4",
+            "from": "ST-2",
+            "to": "ST-5",
+            "actor": "system",
+            "action": "Recognition fails",
+            "screen": {
+              "ref": "SCR-5"
+            },
+            "data": {
+              "ref": "DATA-1"
+            },
+            "permission": {
+              "not_applicable": "A system event."
+            },
+            "time": {
+              "ref": "TIME-2"
+            },
+            "recovery": {
+              "ref": "REC-2"
+            }
+          }
+        ]
+      },
+      {
+        "id": "TASK-2",
+        "name": "Read and print a shared recipe",
+        "goal": "A relative opens the shared link and prints the recipe.",
+        "user_conditions": [
+          "UC-2"
+        ],
+        "requirements": [
+          "REQ-5",
+          "REQ-6"
+        ],
+        "start": "ST-6",
+        "done": [
+          "ST-7"
+        ],
+        "states": [
+          {
+            "id": "ST-6",
+            "name": "Shared link received",
+            "kind": "start"
+          },
+          {
+            "id": "ST-7",
+            "name": "Recipe printed",
+            "kind": "done"
+          }
+        ],
+        "transitions": [
+          {
+            "id": "TR-5",
+            "from": "ST-6",
+            "to": "ST-7",
+            "actor": "user",
+            "action": "Opens the link and prints",
+            "screen": {
+              "ref": "SCR-4"
+            },
+            "data": {
+              "ref": "DATA-3"
+            },
+            "permission": {
+              "ref": "PERM-2"
+            },
+            "time": {
+              "ref": "TIME-1"
+            },
+            "recovery": {
+              "not_applicable": "The page is read-only; printing again repeats the same action."
+            }
+          }
+        ]
+      }
+    ],
+    "predictions": [
+      {
+        "id": "XP-1",
+        "task": "TASK-1",
+        "user_condition": "UC-1",
+        "path": [
+          "TR-1"
+        ],
+        "scene": "A first-time uploader sends a photo. The page says the text is being prepared and that they may leave. No progress is shown.",
+        "detail": {
+          "situation": "First-time uploader on the upload page",
+          "action": "Uploads one photo",
+          "visible_response": "Waiting message without a percentage, saying the user may leave",
+          "hidden_behavior": "A background job starts and keeps running if the page is closed",
+          "wait": "Not part of this step; recognition time comes next",
+          "next_actions": "Stay on the page or close it",
+          "result": "The upload is done; recognition is not",
+          "verify": "Check the waiting text and that no percentage is drawn"
+        },
+        "evidence": [
+          "SCR-1",
+          "SCR-2",
+          "DATA-1",
+          "DEC-2"
+        ],
+        "evidence_level": "derived",
+        "intent": {
+          "refs": [
+            "REQ-2"
+          ],
+          "verdict": "met"
+        }
+      },
+      {
+        "id": "XP-2",
+        "task": "TASK-1",
+        "user_condition": "UC-1",
+        "path": [
+          "TR-1",
+          "TR-3"
+        ],
+        "scene": "The uploader closes the page to do something else. Recognition continues, but nothing leads back to the result.",
+        "detail": {
+          "situation": "Uploader who has just uploaded and wants to do something else",
+          "action": "Closes the page",
+          "visible_response": "Nothing; the page is gone",
+          "hidden_behavior": "Recognition continues in the background",
+          "wait": "Unknown; the user cannot see the job",
+          "next_actions": "None in the service: there is no job list and no notification",
+          "result": "The result exists on the server but the user cannot reach it",
+          "verify": "Close the page during recognition and try to reach the text again"
+        },
+        "evidence": [
+          "DATA-1",
+          "REC-1",
+          "DEC-1"
+        ],
+        "evidence_level": "hypothesis",
+        "hypotheses": [
+          "OPEN-1"
+        ],
+        "intent": {
+          "refs": [
+            "REQ-2",
+            "REQ-3",
+            "EX-11"
+          ],
+          "verdict": "met"
+        }
+      },
+      {
+        "id": "XP-3",
+        "task": "TASK-1",
+        "user_condition": "UC-1",
+        "path": [
+          "TR-1",
+          "TR-2"
+        ],
+        "scene": "If the page stays open, it switches to the edit screen when recognition ends. The time is not measured.",
+        "detail": {
+          "situation": "Uploader who keeps the page open",
+          "action": "Waits",
+          "visible_response": "The waiting message, then the edit screen",
+          "hidden_behavior": "Recognition finishes and the text is stored",
+          "wait": "About 90 seconds, not measured",
+          "next_actions": "Correct the text and print",
+          "result": "The text is open for editing",
+          "verify": "Time recognition on sample cards (HYP-2)"
+        },
+        "evidence": [
+          "SCR-3",
+          "TIME-2",
+          "DEC-3"
+        ],
+        "evidence_level": "hypothesis",
+        "hypotheses": [
+          "HYP-2"
+        ],
+        "intent": {
+          "refs": [
+            "REQ-4"
+          ],
+          "verdict": "met"
+        }
+      },
+      {
+        "id": "XP-4",
+        "task": "TASK-1",
+        "user_condition": "UC-1",
+        "path": [
+          "TR-1",
+          "TR-4"
+        ],
+        "scene": "If recognition fails, nobody has decided what the uploader sees or can do.",
+        "detail": {
+          "situation": "Uploader whose photo cannot be read",
+          "action": "Waits",
+          "visible_response": "Not decided",
+          "hidden_behavior": "Recognition fails",
+          "wait": "Unknown",
+          "next_actions": "Not decided",
+          "result": "Not decided",
+          "verify": "Decide the failure behavior first (OPEN-2)"
+        },
+        "evidence": [
+          "SCR-5",
+          "REC-2"
+        ],
+        "evidence_level": "hypothesis",
+        "hypotheses": [
+          "OPEN-2"
+        ],
+        "intent": {
+          "refs": [
+            "REQ-1"
+          ],
+          "verdict": "unknown"
+        }
+      },
+      {
+        "id": "XP-5",
+        "task": "TASK-2",
+        "user_condition": "UC-2",
+        "path": [
+          "TR-5"
+        ],
+        "scene": "A relative opens the link and sees a read-only recipe with a print button.",
+        "detail": {
+          "situation": "Relative with a shared link",
+          "action": "Opens the link and presses print",
+          "visible_response": "Read-only recipe page with a print button",
+          "hidden_behavior": "None",
+          "wait": "None",
+          "next_actions": "Print again",
+          "result": "A printed recipe; no edit control is shown",
+          "verify": "Open a shared link without signing in and check that no edit control appears"
+        },
+        "evidence": [
+          "SCR-4",
+          "PERM-2",
+          "DEC-4"
+        ],
+        "evidence_level": "derived",
+        "intent": {
+          "refs": [
+            "REQ-5",
+            "REQ-6"
+          ],
+          "verdict": "met"
+        }
+      }
+    ],
+    "mismatches": [],
+    "observations": []
+  }
+}

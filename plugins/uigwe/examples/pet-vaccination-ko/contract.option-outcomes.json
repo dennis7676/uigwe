@@ -1,0 +1,1583 @@
+{
+  "contract_format": "uigwe-contract/0.3",
+  "meta": {
+    "generated_at": "2026-12-04T10:00:00+09:00",
+    "run_id": "example-pet-vaccination"
+  },
+  "version": {
+    "number": 1,
+    "changes": [
+      "처음 만든 예시 계약."
+    ]
+  },
+  "project": {
+    "name": "반려동물 예방접종 알림",
+    "summary": "병원이 올린 접종 기록으로 다음 접종일을 정하고 보호자에게 알림 문자를 보내는 서비스."
+  },
+  "sources": [
+    {
+      "id": "SRC-1",
+      "path": "prd.md",
+      "kind": "prd"
+    }
+  ],
+  "excerpts": [
+    {
+      "id": "EX-1",
+      "source": "SRC-1",
+      "location": {
+        "line": 5,
+        "column": 1
+      },
+      "quote": "동물병원은 접종을 마친 반려동물의 다음 접종일을 보호자에게 미리 알려 주고 싶다."
+    },
+    {
+      "id": "EX-2",
+      "source": "SRC-1",
+      "location": {
+        "line": 10,
+        "column": 3
+      },
+      "quote": "보호자: 반려동물을 데리고 병원에 오는 사람"
+    },
+    {
+      "id": "EX-3",
+      "source": "SRC-1",
+      "location": {
+        "line": 11,
+        "column": 3
+      },
+      "quote": "병원 직원: 접종을 마친 뒤 기록을 올리는 사람"
+    },
+    {
+      "id": "EX-4",
+      "source": "SRC-1",
+      "location": {
+        "line": 15,
+        "column": 4
+      },
+      "quote": "병원 직원은 접종을 마친 반려동물의 이름, 접종 종류, 접종일, 보호자 휴대폰 번호를 올린다."
+    },
+    {
+      "id": "EX-5",
+      "source": "SRC-1",
+      "location": {
+        "line": 16,
+        "column": 4
+      },
+      "quote": "서비스는 접종 종류별 간격으로 다음 접종일을 정한다."
+    },
+    {
+      "id": "EX-6",
+      "source": "SRC-1",
+      "location": {
+        "line": 17,
+        "column": 4
+      },
+      "quote": "다음 접종일이 다가오면 서비스가 보호자에게 알림 문자를 보낸다."
+    },
+    {
+      "id": "EX-7",
+      "source": "SRC-1",
+      "location": {
+        "line": 18,
+        "column": 4
+      },
+      "quote": "알림은 보호자가 동의한 번호로만 보낸다."
+    },
+    {
+      "id": "EX-8",
+      "source": "SRC-1",
+      "location": {
+        "line": 19,
+        "column": 4
+      },
+      "quote": "보호자는 알림 문자의 링크를 눌러 다음 접종일을 확인한다."
+    },
+    {
+      "id": "EX-9",
+      "source": "SRC-1",
+      "location": {
+        "line": 20,
+        "column": 4
+      },
+      "quote": "보호자는 병원에 전화해 접종을 예약한다."
+    },
+    {
+      "id": "EX-10",
+      "source": "SRC-1",
+      "location": {
+        "line": 24,
+        "column": 1
+      },
+      "quote": "보호자는 대개 알림을 받은 주에 병원을 예약한다."
+    }
+  ],
+  "user_types": [
+    {
+      "id": "UT-1",
+      "name": "보호자",
+      "description": "반려동물을 데리고 병원에 오고 알림 문자를 받는 사람.",
+      "excerpts": [
+        "EX-2"
+      ]
+    },
+    {
+      "id": "UT-2",
+      "name": "병원 직원",
+      "description": "접종을 마친 뒤 기록을 올리는 사람.",
+      "excerpts": [
+        "EX-3"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "priority": "must",
+      "status": "active",
+      "statement": "병원 직원은 접종을 마친 반려동물의 이름, 접종 종류, 접종일, 보호자 휴대폰 번호를 올린다.",
+      "interpretation": "접종이 끝난 뒤 병원 직원이 한 반려동물의 기록 한 건을 입력한다.",
+      "excerpts": [
+        "EX-4"
+      ],
+      "user_types": [
+        "UT-2"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "priority": "must",
+      "status": "active",
+      "statement": "서비스는 접종 종류별 간격으로 다음 접종일을 정한다.",
+      "interpretation": "다음 접종일은 사람이 넣지 않고 서비스가 접종 종류와 접종일로 계산한다.",
+      "excerpts": [
+        "EX-5"
+      ],
+      "user_types": [
+        "UT-2"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "priority": "must",
+      "status": "active",
+      "statement": "다음 접종일이 다가오면 서비스가 보호자에게 알림 문자를 보낸다.",
+      "interpretation": "알림은 서비스가 스스로 보낸다. 며칠 전에 보내는지는 원문에 없다.",
+      "excerpts": [
+        "EX-6"
+      ],
+      "user_types": [
+        "UT-1"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "priority": "must",
+      "status": "active",
+      "statement": "알림은 보호자가 동의한 번호로만 보낸다.",
+      "interpretation": "동의하지 않은 보호자의 번호로는 알림을 보내지 않는다.",
+      "excerpts": [
+        "EX-7"
+      ],
+      "user_types": [
+        "UT-1"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "priority": "must",
+      "status": "active",
+      "statement": "보호자는 알림 문자의 링크를 눌러 다음 접종일을 확인한다.",
+      "interpretation": "알림 문자에 다음 접종일 화면으로 가는 링크가 있다.",
+      "excerpts": [
+        "EX-8"
+      ],
+      "user_types": [
+        "UT-1"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "priority": "must",
+      "status": "active",
+      "statement": "보호자는 병원에 전화해 접종을 예약한다.",
+      "interpretation": "예약은 서비스 밖에서 전화로 한다.",
+      "excerpts": [
+        "EX-9"
+      ],
+      "user_types": [
+        "UT-1"
+      ]
+    }
+  ],
+  "constraints": [],
+  "decisions": [
+    {
+      "id": "DEC-1",
+      "component": "ui",
+      "status": "decided",
+      "title": "접종 기록 입력",
+      "choice": "병원 직원이 접종을 마친 반려동물의 이름, 접종 종류, 접종일, 보호자 휴대폰 번호를 한 화면에서 올린다.",
+      "evidence": [
+        "EX-4"
+      ],
+      "addresses": [
+        "REQ-1"
+      ]
+    },
+    {
+      "id": "DEC-2",
+      "component": "backend",
+      "status": "decided",
+      "title": "다음 접종일 계산",
+      "choice": "서비스가 접종 종류별 간격으로 다음 접종일을 정한다.",
+      "evidence": [
+        "EX-5"
+      ],
+      "addresses": [
+        "REQ-2"
+      ]
+    },
+    {
+      "id": "DEC-3",
+      "component": "backend",
+      "status": "decided",
+      "title": "알림 문자",
+      "choice": "다음 접종일이 다가오면 서비스가 보호자가 동의한 번호로만 알림 문자를 보낸다.",
+      "evidence": [
+        "EX-6",
+        "EX-7"
+      ],
+      "addresses": [
+        "REQ-3",
+        "REQ-4"
+      ]
+    },
+    {
+      "id": "DEC-4",
+      "component": "ui",
+      "status": "decided",
+      "title": "다음 접종일 화면",
+      "choice": "알림 문자의 링크를 누르면 다음 접종일을 보여 주는 화면이 열린다.",
+      "evidence": [
+        "EX-8"
+      ],
+      "addresses": [
+        "REQ-5"
+      ]
+    },
+    {
+      "id": "DEC-5",
+      "component": "scope",
+      "status": "decided",
+      "title": "예약은 전화로",
+      "choice": "보호자는 병원에 전화해 접종을 예약한다. 예약은 서비스 밖에서 한다.",
+      "evidence": [
+        "EX-9"
+      ],
+      "addresses": [
+        "REQ-6"
+      ]
+    },
+    {
+      "id": "DEC-6",
+      "component": "design",
+      "status": "proposed",
+      "title": "기본 표시 규칙",
+      "choice": "디자인 스튜디오가 정하기 전까지 기본 표시 규칙(글자 크기, 색)을 쓴다.",
+      "evidence": [],
+      "addresses": [
+        "REQ-1",
+        "REQ-5"
+      ],
+      "rationale": "원문에 디자인 자산이 없어 기본 규칙을 제안한다.",
+      "rework": "두 화면의 글자 크기와 색",
+      "importance": {
+        "failure_impact": "low",
+        "reach": "low",
+        "change_cost": "low"
+      }
+    },
+    {
+      "id": "DEC-7",
+      "component": "ui",
+      "status": "proposed",
+      "title": "동의한 번호만 올림",
+      "choice": "병원 직원은 보호자가 알림에 동의했을 때만 휴대폰 번호를 넣는다. 동의하지 않으면 번호 칸을 비우고, 그 반려동물에게는 알림을 보내지 않는다.",
+      "evidence": [
+        "EX-7"
+      ],
+      "addresses": [
+        "REQ-4"
+      ],
+      "rationale": "원문은 동의한 번호로만 보낸다고 하지만 동의를 어떻게 받는지 말하지 않는다. 동의 상태를 따로 저장하지 않도록 번호 칸 하나로 처리한다.",
+      "rework": "입력 화면의 번호 칸 안내와 알림 대상 고르기",
+      "importance": {
+        "failure_impact": "medium",
+        "reach": "low",
+        "change_cost": "low"
+      }
+    },
+    {
+      "id": "DEC-8",
+      "component": "structure",
+      "status": "proposed",
+      "title": "간격 표",
+      "choice": "접종 종류별 간격 표는 구현 때 병원이 준 표로 넣고, 서비스 화면에서는 고치지 않는다.",
+      "evidence": [
+        "EX-5"
+      ],
+      "addresses": [
+        "REQ-2"
+      ],
+      "rationale": "원문은 간격으로 정한다고만 하고 간격을 누가 넣는지 말하지 않는다. 화면을 늘리지 않는 쪽을 제안한다.",
+      "rework": "다음 접종일 계산에 쓰는 표",
+      "importance": {
+        "failure_impact": "medium",
+        "reach": "low",
+        "change_cost": "low"
+      }
+    },
+    {
+      "id": "DEC-9",
+      "component": "backend",
+      "status": "proposed",
+      "title": "알림 시점",
+      "choice": "알림 문자는 다음 접종일 일주일 전에 한 번 보낸다.",
+      "evidence": [
+        "EX-6"
+      ],
+      "addresses": [
+        "REQ-3"
+      ],
+      "rationale": "원문은 다가오면 보낸다고만 한다. 예약 전화를 할 여유가 있도록 일주일 전을 제안한다.",
+      "rework": "알림을 보내는 날을 고르는 규칙",
+      "importance": {
+        "failure_impact": "low",
+        "reach": "low",
+        "change_cost": "low"
+      }
+    },
+    {
+      "id": "DEC-10",
+      "component": "backend",
+      "status": "proposed",
+      "title": "기록 보관",
+      "choice": "접종 기록은 병원 직원이 지울 때까지 보관한다.",
+      "evidence": [],
+      "addresses": [
+        "REQ-1"
+      ],
+      "rationale": "원문에 보관 기간이 없다. 종이 수첩을 대신하므로 병원이 지울 때까지 두는 쪽을 제안한다.",
+      "rework": "접종 기록 저장소의 삭제 규칙",
+      "importance": {
+        "failure_impact": "medium",
+        "reach": "low",
+        "change_cost": "low"
+      }
+    },
+    {
+      "id": "DEC-11",
+      "component": "ui",
+      "status": "proposed",
+      "title": "입력 결과 안내",
+      "choice": "빈 칸이 있으면 저장하지 않고 그 칸을 알린다. 같은 반려동물의 같은 날, 같은 종류 기록이 이미 있으면 저장하지 않고 알린다. 저장에 실패하면 넣은 값을 둔 채 다시 저장하게 한다. 저장하면 화면에 저장했다는 말과 다음 접종일을 보여 준다.",
+      "evidence": [],
+      "addresses": [
+        "REQ-1"
+      ],
+      "rationale": "원문에 입력 오류, 중복, 저장 실패, 저장 뒤 안내가 없다. 흔한 입력 화면 방식을 제안한다.",
+      "rework": "입력 화면의 오류 안내와 저장 결과 안내",
+      "importance": {
+        "failure_impact": "low",
+        "reach": "low",
+        "change_cost": "low"
+      },
+      "probe_sources": [
+        {
+          "run": "example-probe-1",
+          "finding": 2
+        }
+      ]
+    },
+    {
+      "id": "DEC-12",
+      "component": "ui",
+      "status": "proposed",
+      "title": "화면을 열지 못할 때",
+      "choice": "다음 접종일 화면을 불러오지 못하면 다시 열어 보라는 말과 병원 전화번호를 보여 준다.",
+      "evidence": [],
+      "addresses": [
+        "REQ-5"
+      ],
+      "rationale": "원문에 링크 화면이 열리지 않을 때가 없다. 예약이 전화로 이루어지므로 병원 번호를 안내한다.",
+      "rework": "다음 접종일 화면의 실패 안내",
+      "importance": {
+        "failure_impact": "low",
+        "reach": "low",
+        "change_cost": "low"
+      }
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "HYP-1",
+      "statement": "보호자는 대개 알림을 받은 주에 병원을 예약한다.",
+      "basis": "PRD 참고의 '대개'가 붙은 문장으로, 확인된 규칙이 아니다.",
+      "severity": "minor",
+      "status": "unverified",
+      "affects": [
+        "REQ-6",
+        "DEC-9"
+      ],
+      "importance": {
+        "failure_impact": "low",
+        "reach": "low",
+        "change_cost": "low"
+      }
+    }
+  ],
+  "open_items": [
+    {
+      "id": "OPEN-1",
+      "question": "알림 문자를 지운 보호자는 다음 접종일을 어디서 확인합니까?",
+      "kind": "options",
+      "options": [
+        "병원에 전화해 묻는다",
+        "휴대폰 번호로 다음 접종일을 찾는 화면을 둔다"
+      ],
+      "severity": "critical",
+      "status": "open",
+      "affects": [
+        "REQ-5",
+        "OP-2"
+      ],
+      "anchor": "STEP-5",
+      "option_effects": [
+        "보호자는 문자를 지우면 병원에 전화해야 날짜를 안다.",
+        "보호자는 번호를 넣는 화면에서 날짜를 다시 본다."
+      ],
+      "recommendation": "새 화면 없이 지금 하는 방식(전화)과 같아서 먼저 권한다.",
+      "importance": {
+        "failure_impact": "high",
+        "reach": "medium",
+        "change_cost": "high"
+      },
+      "start_impact": {
+        "level": "core",
+        "reason": "둘째 안은 번호로 찾는 화면과 보호자가 들어오는 길을 새로 만든다."
+      },
+      "probe_sources": [
+        {
+          "run": "example-probe-1",
+          "finding": 1
+        }
+      ],
+      "option_outcomes": [
+        {
+          "storage": "기존 접종 기록을 유지합니다.",
+          "screens": "새 화면은 없습니다.",
+          "raises": [],
+          "adds_steps": []
+        },
+        {
+          "storage": "번호 조회 기록을 보관합니다.",
+          "screens": "번호로 조회하는 화면을 추가합니다.",
+          "raises": [
+            "번호 조회 기록을 얼마나 보관합니까?"
+          ],
+          "adds_steps": [
+            "번호 조회 화면 만들기"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPEN-2",
+      "question": "다음 접종일 며칠 전에 알림을 보냅니까?",
+      "kind": "blank",
+      "situation_report": "원문은 다음 접종일이 다가오면 보낸다고만 합니다. 알림을 보내는 날이 정해지지 않았습니다. 지금은 일주일 전에 한 번 보내는 제안을 기본값으로 씁니다.",
+      "severity": "minor",
+      "status": "open",
+      "affects": [
+        "REQ-3"
+      ],
+      "anchor": "STEP-4",
+      "importance": {
+        "failure_impact": "low",
+        "reach": "low",
+        "change_cost": "low"
+      },
+      "default_proposal": "DEC-9",
+      "start_impact": {
+        "level": "other",
+        "reason": "이미 있는 알림의 보내는 날 값만 바뀐다. 화면과 저장 구조는 그대로다."
+      }
+    }
+  ],
+  "operations": [
+    {
+      "id": "OP-1",
+      "name": "접종 기록 올리기",
+      "kind": "submit",
+      "for": [
+        "REQ-1"
+      ],
+      "states": {
+        "success": {
+          "ref": "DEC-11"
+        },
+        "validation_error": {
+          "ref": "DEC-11"
+        },
+        "failure": {
+          "ref": "DEC-11"
+        },
+        "duplicate": {
+          "ref": "DEC-11"
+        }
+      }
+    },
+    {
+      "id": "OP-2",
+      "name": "다음 접종일 보기",
+      "kind": "display",
+      "for": [
+        "REQ-5"
+      ],
+      "states": {
+        "ready": {
+          "ref": "DEC-4"
+        },
+        "empty": {
+          "not_applicable": "링크는 다음 접종일이 정해진 반려동물에게만 보낸다."
+        },
+        "load_error": {
+          "ref": "DEC-12"
+        }
+      }
+    }
+  ],
+  "design": {
+    "asset_source": {
+      "bundle": null,
+      "version": null,
+      "fallback": "minimal-default-tokens"
+    },
+    "handoff_points": [
+      {
+        "id": "HAND-1",
+        "description": "두 화면의 글자 크기와 색",
+        "decisions": [
+          "DEC-6"
+        ],
+        "screens": [
+          "SCR-1",
+          "SCR-2"
+        ]
+      }
+    ]
+  },
+  "walk": {
+    "user_conditions": [
+      {
+        "id": "UC-1",
+        "user_type": "UT-2",
+        "start_situation": "접종을 마친 반려동물과 보호자를 앞에 두고 기록을 올린다.",
+        "knows": [
+          "반려동물 이름과 접종 종류",
+          "보호자가 알림에 동의했는지"
+        ],
+        "does_not_know": [
+          "다음 접종일"
+        ],
+        "device": "병원 컴퓨터",
+        "basis": [
+          "EX-3",
+          "EX-4"
+        ]
+      },
+      {
+        "id": "UC-2",
+        "user_type": "UT-1",
+        "start_situation": "다음 접종일이 다가와 알림 문자를 받는다.",
+        "knows": [
+          "반려동물이 접종을 맞았다는 것"
+        ],
+        "does_not_know": [
+          "다음 접종일"
+        ],
+        "device": "휴대폰",
+        "basis": [
+          "EX-2",
+          "EX-6"
+        ]
+      }
+    ],
+    "components": {
+      "screens": [
+        {
+          "id": "SCR-1",
+          "name": "접종 기록 입력",
+          "basis": [
+            "DEC-1",
+            "DEC-11"
+          ],
+          "step": "STEP-1",
+          "blocks": [
+            {
+              "kind": "input",
+              "label": "이름, 접종 종류, 접종일, 휴대폰 번호"
+            },
+            {
+              "kind": "action",
+              "label": "저장"
+            },
+            {
+              "kind": "notice",
+              "label": "빈 칸, 중복, 저장 실패 안내",
+              "open": "DEC-11"
+            }
+          ]
+        },
+        {
+          "id": "SCR-2",
+          "name": "다음 접종일",
+          "basis": [
+            "DEC-4",
+            "DEC-12"
+          ],
+          "step": "STEP-5",
+          "blocks": [
+            {
+              "kind": "status",
+              "label": "반려동물 이름과 다음 접종일"
+            },
+            {
+              "kind": "notice",
+              "label": "열지 못할 때 병원 전화번호",
+              "open": "DEC-12"
+            }
+          ]
+        }
+      ],
+      "data": [
+        {
+          "id": "DATA-1",
+          "name": "접종 기록",
+          "basis": [
+            "DEC-1",
+            "DEC-2",
+            "DEC-10"
+          ],
+          "lifetime": "병원 직원이 지울 때까지 (제안)"
+        },
+        {
+          "id": "DATA-2",
+          "name": "알림 문자",
+          "basis": [
+            "DEC-3",
+            "DEC-9"
+          ]
+        }
+      ],
+      "permissions": [
+        {
+          "id": "PERM-1",
+          "name": "접종 기록 올리기",
+          "basis": [
+            "DEC-1"
+          ],
+          "granted_to": [
+            "UT-2"
+          ]
+        },
+        {
+          "id": "PERM-2",
+          "name": "링크로 다음 접종일 보기",
+          "basis": [
+            "DEC-4"
+          ],
+          "granted_to": [
+            "UT-1"
+          ]
+        }
+      ],
+      "timings": [
+        {
+          "id": "TIME-1",
+          "name": "바로",
+          "basis": [
+            "DEC-1"
+          ],
+          "wait": false
+        }
+      ],
+      "recoveries": [
+        {
+          "id": "REC-1",
+          "name": "넣은 값을 둔 채 다시 저장",
+          "basis": [
+            "DEC-11"
+          ],
+          "kind": "retry"
+        },
+        {
+          "id": "REC-2",
+          "name": "병원에 전화",
+          "basis": [
+            "DEC-12"
+          ],
+          "kind": "contact"
+        }
+      ]
+    },
+    "tasks": [
+      {
+        "id": "TASK-1",
+        "name": "접종 기록 올리기",
+        "goal": "병원 직원이 접종 기록을 저장하고 다음 접종일을 본다.",
+        "user_conditions": [
+          "UC-1"
+        ],
+        "requirements": [
+          "REQ-1",
+          "REQ-2"
+        ],
+        "start": "ST-1",
+        "done": [
+          "ST-2"
+        ],
+        "states": [
+          {
+            "id": "ST-1",
+            "name": "접종을 마침",
+            "kind": "start"
+          },
+          {
+            "id": "ST-2",
+            "name": "기록이 저장됨",
+            "kind": "done"
+          },
+          {
+            "id": "ST-3",
+            "name": "저장 실패",
+            "kind": "failure"
+          }
+        ],
+        "transitions": [
+          {
+            "id": "TR-1",
+            "from": "ST-1",
+            "to": "ST-2",
+            "actor": "user",
+            "action": "기록을 넣고 저장한다",
+            "screen": {
+              "ref": "SCR-1"
+            },
+            "data": {
+              "ref": "DATA-1"
+            },
+            "permission": {
+              "ref": "PERM-1"
+            },
+            "time": {
+              "ref": "TIME-1"
+            },
+            "recovery": {
+              "not_applicable": "저장에 성공한 길이다."
+            }
+          },
+          {
+            "id": "TR-2",
+            "from": "ST-1",
+            "to": "ST-3",
+            "actor": "system",
+            "action": "저장에 실패한다",
+            "screen": {
+              "ref": "SCR-1"
+            },
+            "data": {
+              "ref": "DATA-1"
+            },
+            "permission": {
+              "ref": "PERM-1"
+            },
+            "time": {
+              "ref": "TIME-1"
+            },
+            "recovery": {
+              "ref": "REC-1"
+            }
+          },
+          {
+            "id": "TR-3",
+            "from": "ST-3",
+            "to": "ST-2",
+            "actor": "user",
+            "action": "넣은 값 그대로 다시 저장한다",
+            "screen": {
+              "ref": "SCR-1"
+            },
+            "data": {
+              "ref": "DATA-1"
+            },
+            "permission": {
+              "ref": "PERM-1"
+            },
+            "time": {
+              "ref": "TIME-1"
+            },
+            "recovery": {
+              "ref": "REC-1"
+            }
+          }
+        ]
+      },
+      {
+        "id": "TASK-2",
+        "name": "알림을 받고 다음 접종일 확인",
+        "goal": "보호자가 알림 문자의 링크로 다음 접종일을 본다.",
+        "user_conditions": [
+          "UC-2"
+        ],
+        "requirements": [
+          "REQ-3",
+          "REQ-4",
+          "REQ-5",
+          "REQ-6"
+        ],
+        "start": "ST-4",
+        "done": [
+          "ST-5"
+        ],
+        "states": [
+          {
+            "id": "ST-4",
+            "name": "알림 문자를 받음",
+            "kind": "start"
+          },
+          {
+            "id": "ST-5",
+            "name": "다음 접종일을 봄",
+            "kind": "done"
+          },
+          {
+            "id": "ST-6",
+            "name": "화면을 열지 못함",
+            "kind": "failure",
+            "end": {
+              "reason": "병원 전화번호를 보고 전화해 날짜를 묻는다.",
+              "basis": [
+                "DEC-12"
+              ]
+            }
+          }
+        ],
+        "transitions": [
+          {
+            "id": "TR-4",
+            "from": "ST-4",
+            "to": "ST-5",
+            "actor": "user",
+            "action": "링크를 눌러 다음 접종일을 본다",
+            "screen": {
+              "ref": "SCR-2"
+            },
+            "data": {
+              "ref": "DATA-1"
+            },
+            "permission": {
+              "ref": "PERM-2"
+            },
+            "time": {
+              "ref": "TIME-1"
+            },
+            "recovery": {
+              "not_applicable": "화면이 열린 길이다."
+            }
+          },
+          {
+            "id": "TR-5",
+            "from": "ST-4",
+            "to": "ST-6",
+            "actor": "system",
+            "action": "화면을 불러오지 못한다",
+            "screen": {
+              "ref": "SCR-2"
+            },
+            "data": {
+              "ref": "DATA-1"
+            },
+            "permission": {
+              "ref": "PERM-2"
+            },
+            "time": {
+              "ref": "TIME-1"
+            },
+            "recovery": {
+              "ref": "REC-2"
+            }
+          }
+        ]
+      }
+    ],
+    "predictions": [
+      {
+        "id": "XP-1",
+        "task": "TASK-1",
+        "user_condition": "UC-1",
+        "path": [
+          "TR-1"
+        ],
+        "scene": "병원 직원이 기록을 넣고 저장하면 화면에 다음 접종일이 나온다.",
+        "detail": {
+          "situation": "접종을 막 마친 병원 직원",
+          "action": "네 칸을 넣고 저장을 누른다",
+          "visible_response": "저장했다는 말과 다음 접종일 (제안)",
+          "hidden_behavior": "서비스가 간격 표로 다음 접종일을 정해 기록에 둔다",
+          "wait": "없음",
+          "next_actions": "다음 반려동물 기록을 올린다",
+          "result": "기록이 저장된다",
+          "verify": "기록을 하나 저장하고 다음 접종일이 화면과 저장소에 같은지 본다"
+        },
+        "evidence": [
+          "DEC-1",
+          "DEC-2",
+          "DEC-11"
+        ],
+        "evidence_level": "derived",
+        "hypotheses": [],
+        "intent": {
+          "refs": [
+            "REQ-1",
+            "REQ-2"
+          ],
+          "verdict": "met"
+        }
+      },
+      {
+        "id": "XP-2",
+        "task": "TASK-1",
+        "user_condition": "UC-1",
+        "path": [
+          "TR-2",
+          "TR-3"
+        ],
+        "scene": "저장에 실패하면 넣은 값이 남아 있고 다시 저장할 수 있다.",
+        "detail": {
+          "situation": "저장을 누른 병원 직원",
+          "action": "실패 안내를 보고 다시 저장한다",
+          "visible_response": "실패 안내와 넣은 값 (제안)",
+          "hidden_behavior": "첫 저장은 남지 않는다",
+          "wait": "없음",
+          "next_actions": "다시 저장한다",
+          "result": "두 번째 저장으로 기록이 남는다",
+          "verify": "저장을 실패시킨 뒤 값이 남는지 본다"
+        },
+        "evidence": [
+          "DEC-11"
+        ],
+        "evidence_level": "derived",
+        "hypotheses": [],
+        "intent": {
+          "refs": [
+            "REQ-1"
+          ],
+          "verdict": "unknown"
+        }
+      },
+      {
+        "id": "XP-3",
+        "task": "TASK-2",
+        "user_condition": "UC-2",
+        "path": [
+          "TR-4"
+        ],
+        "scene": "보호자가 알림 문자의 링크를 누르면 다음 접종일 화면이 열린다.",
+        "detail": {
+          "situation": "알림 문자를 받은 보호자",
+          "action": "링크를 누른다",
+          "visible_response": "반려동물 이름과 다음 접종일",
+          "hidden_behavior": "접종 기록을 읽기만 한다",
+          "wait": "없음",
+          "next_actions": "병원에 전화해 예약한다",
+          "result": "보호자가 날짜를 안다",
+          "verify": "링크를 열어 저장된 날짜와 같은지 본다"
+        },
+        "evidence": [
+          "DEC-3",
+          "DEC-4"
+        ],
+        "evidence_level": "derived",
+        "hypotheses": [],
+        "intent": {
+          "refs": [
+            "REQ-5"
+          ],
+          "verdict": "met"
+        }
+      },
+      {
+        "id": "XP-4",
+        "task": "TASK-2",
+        "user_condition": "UC-2",
+        "path": [
+          "TR-5"
+        ],
+        "scene": "화면을 열지 못하면 다시 열어 보라는 말과 병원 전화번호가 나온다.",
+        "detail": {
+          "situation": "링크를 누른 보호자",
+          "action": "화면이 열리기를 기다린다",
+          "visible_response": "안내와 병원 전화번호 (제안)",
+          "hidden_behavior": "기록은 바뀌지 않는다",
+          "wait": "없음",
+          "next_actions": "다시 열거나 병원에 전화한다",
+          "result": "전화로 날짜를 묻는다",
+          "verify": "화면 불러오기를 실패시켜 안내를 본다"
+        },
+        "evidence": [
+          "DEC-12"
+        ],
+        "evidence_level": "derived",
+        "hypotheses": [],
+        "intent": {
+          "refs": [
+            "REQ-5"
+          ],
+          "verdict": "unknown"
+        }
+      }
+    ],
+    "mismatches": [],
+    "observations": []
+  },
+  "picture": {
+    "facts": [
+      {
+        "label": "예약은 병원에 전화",
+        "refs": [
+          "EX-9"
+        ]
+      },
+      {
+        "label": "동의한 번호로만 알림",
+        "refs": [
+          "EX-7"
+        ]
+      }
+    ],
+    "summaries": {
+      "service_flow": [
+        {
+          "text": "병원 직원이 기록을 올리면 서비스가 다음 접종일을 정한다.",
+          "refs": [
+            "EX-4",
+            "EX-5"
+          ]
+        },
+        {
+          "text": "날이 다가오면 문자가 가고 보호자가 날짜를 확인한다.",
+          "refs": [
+            "EX-6",
+            "EX-8"
+          ]
+        }
+      ],
+      "structure": [
+        {
+          "text": "입력 화면, 날짜 화면, 접종 기록, 알림 문자로 이루어진다.",
+          "refs": [
+            "DEC-1",
+            "DEC-3",
+            "DEC-4"
+          ]
+        },
+        {
+          "text": "간격 표와 기록 보관은 제안이다.",
+          "refs": [
+            "DEC-8",
+            "DEC-10"
+          ]
+        }
+      ],
+      "data_flows": [
+        {
+          "text": "기록은 저장소로 가고 문자와 날짜 화면이 그것을 읽는다.",
+          "refs": [
+            "DEC-1",
+            "DEC-3",
+            "DEC-4"
+          ]
+        }
+      ],
+      "intent_links": [
+        {
+          "text": "문자를 지운 보호자가 날짜를 다시 볼 길은 정해지지 않았다.",
+          "refs": [
+            "OPEN-1"
+          ]
+        },
+        {
+          "text": "알림 시점은 제안이고, 예약 시기는 확인되지 않은 짐작이다.",
+          "refs": [
+            "DEC-9",
+            "HYP-1"
+          ]
+        }
+      ]
+    },
+    "service_flow": {
+      "lanes": [
+        {
+          "id": "LANE-1",
+          "label": "병원 직원",
+          "user_types": [
+            "UT-2"
+          ]
+        },
+        {
+          "id": "LANE-2",
+          "label": "서비스",
+          "system": true
+        },
+        {
+          "id": "LANE-3",
+          "label": "보호자",
+          "user_types": [
+            "UT-1"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "id": "STEP-1",
+          "lane": "LANE-1",
+          "kind": "start",
+          "label": "접종 기록 올리기",
+          "refs": [
+            "TR-1",
+            "TR-2",
+            "DEC-1",
+            "DEC-7",
+            "DEC-11"
+          ]
+        },
+        {
+          "id": "STEP-2",
+          "lane": "LANE-2",
+          "kind": "action",
+          "label": "다음 접종일 정하기",
+          "refs": [
+            "DEC-2",
+            "DEC-8"
+          ]
+        },
+        {
+          "id": "STEP-3",
+          "lane": "LANE-1",
+          "kind": "end",
+          "label": "기록 저장됨",
+          "refs": [
+            "ST-2",
+            "DEC-1"
+          ],
+          "notify": [
+            "DEC-11"
+          ],
+          "empty": {
+            "storage": [
+              "DEC-11"
+            ]
+          }
+        },
+        {
+          "id": "STEP-4",
+          "lane": "LANE-2",
+          "kind": "start",
+          "label": "알림 문자 보내기",
+          "refs": [
+            "DEC-3",
+            "DEC-7",
+            "DEC-9"
+          ]
+        },
+        {
+          "id": "STEP-5",
+          "lane": "LANE-3",
+          "kind": "action",
+          "label": "다음 접종일 확인",
+          "refs": [
+            "TR-4",
+            "TR-5",
+            "DEC-4",
+            "DEC-12"
+          ]
+        },
+        {
+          "id": "STEP-6",
+          "lane": "LANE-3",
+          "kind": "outside",
+          "label": "병원에 전화해 예약",
+          "refs": [
+            "EX-9",
+            "DEC-5"
+          ]
+        },
+        {
+          "id": "STEP-7",
+          "lane": "LANE-3",
+          "kind": "end",
+          "label": "접종 예약함",
+          "refs": [
+            "EX-9",
+            "DEC-5"
+          ],
+          "notify": [
+            "DEC-5"
+          ],
+          "empty": {
+            "screens": [
+              "DEC-5"
+            ],
+            "notices": [
+              "DEC-5"
+            ],
+            "storage": [
+              "DEC-5"
+            ]
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "FLOW-1",
+          "from": "STEP-1",
+          "to": "STEP-2",
+          "kind": "main"
+        },
+        {
+          "id": "FLOW-2",
+          "from": "STEP-2",
+          "to": "STEP-3",
+          "kind": "main"
+        },
+        {
+          "id": "FLOW-3",
+          "from": "STEP-4",
+          "to": "STEP-5",
+          "kind": "main"
+        },
+        {
+          "id": "FLOW-4",
+          "from": "STEP-5",
+          "to": "STEP-6",
+          "kind": "main"
+        },
+        {
+          "id": "FLOW-5",
+          "from": "STEP-6",
+          "to": "STEP-7",
+          "kind": "main"
+        }
+      ]
+    },
+    "structure": {
+      "ui": [
+        {
+          "id": "PART-1",
+          "label": "접종 기록 입력 화면",
+          "status": "decided",
+          "refs": [
+            "SCR-1",
+            "DEC-1"
+          ]
+        },
+        {
+          "id": "PART-2",
+          "label": "다음 접종일 화면",
+          "status": "decided",
+          "refs": [
+            "SCR-2",
+            "DEC-4"
+          ]
+        },
+        {
+          "id": "PART-3",
+          "label": "문자를 지운 뒤 확인하는 길",
+          "status": "open",
+          "refs": [
+            "OPEN-1"
+          ]
+        }
+      ],
+      "design": [
+        {
+          "id": "PART-4",
+          "label": "기본 표시 규칙",
+          "status": "proposed",
+          "refs": [
+            "DEC-6",
+            "HAND-1"
+          ]
+        }
+      ],
+      "structure": [
+        {
+          "id": "PART-5",
+          "label": "접종 종류별 간격 표",
+          "status": "proposed",
+          "refs": [
+            "DEC-8"
+          ]
+        }
+      ],
+      "backend": [
+        {
+          "id": "PART-6",
+          "label": "접종 기록",
+          "status": "decided",
+          "kind": "store",
+          "refs": [
+            "DATA-1",
+            "DEC-1"
+          ],
+          "retention": {
+            "text": "병원 직원이 지울 때까지 (제안)",
+            "refs": [
+              "DEC-10"
+            ]
+          }
+        },
+        {
+          "id": "PART-7",
+          "label": "알림 문자 보내기",
+          "status": "decided",
+          "refs": [
+            "DATA-2",
+            "DEC-3"
+          ]
+        },
+        {
+          "id": "PART-8",
+          "label": "다음 접종일 계산",
+          "status": "decided",
+          "refs": [
+            "DEC-2"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "from": "ui",
+          "to": "backend",
+          "label": "기록을 저장",
+          "refs": [
+            "DEC-1"
+          ]
+        },
+        {
+          "from": "backend",
+          "to": "ui",
+          "label": "다음 접종일을 보여 줌",
+          "refs": [
+            "DEC-4"
+          ]
+        },
+        {
+          "from": "design",
+          "to": "ui",
+          "label": "표시 규칙",
+          "refs": [
+            "DEC-6"
+          ]
+        },
+        {
+          "from": "structure",
+          "to": "backend",
+          "label": "간격 표",
+          "refs": [
+            "DEC-8"
+          ]
+        }
+      ]
+    },
+    "channels": [
+      {
+        "id": "CH-1",
+        "label": "알림 문자",
+        "refs": [
+          "EX-6",
+          "DEC-3"
+        ]
+      }
+    ],
+    "data_flows": [
+      {
+        "id": "MOVE-1",
+        "from": "LANE-1",
+        "to": "PART-6",
+        "label": "접종 기록",
+        "refs": [
+          "TR-1",
+          "DEC-1"
+        ],
+        "data": "DATA-1"
+      },
+      {
+        "id": "MOVE-2",
+        "from": "PART-6",
+        "to": "PART-7",
+        "label": "다음 접종일과 번호",
+        "refs": [
+          "DEC-3",
+          "DEC-9"
+        ],
+        "data": "DATA-1"
+      },
+      {
+        "id": "MOVE-3",
+        "from": "PART-7",
+        "to": "CH-1",
+        "label": "알림 문자와 링크",
+        "refs": [
+          "DEC-3",
+          "DEC-4"
+        ],
+        "data": "DATA-2"
+      },
+      {
+        "id": "MOVE-4",
+        "from": "CH-1",
+        "to": "LANE-3",
+        "label": "알림 문자",
+        "refs": [
+          "DEC-3"
+        ],
+        "data": "DATA-2"
+      },
+      {
+        "id": "MOVE-5",
+        "from": "PART-6",
+        "to": "LANE-3",
+        "label": "다음 접종일",
+        "refs": [
+          "TR-4",
+          "DEC-4"
+        ],
+        "data": "DATA-1"
+      }
+    ],
+    "intent_links": [
+      {
+        "id": "LINE-1",
+        "intent": {
+          "label": "병원이 기록을 올린다",
+          "refs": [
+            "REQ-1"
+          ]
+        },
+        "rule": {
+          "label": "한 화면에서 네 칸을 올린다",
+          "refs": [
+            "DEC-1",
+            "DEC-11"
+          ]
+        },
+        "experience": {
+          "label": "저장하면 다음 접종일이 나온다",
+          "refs": [
+            "XP-1"
+          ]
+        },
+        "alignment": "unverified",
+        "note": "저장 뒤 안내는 제안이다.",
+        "refs": []
+      },
+      {
+        "id": "LINE-2",
+        "intent": {
+          "label": "보호자가 다음 접종일을 확인한다",
+          "refs": [
+            "REQ-5"
+          ]
+        },
+        "rule": {
+          "label": "링크로 여는 화면, 지운 뒤의 길은 미정",
+          "refs": [
+            "DEC-4",
+            "OPEN-1"
+          ]
+        },
+        "experience": {
+          "label": "링크를 누르면 날짜가 보인다",
+          "refs": [
+            "XP-3"
+          ]
+        },
+        "alignment": "blank",
+        "note": "문자를 지운 보호자가 날짜를 다시 볼 길이 없다.",
+        "refs": [
+          "OPEN-1"
+        ]
+      },
+      {
+        "id": "LINE-3",
+        "intent": {
+          "label": "날이 다가오면 알린다",
+          "refs": [
+            "REQ-3",
+            "REQ-4"
+          ]
+        },
+        "rule": {
+          "label": "동의한 번호로 일주일 전 (제안)",
+          "refs": [
+            "DEC-3",
+            "DEC-7",
+            "DEC-9"
+          ]
+        },
+        "experience": {
+          "label": "문자를 받고 링크를 누른다",
+          "refs": [
+            "XP-3"
+          ]
+        },
+        "alignment": "unverified",
+        "note": "알림 시점과 동의 받는 방식은 제안이다.",
+        "refs": []
+      },
+      {
+        "id": "LINE-4",
+        "intent": {
+          "label": "보호자가 전화로 예약한다",
+          "refs": [
+            "REQ-6"
+          ]
+        },
+        "rule": {
+          "label": "알림을 받은 주에 예약한다는 짐작",
+          "refs": [
+            "DEC-5",
+            "HYP-1"
+          ]
+        },
+        "experience": {
+          "label": "날짜를 본 뒤 병원에 전화한다",
+          "refs": [
+            "XP-3"
+          ]
+        },
+        "alignment": "unverified",
+        "note": "예약 시기는 확인되지 않은 짐작이다.",
+        "refs": [
+          "HYP-1"
+        ]
+      }
+    ]
+  },
+  "rounds": [],
+  "start_policy": "core_questions"
+}

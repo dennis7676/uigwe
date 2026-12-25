@@ -1,0 +1,2651 @@
+{
+  "contract_format": "uigwe-contract/0.3",
+  "meta": {
+    "generated_at": "2026-12-02T12:00:00+09:00",
+    "run_id": "eval-authoring"
+  },
+  "version": {
+    "number": 1,
+    "changes": [
+      "기준 계약 첫 판"
+    ]
+  },
+  "project": {
+    "name": "골목 반찬가게 미리 주문",
+    "summary": "손님이 휴대폰으로 반찬을 미리 주문하고 찾아갈 시간을 고르는 웹 서비스입니다."
+  },
+  "sources": [
+    {
+      "id": "SRC-1",
+      "path": "prd.md",
+      "kind": "prd"
+    }
+  ],
+  "excerpts": [
+    {
+      "id": "EX-1",
+      "source": "SRC-1",
+      "location": {
+        "line": 5,
+        "column": 58
+      },
+      "quote": "손님이 휴대폰으로 반찬을 미리 주문하고 찾아갈 시간을 고르는 웹 서비스를 만들고 싶다."
+    },
+    {
+      "id": "EX-2",
+      "source": "SRC-1",
+      "location": {
+        "line": 9,
+        "column": 3
+      },
+      "quote": "반찬을 미리 주문하는 손님."
+    },
+    {
+      "id": "EX-3",
+      "source": "SRC-1",
+      "location": {
+        "line": 9,
+        "column": 19
+      },
+      "quote": "회원 가입 없이 주문한다."
+    },
+    {
+      "id": "EX-4",
+      "source": "SRC-1",
+      "location": {
+        "line": 10,
+        "column": 3
+      },
+      "quote": "주문을 확인하고 반찬을 포장하는 가게 주인"
+    },
+    {
+      "id": "EX-5",
+      "source": "SRC-1",
+      "location": {
+        "line": 14,
+        "column": 4
+      },
+      "quote": "오늘의 반찬: 손님이 반찬과 수량을 고른다."
+    },
+    {
+      "id": "EX-6",
+      "source": "SRC-1",
+      "location": {
+        "line": 15,
+        "column": 4
+      },
+      "quote": "주문 확인: 손님이 이름, 휴대폰 번호, 찾아갈 시간을 넣고 주문한다"
+    },
+    {
+      "id": "EX-7",
+      "source": "SRC-1",
+      "location": {
+        "line": 16,
+        "column": 4
+      },
+      "quote": "주문 완료: 주문 번호와 찾아갈 시간을 보여 준다."
+    },
+    {
+      "id": "EX-8",
+      "source": "SRC-1",
+      "location": {
+        "line": 17,
+        "column": 4
+      },
+      "quote": "가게 주문 목록: 가게 주인이 오늘 들어온 주문을 찾아갈 시간 순서로 본다."
+    },
+    {
+      "id": "EX-9",
+      "source": "SRC-1",
+      "location": {
+        "line": 18,
+        "column": 4
+      },
+      "quote": "반찬 관리: 가게 주인이 오늘 파는 반찬과 가격을 올린다."
+    },
+    {
+      "id": "EX-10",
+      "source": "SRC-1",
+      "location": {
+        "line": 24,
+        "column": 11
+      },
+      "quote": "당일 주문은 정해진 시각까지만 받는다."
+    },
+    {
+      "id": "EX-11",
+      "source": "SRC-1",
+      "location": {
+        "line": 25,
+        "column": 12
+      },
+      "quote": "손님은 가게 문을 연 시간 안에서 찾아갈 시간을 고른다"
+    },
+    {
+      "id": "EX-12",
+      "source": "SRC-1",
+      "location": {
+        "line": 26,
+        "column": 11
+      },
+      "quote": "포장이 끝나면 가게 주인이 손님에게 문자를 보낸다."
+    },
+    {
+      "id": "EX-13",
+      "source": "SRC-1",
+      "location": {
+        "line": 27,
+        "column": 8
+      },
+      "quote": "값은 찾아갈 때 가게에서 낸다."
+    },
+    {
+      "id": "EX-14",
+      "source": "SRC-1",
+      "location": {
+        "line": 31,
+        "column": 3
+      },
+      "quote": "손님은 보통 퇴근길인 저녁 6시에서 8시 사이에 찾아온다."
+    },
+    {
+      "id": "EX-15",
+      "source": "SRC-1",
+      "location": {
+        "line": 32,
+        "column": 3
+      },
+      "quote": "인기 반찬은 대개 오후 3시 전에 다 팔린다."
+    },
+    {
+      "id": "EX-16",
+      "source": "SRC-1",
+      "location": {
+        "line": 36,
+        "column": 3
+      },
+      "quote": "배달은 하지 않음"
+    },
+    {
+      "id": "EX-17",
+      "source": "SRC-1",
+      "location": {
+        "line": 37,
+        "column": 3
+      },
+      "quote": "온라인 결제는 받지 않는다."
+    },
+    {
+      "id": "EX-18",
+      "source": "SRC-1",
+      "location": {
+        "line": 5,
+        "column": 28
+      },
+      "quote": "지금은 손님이 전화로 미리 주문하고 저녁에 찾아간다."
+    }
+  ],
+  "user_types": [
+    {
+      "id": "UT-1",
+      "name": "휴대폰으로 주문하는 손님",
+      "description": "회원 가입 없이 반찬을 미리 주문합니다.",
+      "excerpts": [
+        "EX-1",
+        "EX-2",
+        "EX-3"
+      ]
+    },
+    {
+      "id": "UT-2",
+      "name": "가게 주인",
+      "description": "주문을 확인하고 반찬을 포장하며, 오늘 파는 반찬을 올립니다.",
+      "excerpts": [
+        "EX-4",
+        "EX-8",
+        "EX-9"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "priority": "must",
+      "status": "active",
+      "statement": "손님은 오늘의 반찬 화면에서 반찬과 수량을 고른다.",
+      "interpretation": "첫 화면에서 반찬과 수량을 함께 고릅니다.",
+      "excerpts": [
+        "EX-1",
+        "EX-5"
+      ],
+      "user_types": [
+        "UT-1"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "priority": "must",
+      "status": "active",
+      "statement": "손님은 회원 가입 없이 이름, 휴대폰 번호, 찾아갈 시간을 넣고 주문한다.",
+      "interpretation": "주문 확인 화면이 받는 칸은 이 셋이고, 계정은 없습니다.",
+      "excerpts": [
+        "EX-3",
+        "EX-6"
+      ],
+      "user_types": [
+        "UT-1"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "priority": "must",
+      "status": "active",
+      "statement": "주문 완료 화면에 주문 번호와 찾아갈 시간을 보여 준다.",
+      "interpretation": "주문 직후 화면에 두 값이 보입니다.",
+      "excerpts": [
+        "EX-7"
+      ],
+      "user_types": [
+        "UT-1"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "priority": "must",
+      "status": "active",
+      "statement": "가게 주인은 오늘 들어온 주문을 찾아갈 시간 순서로 본다.",
+      "interpretation": "가게 주인용 목록 화면이 있습니다.",
+      "excerpts": [
+        "EX-4",
+        "EX-8"
+      ],
+      "user_types": [
+        "UT-2"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "priority": "must",
+      "status": "active",
+      "statement": "가게 주인은 오늘 파는 반찬과 가격을 올린다.",
+      "interpretation": "손님이 보는 반찬 목록은 가게 주인이 올린 것입니다.",
+      "excerpts": [
+        "EX-9"
+      ],
+      "user_types": [
+        "UT-2"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "priority": "must",
+      "status": "active",
+      "statement": "당일 주문은 정해진 시각까지만 받는다.",
+      "interpretation": "마감 시각이 있다는 것만 정해져 있고 시각 값은 없습니다.",
+      "excerpts": [
+        "EX-10"
+      ],
+      "user_types": [
+        "UT-1"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "priority": "must",
+      "status": "active",
+      "statement": "손님은 가게 문을 연 시간 안에서 찾아갈 시간을 고른다.",
+      "interpretation": "문을 연 시간이 언제인지는 원문에 없습니다.",
+      "excerpts": [
+        "EX-11"
+      ],
+      "user_types": [
+        "UT-1"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "priority": "must",
+      "status": "active",
+      "statement": "포장이 끝나면 가게 주인이 손님에게 문자를 보낸다.",
+      "interpretation": "포장 완료가 문자로 손님에게 갑니다.",
+      "excerpts": [
+        "EX-12"
+      ],
+      "user_types": [
+        "UT-1",
+        "UT-2"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "priority": "must",
+      "status": "active",
+      "statement": "값은 찾아갈 때 가게에서 내고, 온라인 결제와 배달은 없다.",
+      "interpretation": "서비스는 돈을 받지 않고 배달도 하지 않습니다.",
+      "excerpts": [
+        "EX-13",
+        "EX-16",
+        "EX-17"
+      ],
+      "user_types": [
+        "UT-1"
+      ]
+    }
+  ],
+  "constraints": [],
+  "decisions": [
+    {
+      "id": "DEC-1",
+      "component": "ui",
+      "status": "decided",
+      "title": "손님 화면 순서",
+      "choice": "손님은 오늘의 반찬, 주문 확인, 주문 완료 화면을 차례로 지납니다.",
+      "evidence": [
+        "EX-5",
+        "EX-6",
+        "EX-7"
+      ],
+      "addresses": [
+        "REQ-1",
+        "REQ-2",
+        "REQ-3"
+      ]
+    },
+    {
+      "id": "DEC-2",
+      "component": "ui",
+      "status": "decided",
+      "title": "주문 확인 칸",
+      "choice": "주문 확인 화면은 이름, 휴대폰 번호, 찾아갈 시간을 받고 회원 가입은 받지 않습니다.",
+      "evidence": [
+        "EX-3",
+        "EX-6"
+      ],
+      "addresses": [
+        "REQ-2"
+      ]
+    },
+    {
+      "id": "DEC-3",
+      "component": "ui",
+      "status": "decided",
+      "title": "주문 완료 화면",
+      "choice": "주문 완료 화면은 주문 번호와 찾아갈 시간을 보여 줍니다.",
+      "evidence": [
+        "EX-7"
+      ],
+      "addresses": [
+        "REQ-3"
+      ]
+    },
+    {
+      "id": "DEC-4",
+      "component": "ui",
+      "status": "decided",
+      "title": "가게 주문 목록",
+      "choice": "가게 주인은 오늘 들어온 주문을 찾아갈 시간 순서로 봅니다.",
+      "evidence": [
+        "EX-8"
+      ],
+      "addresses": [
+        "REQ-4"
+      ],
+      "applies_to": [
+        "UT-2"
+      ]
+    },
+    {
+      "id": "DEC-5",
+      "component": "ui",
+      "status": "decided",
+      "title": "반찬 관리",
+      "choice": "가게 주인이 오늘 파는 반찬과 가격을 올리고, 손님은 올라온 반찬만 봅니다.",
+      "evidence": [
+        "EX-5",
+        "EX-9"
+      ],
+      "addresses": [
+        "REQ-1",
+        "REQ-5"
+      ]
+    },
+    {
+      "id": "DEC-6",
+      "component": "backend",
+      "status": "decided",
+      "title": "주문 마감",
+      "choice": "정해진 마감 시각이 지나면 당일 주문을 받지 않습니다.",
+      "evidence": [
+        "EX-10"
+      ],
+      "addresses": [
+        "REQ-6"
+      ]
+    },
+    {
+      "id": "DEC-7",
+      "component": "ui",
+      "status": "decided",
+      "title": "찾아갈 시간 범위",
+      "choice": "찾아갈 시간은 가게 문을 연 시간 안에서만 고를 수 있습니다.",
+      "evidence": [
+        "EX-11"
+      ],
+      "addresses": [
+        "REQ-7"
+      ]
+    },
+    {
+      "id": "DEC-8",
+      "component": "backend",
+      "status": "decided",
+      "title": "포장 완료 문자",
+      "choice": "포장이 끝나면 손님이 넣은 휴대폰 번호로 문자를 보냅니다.",
+      "evidence": [
+        "EX-12"
+      ],
+      "addresses": [
+        "REQ-8"
+      ]
+    },
+    {
+      "id": "DEC-9",
+      "component": "scope",
+      "status": "decided",
+      "title": "결제와 배달",
+      "choice": "서비스는 결제와 배달을 다루지 않고, 값은 찾아갈 때 가게에서 냅니다.",
+      "evidence": [
+        "EX-13",
+        "EX-16",
+        "EX-17"
+      ],
+      "addresses": [
+        "REQ-9"
+      ]
+    },
+    {
+      "id": "DEC-10",
+      "component": "ui",
+      "status": "proposed",
+      "title": "마감 시각 정하기",
+      "choice": "가게 주인이 반찬 관리 화면에서 그날의 주문 마감 시각을 정하고, 마감이 지나면 오늘의 반찬 화면에 주문 마감을 알립니다.",
+      "evidence": [],
+      "addresses": [
+        "REQ-6"
+      ],
+      "rationale": "원문은 정해진 시각까지만 받는다고 하고 그 시각과 정하는 사람을 말하지 않습니다. 가게 주인이 정하는 것은 에이전트의 제안입니다.",
+      "rework": "반찬 관리 화면의 마감 시각 칸과 오늘의 반찬 화면의 마감 안내",
+      "steps": [
+        "STEP-1",
+        "STEP-4"
+      ]
+    },
+    {
+      "id": "DEC-11",
+      "component": "ui",
+      "status": "proposed",
+      "title": "문 여닫는 시각",
+      "choice": "가게 주인이 반찬 관리 화면에 문 여는 시각과 닫는 시각을 넣고, 손님은 그 사이에서 찾아갈 시각을 고릅니다.",
+      "evidence": [],
+      "addresses": [
+        "REQ-7"
+      ],
+      "rationale": "원문은 문을 연 시간 안에서 고른다고만 하고 그 시간과 고르는 단위를 말하지 않습니다.",
+      "rework": "반찬 관리 화면의 시각 칸과 주문 확인 화면의 시각 고르기",
+      "steps": [
+        "STEP-1",
+        "STEP-3"
+      ]
+    },
+    {
+      "id": "DEC-12",
+      "component": "ui",
+      "status": "proposed",
+      "title": "포장 완료 버튼",
+      "choice": "가게 주문 목록의 주문마다 포장 완료 버튼을 두고, 누르면 주문 번호를 담은 문자를 보냅니다. 문자가 가지 않으면 그 주문에 발송 실패를 표시합니다.",
+      "evidence": [],
+      "addresses": [
+        "REQ-8"
+      ],
+      "rationale": "원문은 포장이 끝나면 문자를 보낸다고만 하고 무엇으로 보내는지, 어떤 문구인지, 실패하면 어떻게 하는지 말하지 않습니다.",
+      "rework": "가게 주문 목록의 버튼과 문자 문구, 발송 실패 표시",
+      "steps": [
+        "STEP-7"
+      ]
+    },
+    {
+      "id": "DEC-13",
+      "component": "ui",
+      "status": "proposed",
+      "title": "안 찾아간 주문",
+      "choice": "문을 닫을 때까지 찾아가지 않은 주문은 가게 주문 목록에 안 찾아감으로 표시하고, 그다음 처리는 가게 주인이 합니다.",
+      "evidence": [],
+      "addresses": [
+        "REQ-4"
+      ],
+      "rationale": "원문에는 손님이 찾아가지 않은 주문을 어떻게 하는지가 없습니다.",
+      "rework": "가게 주문 목록의 주문 상태 표시",
+      "steps": [
+        "STEP-7"
+      ]
+    },
+    {
+      "id": "DEC-14",
+      "component": "backend",
+      "status": "proposed",
+      "title": "주문 보관 기간",
+      "choice": "주문의 이름과 휴대폰 번호는 찾아간 다음 날 지우고 주문 번호와 반찬 내역만 남깁니다. 지난 반찬 목록은 가게 주인이 지울 때까지 둡니다.",
+      "evidence": [],
+      "addresses": [
+        "REQ-2",
+        "REQ-5"
+      ],
+      "rationale": "원문은 주문과 반찬 목록을 얼마나 두는지 말하지 않습니다. 이름과 휴대폰 번호를 빨리 지우는 쪽을 제안합니다.",
+      "rework": "주문과 반찬 목록을 지우는 작업",
+      "steps": [
+        "STEP-5"
+      ]
+    },
+    {
+      "id": "DEC-15",
+      "component": "ui",
+      "status": "proposed",
+      "title": "주문 저장 실패",
+      "choice": "주문을 저장하지 못하면 주문 확인 화면에 넣은 값을 남기고 다시 주문하기 버튼을 보여 줍니다.",
+      "evidence": [],
+      "addresses": [
+        "REQ-2"
+      ],
+      "rationale": "원문에는 주문 저장이 실패하는 경우가 없습니다.",
+      "rework": "주문 확인 화면의 실패 안내와 다시 주문하기",
+      "steps": [
+        "STEP-5"
+      ]
+    },
+    {
+      "id": "DEC-16",
+      "component": "ui",
+      "status": "proposed",
+      "title": "입력 확인",
+      "choice": "이름, 휴대폰 번호, 찾아갈 시간 가운데 비었거나 틀린 칸을 그 자리에 표시하고 주문 버튼을 막습니다.",
+      "evidence": [],
+      "addresses": [
+        "REQ-2"
+      ],
+      "rationale": "원문은 세 칸을 넣는다고만 하고 빈 칸이나 틀린 번호를 어떻게 하는지 말하지 않습니다.",
+      "rework": "주문 확인 화면의 칸 확인",
+      "steps": [
+        "STEP-3"
+      ]
+    },
+    {
+      "id": "DEC-17",
+      "component": "backend",
+      "status": "proposed",
+      "title": "같은 주문 두 번",
+      "choice": "같은 휴대폰 번호로 같은 찾아갈 시간에 같은 내역이 다시 들어오면 앞 주문 번호를 보여 주고 새 주문을 만들지 않습니다.",
+      "evidence": [],
+      "addresses": [
+        "REQ-2"
+      ],
+      "rationale": "원문에는 같은 주문이 두 번 들어오는 경우가 없습니다.",
+      "rework": "주문 저장의 중복 확인과 주문 완료 화면 안내",
+      "steps": [
+        "STEP-5"
+      ]
+    },
+    {
+      "id": "DEC-19",
+      "component": "ui",
+      "status": "proposed",
+      "title": "빈 목록",
+      "choice": "오늘의 반찬에 올린 반찬이 없으면 오늘은 주문을 받지 않는다고 알리고, 가게 주문 목록에 주문이 없으면 아직 주문이 없다고 보여 줍니다.",
+      "evidence": [],
+      "addresses": [
+        "REQ-1",
+        "REQ-4"
+      ],
+      "rationale": "원문은 두 목록이 비었을 때를 말하지 않습니다.",
+      "rework": "두 목록 화면의 빈 상태 문구",
+      "steps": [
+        "STEP-2",
+        "STEP-7"
+      ]
+    },
+    {
+      "id": "DEC-20",
+      "component": "ui",
+      "status": "proposed",
+      "title": "목록을 불러오지 못함",
+      "choice": "오늘의 반찬이나 가게 주문 목록을 불러오지 못하면 그 자리에 다시 불러오기 버튼을 보여 줍니다.",
+      "evidence": [],
+      "addresses": [
+        "REQ-1",
+        "REQ-4"
+      ],
+      "rationale": "원문은 목록을 불러오지 못하는 경우를 말하지 않습니다.",
+      "rework": "두 목록 화면의 오류 상태",
+      "steps": [
+        "STEP-2",
+        "STEP-7"
+      ]
+    },
+    {
+      "id": "DEC-18",
+      "component": "design",
+      "status": "proposed",
+      "title": "표시 규칙",
+      "choice": "원문이 색과 글자 크기를 말하지 않으므로 디자인 작업에서 정할 때까지 기본 표시 규칙을 씁니다.",
+      "evidence": [],
+      "addresses": [
+        "REQ-1"
+      ],
+      "rationale": "PRD 에 디자인 자료가 없습니다.",
+      "rework": "모든 화면의 색과 글자 크기"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "HYP-1",
+      "statement": "손님은 저녁 6시에서 8시 사이에 찾아온다.",
+      "basis": "원문 문장(EX-14)이 \"보통\"이라고 쓴 짐작입니다. 잰 기록은 없습니다.",
+      "severity": "minor",
+      "status": "unverified",
+      "affects": [
+        "REQ-7"
+      ],
+      "check": {
+        "method": "small_test",
+        "description": "한 주 동안 주문의 찾아갈 시간과 실제로 찾아온 시각을 적어 비교합니다."
+      }
+    },
+    {
+      "id": "HYP-2",
+      "statement": "인기 반찬은 오후 3시 전에 다 팔린다.",
+      "basis": "원문 문장(EX-15)이 \"대개\"라고 쓴 짐작입니다. 잰 기록은 없습니다.",
+      "severity": "minor",
+      "status": "unverified",
+      "affects": [
+        "REQ-1"
+      ],
+      "check": {
+        "method": "small_test",
+        "description": "가게 주인에게 한 주 동안 반찬마다 다 팔린 시각을 적어 달라고 합니다."
+      }
+    }
+  ],
+  "open_items": [
+    {
+      "id": "OPEN-1",
+      "question": "주문한 뒤 손님이 주문을 취소하거나 바꿀 수 있나요?",
+      "kind": "options",
+      "options": [
+        "취소와 변경은 가게에 전화로 한다",
+        "주문 완료 화면과 문자에서 주문을 취소할 수 있다"
+      ],
+      "option_effects": [
+        "손님은 주문을 바꾸려면 가게에 전화를 겁니다.",
+        "손님은 주문 완료 화면이나 문자에서 취소 버튼을 누릅니다."
+      ],
+      "recommendation": "새 화면 없이 지금 하던 전화로 처리할 수 있습니다.",
+      "severity": "minor",
+      "status": "open",
+      "affects": [
+        "REQ-2",
+        "REQ-3"
+      ],
+      "anchor": "STEP-6",
+      "start_impact": {
+        "level": "core",
+        "reason": "온라인 취소를 받으면 주문을 다시 여는 화면과 주문의 취소 상태가 생깁니다."
+      }
+    },
+    {
+      "id": "OPEN-2",
+      "question": "반찬마다 오늘 만든 수량을 저장하고, 다 팔리면 주문을 막나요?",
+      "kind": "blank",
+      "situation_report": "원문은 인기 반찬이 대개 일찍 다 팔린다고 하지만, 반찬 관리 화면은 반찬과 가격만 받습니다. 다 팔린 반찬을 손님이 계속 주문할 수 있는지, 수량을 누가 어디에 적는지 정할 자료가 없습니다.",
+      "severity": "critical",
+      "status": "open",
+      "affects": [
+        "REQ-1",
+        "REQ-5"
+      ],
+      "anchor": "STEP-2",
+      "start_impact": {
+        "level": "core",
+        "reason": "수량을 저장하면 반찬 자료에 수량이 생기고, 오늘의 반찬 화면에 품절 상태가 생깁니다."
+      }
+    },
+    {
+      "id": "OPEN-3",
+      "question": "가게 주인은 가게 주문 목록과 반찬 관리 화면에 어떻게 들어가나요?",
+      "kind": "blank",
+      "situation_report": "회원 가입이 없는 서비스인데, 가게 주문 목록에는 손님의 이름과 휴대폰 번호가 보입니다. 가게 주인만 들어오게 하는 방법이 원문에 없습니다.",
+      "severity": "critical",
+      "status": "open",
+      "affects": [
+        "REQ-4",
+        "REQ-5"
+      ],
+      "anchor": "STEP-1",
+      "start_impact": {
+        "level": "core",
+        "reason": "가게 주인이 들어오는 화면과 주인 계정 자료가 생길지가 이 답으로 정해집니다."
+      }
+    },
+    {
+      "id": "OPEN-4",
+      "question": "당일 주문 마감은 몇 시이고 누가 정하나요?",
+      "kind": "blank",
+      "situation_report": "원문은 정해진 시각까지만 받는다고만 합니다.",
+      "severity": "minor",
+      "status": "open",
+      "affects": [
+        "REQ-6",
+        "DEC-6"
+      ],
+      "anchor": "STEP-4",
+      "default_proposal": "DEC-10",
+      "start_impact": {
+        "level": "other",
+        "reason": "이미 있는 반찬 관리 화면의 값 하나와 마감 안내 문구만 달라집니다."
+      }
+    },
+    {
+      "id": "OPEN-5",
+      "question": "가게 문을 연 시간은 언제이고, 찾아갈 시간은 어떤 단위로 고르나요?",
+      "kind": "blank",
+      "situation_report": "원문은 문을 연 시간 안에서 고른다고만 하고 그 시간과 단위를 말하지 않습니다.",
+      "severity": "minor",
+      "status": "open",
+      "affects": [
+        "REQ-7",
+        "DEC-7"
+      ],
+      "anchor": "STEP-3",
+      "default_proposal": "DEC-11",
+      "start_impact": {
+        "level": "other",
+        "reason": "주문 확인 화면의 시간 고르기 값만 달라집니다."
+      }
+    },
+    {
+      "id": "OPEN-6",
+      "question": "포장 완료 문자에는 무엇을 쓰고, 문자가 가지 않으면 어떻게 하나요?",
+      "kind": "blank",
+      "situation_report": "원문은 문자를 보낸다고만 하고 문구와 실패 처리를 말하지 않습니다.",
+      "severity": "minor",
+      "status": "open",
+      "affects": [
+        "REQ-8",
+        "DEC-8"
+      ],
+      "anchor": "STEP-7",
+      "default_proposal": "DEC-12",
+      "start_impact": {
+        "level": "other",
+        "reason": "이미 있는 문자의 문구와 가게 주문 목록의 표시 하나만 달라집니다."
+      }
+    },
+    {
+      "id": "OPEN-7",
+      "question": "손님이 찾아가지 않은 주문은 어떻게 하나요?",
+      "kind": "blank",
+      "situation_report": "원문에는 찾아가지 않은 주문을 다루는 규칙이 없습니다.",
+      "severity": "minor",
+      "status": "open",
+      "affects": [
+        "REQ-4"
+      ],
+      "anchor": "STEP-7",
+      "default_proposal": "DEC-13",
+      "start_impact": {
+        "level": "other",
+        "reason": "가게 주문 목록에 있는 주문의 상태 값 하나가 늘어납니다."
+      }
+    },
+    {
+      "id": "OPEN-8",
+      "question": "주문 기록과 지난 반찬 목록은 얼마나 보관하나요?",
+      "kind": "blank",
+      "situation_report": "주문에는 손님의 이름과 휴대폰 번호가 들어갑니다. 원문은 언제 지우는지 말하지 않습니다.",
+      "severity": "minor",
+      "status": "open",
+      "affects": [
+        "REQ-2",
+        "REQ-5"
+      ],
+      "anchor": "STEP-5",
+      "default_proposal": "DEC-14",
+      "start_impact": {
+        "level": "other",
+        "reason": "이미 있는 저장 자료를 지우는 시점만 달라집니다."
+      }
+    }
+  ],
+  "operations": [
+    {
+      "id": "OP-1",
+      "name": "주문 저장",
+      "kind": "submit",
+      "for": [
+        "REQ-2"
+      ],
+      "states": {
+        "success": {
+          "ref": "DEC-3"
+        },
+        "validation_error": {
+          "ref": "DEC-16"
+        },
+        "failure": {
+          "ref": "DEC-15"
+        },
+        "duplicate": {
+          "ref": "DEC-17"
+        }
+      }
+    },
+    {
+      "id": "OP-2",
+      "name": "오늘의 반찬 보여 주기",
+      "kind": "display",
+      "for": [
+        "REQ-1"
+      ],
+      "states": {
+        "ready": {
+          "ref": "DEC-5"
+        },
+        "empty": {
+          "ref": "DEC-19"
+        },
+        "load_error": {
+          "ref": "DEC-20"
+        }
+      }
+    },
+    {
+      "id": "OP-3",
+      "name": "가게 주문 목록 보여 주기",
+      "kind": "display",
+      "for": [
+        "REQ-4"
+      ],
+      "states": {
+        "ready": {
+          "ref": "DEC-4"
+        },
+        "empty": {
+          "ref": "DEC-19"
+        },
+        "load_error": {
+          "ref": "DEC-20"
+        }
+      }
+    }
+  ],
+  "design": {
+    "asset_source": {
+      "bundle": null,
+      "version": null,
+      "fallback": "minimal-default-tokens"
+    },
+    "handoff_points": []
+  },
+  "walk": {
+    "user_conditions": [
+      {
+        "id": "UC-1",
+        "user_type": "UT-1",
+        "start_situation": "퇴근 전에 휴대폰으로 처음 반찬을 미리 주문합니다.",
+        "knows": [
+          "사고 싶은 반찬",
+          "찾아갈 수 있는 시간"
+        ],
+        "does_not_know": [
+          "주문 마감 시각",
+          "반찬이 다 팔렸는지"
+        ],
+        "device": "휴대폰",
+        "basis": [
+          "EX-1",
+          "EX-2",
+          "HYP-1"
+        ]
+      },
+      {
+        "id": "UC-2",
+        "user_type": "UT-2",
+        "start_situation": "아침에 반찬을 만든 뒤 가게 주인 화면을 엽니다.",
+        "knows": [
+          "오늘 만든 반찬과 가격"
+        ],
+        "does_not_know": [],
+        "basis": [
+          "EX-4",
+          "EX-8",
+          "EX-9"
+        ]
+      }
+    ],
+    "components": {
+      "screens": [
+        {
+          "id": "SCR-1",
+          "name": "오늘의 반찬",
+          "basis": [
+            "DEC-1",
+            "DEC-5"
+          ],
+          "step": "STEP-2",
+          "blocks": [
+            {
+              "kind": "list",
+              "label": "오늘 파는 반찬과 가격"
+            },
+            {
+              "kind": "selection",
+              "label": "수량"
+            },
+            {
+              "kind": "notice",
+              "label": "다 팔린 반찬 표시",
+              "open": "OPEN-2"
+            },
+            {
+              "kind": "notice",
+              "label": "주문 마감 안내",
+              "open": "DEC-10"
+            },
+            {
+              "kind": "notice",
+              "label": "올린 반찬이 없을 때",
+              "open": "DEC-19"
+            },
+            {
+              "kind": "notice",
+              "label": "불러오지 못했을 때",
+              "open": "DEC-20"
+            },
+            {
+              "kind": "action",
+              "label": "주문하러 가기"
+            }
+          ]
+        },
+        {
+          "id": "SCR-2",
+          "name": "주문 확인",
+          "basis": [
+            "DEC-1",
+            "DEC-2",
+            "DEC-7"
+          ],
+          "step": "STEP-3",
+          "blocks": [
+            {
+              "kind": "input",
+              "label": "이름"
+            },
+            {
+              "kind": "input",
+              "label": "휴대폰 번호"
+            },
+            {
+              "kind": "selection",
+              "label": "찾아갈 시간",
+              "open": "DEC-11"
+            },
+            {
+              "kind": "notice",
+              "label": "비었거나 틀린 칸",
+              "open": "DEC-16"
+            },
+            {
+              "kind": "action",
+              "label": "주문"
+            }
+          ]
+        },
+        {
+          "id": "SCR-3",
+          "name": "주문 완료",
+          "basis": [
+            "DEC-3"
+          ],
+          "step": "STEP-6",
+          "blocks": [
+            {
+              "kind": "status",
+              "label": "주문 번호와 찾아갈 시간"
+            }
+          ]
+        },
+        {
+          "id": "SCR-4",
+          "name": "가게 주문 목록",
+          "basis": [
+            "DEC-4",
+            "OPEN-3"
+          ],
+          "step": "STEP-7",
+          "blocks": [
+            {
+              "kind": "list",
+              "label": "찾아갈 시간 순서의 오늘 주문"
+            },
+            {
+              "kind": "action",
+              "label": "포장 완료",
+              "open": "DEC-12"
+            },
+            {
+              "kind": "status",
+              "label": "안 찾아감 표시",
+              "open": "DEC-13"
+            },
+            {
+              "kind": "notice",
+              "label": "주문이 없을 때",
+              "open": "DEC-19"
+            },
+            {
+              "kind": "notice",
+              "label": "불러오지 못했을 때",
+              "open": "DEC-20"
+            }
+          ]
+        },
+        {
+          "id": "SCR-5",
+          "name": "반찬 관리",
+          "basis": [
+            "DEC-5",
+            "OPEN-3"
+          ],
+          "step": "STEP-1",
+          "blocks": [
+            {
+              "kind": "input",
+              "label": "반찬과 가격"
+            },
+            {
+              "kind": "input",
+              "label": "주문 마감 시각",
+              "open": "DEC-10"
+            },
+            {
+              "kind": "input",
+              "label": "문 여는 시각과 닫는 시각",
+              "open": "DEC-11"
+            },
+            {
+              "kind": "action",
+              "label": "올리기"
+            },
+            {
+              "kind": "status",
+              "label": "오늘 올린 반찬"
+            }
+          ]
+        },
+        {
+          "id": "SCR-6",
+          "name": "가게 주인 들어가기",
+          "basis": [
+            "OPEN-3"
+          ],
+          "description": "정해지지 않았습니다.",
+          "step": "STEP-1"
+        },
+        {
+          "id": "SCR-7",
+          "name": "주문 저장 실패",
+          "basis": [
+            "DEC-15"
+          ],
+          "step": "STEP-5",
+          "blocks": [
+            {
+              "kind": "notice",
+              "label": "넣은 값을 남기고 다시 주문하기",
+              "open": "DEC-15"
+            }
+          ]
+        }
+      ],
+      "data": [
+        {
+          "id": "DATA-1",
+          "name": "오늘 파는 반찬",
+          "basis": [
+            "DEC-5"
+          ],
+          "lifetime": "정해지지 않았습니다(질문 8)."
+        },
+        {
+          "id": "DATA-2",
+          "name": "주문",
+          "basis": [
+            "DEC-2",
+            "DEC-6"
+          ],
+          "lifetime": "정해지지 않았습니다(질문 8)."
+        }
+      ],
+      "permissions": [
+        {
+          "id": "PERM-1",
+          "name": "오늘 주문 보기와 포장 완료",
+          "basis": [
+            "DEC-4",
+            "OPEN-3"
+          ],
+          "granted_to": [
+            "UT-2"
+          ]
+        },
+        {
+          "id": "PERM-2",
+          "name": "반찬과 가격 올리기",
+          "basis": [
+            "DEC-5",
+            "OPEN-3"
+          ],
+          "granted_to": [
+            "UT-2"
+          ]
+        }
+      ],
+      "timings": [
+        {
+          "id": "TIME-1",
+          "name": "바로",
+          "basis": [
+            "DEC-1"
+          ],
+          "wait": false
+        },
+        {
+          "id": "TIME-2",
+          "name": "포장이 끝날 때까지",
+          "basis": [
+            "DEC-8"
+          ],
+          "wait": true,
+          "duration": null,
+          "notice": {
+            "says": "포장이 끝나면 문자가 옵니다.",
+            "screen": "SCR-3",
+            "progress": "not_shown",
+            "cancellable": false,
+            "can_leave": true
+          }
+        }
+      ],
+      "recoveries": [
+        {
+          "id": "REC-1",
+          "name": "넣은 값으로 다시 주문",
+          "basis": [
+            "DEC-15"
+          ],
+          "kind": "retry"
+        },
+        {
+          "id": "REC-3",
+          "name": "발송 실패 표시 뒤 다시 보내기",
+          "basis": [
+            "DEC-12"
+          ],
+          "kind": "retry"
+        },
+        {
+          "id": "REC-4",
+          "name": "당일 주문은 더 받지 않음",
+          "basis": [
+            "DEC-6"
+          ],
+          "kind": "none",
+          "description": "마감이 지나면 그날은 주문할 수 없습니다."
+        },
+        {
+          "id": "REC-5",
+          "name": "다 팔린 반찬 주문",
+          "basis": [
+            "OPEN-2"
+          ],
+          "kind": "undecided"
+        },
+        {
+          "id": "REC-6",
+          "name": "반찬 관리에서 다시 올리기",
+          "basis": [
+            "DEC-5"
+          ],
+          "kind": "edit"
+        }
+      ]
+    },
+    "tasks": [
+      {
+        "id": "TASK-1",
+        "name": "반찬을 미리 주문하고 포장 완료 문자 받기",
+        "goal": "손님이 반찬을 골라 주문하고, 포장이 끝났다는 문자를 받습니다.",
+        "user_conditions": [
+          "UC-1"
+        ],
+        "requirements": [
+          "REQ-1",
+          "REQ-2",
+          "REQ-3",
+          "REQ-6",
+          "REQ-7",
+          "REQ-8",
+          "REQ-9"
+        ],
+        "start": "ST-1",
+        "done": [
+          "ST-4"
+        ],
+        "states": [
+          {
+            "id": "ST-1",
+            "name": "오늘의 반찬 화면",
+            "kind": "start"
+          },
+          {
+            "id": "ST-2",
+            "name": "주문 확인 화면",
+            "kind": "step"
+          },
+          {
+            "id": "ST-3",
+            "name": "주문 완료, 포장을 기다림",
+            "kind": "waiting"
+          },
+          {
+            "id": "ST-4",
+            "name": "포장 완료 문자를 받음",
+            "kind": "done"
+          },
+          {
+            "id": "ST-5",
+            "name": "주문 마감이 지남",
+            "kind": "failure",
+            "end": {
+              "reason": "당일 주문은 정해진 시각까지만 받습니다.",
+              "basis": [
+                "EX-10",
+                "DEC-6"
+              ]
+            }
+          },
+          {
+            "id": "ST-6",
+            "name": "주문 저장 실패",
+            "kind": "failure",
+            "end": {
+              "reason": "넣은 값을 남기고 다시 주문하게 하는 제안입니다.",
+              "basis": [
+                "DEC-15"
+              ]
+            }
+          },
+          {
+            "id": "ST-7",
+            "name": "다 팔린 반찬을 주문함",
+            "kind": "failure",
+            "end": {
+              "mismatch": "MIS-1"
+            }
+          }
+        ],
+        "transitions": [
+          {
+            "id": "TR-1",
+            "from": "ST-1",
+            "to": "ST-2",
+            "actor": "user",
+            "action": "반찬과 수량을 고른다",
+            "screen": {
+              "ref": "SCR-1"
+            },
+            "data": {
+              "ref": "DATA-1"
+            },
+            "permission": {
+              "not_applicable": "회원 가입이 없습니다."
+            },
+            "time": {
+              "ref": "TIME-1"
+            },
+            "recovery": {
+              "not_applicable": "아직 저장한 것이 없습니다."
+            }
+          },
+          {
+            "id": "TR-2",
+            "from": "ST-2",
+            "to": "ST-3",
+            "actor": "user",
+            "action": "이름, 휴대폰 번호, 찾아갈 시간을 넣고 주문한다",
+            "screen": {
+              "ref": "SCR-3"
+            },
+            "data": {
+              "ref": "DATA-2"
+            },
+            "permission": {
+              "not_applicable": "회원 가입이 없습니다."
+            },
+            "time": {
+              "ref": "TIME-1"
+            },
+            "recovery": {
+              "not_applicable": "주문이 저장되면 손님이 되돌릴 실패가 없습니다. 취소는 질문 1에서 정합니다."
+            }
+          },
+          {
+            "id": "TR-3",
+            "from": "ST-3",
+            "to": "ST-4",
+            "actor": "UT-2",
+            "action": "가게 주인이 포장을 끝내고 문자를 보낸다",
+            "screen": {
+              "not_applicable": "손님은 문자로 받습니다."
+            },
+            "data": {
+              "ref": "DATA-2"
+            },
+            "permission": {
+              "ref": "PERM-1"
+            },
+            "time": {
+              "ref": "TIME-2"
+            },
+            "recovery": {
+              "ref": "REC-3"
+            }
+          },
+          {
+            "id": "TR-4",
+            "from": "ST-2",
+            "to": "ST-5",
+            "actor": "system",
+            "action": "마감이 지나 주문을 받지 않는다",
+            "screen": {
+              "ref": "SCR-2"
+            },
+            "data": {
+              "not_applicable": "저장하지 않습니다."
+            },
+            "permission": {
+              "not_applicable": "회원 가입이 없습니다."
+            },
+            "time": {
+              "ref": "TIME-1"
+            },
+            "recovery": {
+              "ref": "REC-4"
+            }
+          },
+          {
+            "id": "TR-5",
+            "from": "ST-2",
+            "to": "ST-6",
+            "actor": "system",
+            "action": "주문을 저장하지 못한다",
+            "screen": {
+              "ref": "SCR-7"
+            },
+            "data": {
+              "not_applicable": "저장되지 않았습니다."
+            },
+            "permission": {
+              "not_applicable": "회원 가입이 없습니다."
+            },
+            "time": {
+              "ref": "TIME-1"
+            },
+            "recovery": {
+              "ref": "REC-1"
+            }
+          },
+          {
+            "id": "TR-6",
+            "from": "ST-2",
+            "to": "ST-7",
+            "actor": "system",
+            "action": "다 팔린 반찬도 주문이 저장된다",
+            "screen": {
+              "ref": "SCR-3"
+            },
+            "data": {
+              "ref": "DATA-2"
+            },
+            "permission": {
+              "not_applicable": "회원 가입이 없습니다."
+            },
+            "time": {
+              "ref": "TIME-1"
+            },
+            "recovery": {
+              "ref": "REC-5"
+            }
+          }
+        ]
+      },
+      {
+        "id": "TASK-2",
+        "name": "오늘 주문을 보고 포장 완료 알리기",
+        "goal": "가게 주인이 찾아갈 시간 순서로 주문을 보고, 포장이 끝난 주문을 손님에게 알립니다.",
+        "user_conditions": [
+          "UC-2"
+        ],
+        "requirements": [
+          "REQ-4",
+          "REQ-8"
+        ],
+        "start": "ST-8",
+        "done": [
+          "ST-9"
+        ],
+        "states": [
+          {
+            "id": "ST-8",
+            "name": "가게 주문 목록을 엶",
+            "kind": "start"
+          },
+          {
+            "id": "ST-9",
+            "name": "포장 완료 문자를 보냄",
+            "kind": "done"
+          }
+        ],
+        "transitions": [
+          {
+            "id": "TR-7",
+            "from": "ST-8",
+            "to": "ST-9",
+            "actor": "user",
+            "action": "포장이 끝난 주문에 포장 완료를 누른다",
+            "screen": {
+              "ref": "SCR-4"
+            },
+            "data": {
+              "ref": "DATA-2"
+            },
+            "permission": {
+              "ref": "PERM-1"
+            },
+            "time": {
+              "ref": "TIME-1"
+            },
+            "recovery": {
+              "ref": "REC-3"
+            }
+          }
+        ]
+      },
+      {
+        "id": "TASK-3",
+        "name": "오늘 파는 반찬 올리기",
+        "goal": "가게 주인이 오늘 파는 반찬과 가격을 올립니다.",
+        "user_conditions": [
+          "UC-2"
+        ],
+        "requirements": [
+          "REQ-5"
+        ],
+        "start": "ST-10",
+        "done": [
+          "ST-11"
+        ],
+        "states": [
+          {
+            "id": "ST-10",
+            "name": "반찬 관리 화면을 엶",
+            "kind": "start"
+          },
+          {
+            "id": "ST-11",
+            "name": "오늘의 반찬 화면에 반찬이 보임",
+            "kind": "done"
+          }
+        ],
+        "transitions": [
+          {
+            "id": "TR-8",
+            "from": "ST-10",
+            "to": "ST-11",
+            "actor": "user",
+            "action": "반찬과 가격을 넣고 올린다",
+            "screen": {
+              "ref": "SCR-5"
+            },
+            "data": {
+              "ref": "DATA-1"
+            },
+            "permission": {
+              "ref": "PERM-2"
+            },
+            "time": {
+              "ref": "TIME-1"
+            },
+            "recovery": {
+              "ref": "REC-6"
+            }
+          }
+        ]
+      }
+    ],
+    "predictions": [
+      {
+        "id": "XP-1",
+        "task": "TASK-1",
+        "user_condition": "UC-1",
+        "path": [
+          "TR-1",
+          "TR-2"
+        ],
+        "scene": "손님이 반찬과 수량을 고르고 세 칸을 넣어 주문하면 주문 번호와 찾아갈 시간이 보입니다.",
+        "detail": {
+          "situation": "휴대폰으로 처음 주문하는 손님",
+          "action": "반찬을 고르고 세 칸을 넣어 주문",
+          "visible_response": "주문 번호와 찾아갈 시간",
+          "hidden_behavior": "주문이 저장됩니다",
+          "wait": "포장이 끝날 때까지",
+          "next_actions": "화면을 닫고 문자를 기다립니다",
+          "result": "주문이 들어감",
+          "verify": "휴대폰으로 한 번 주문하고 주문 완료 화면을 확인합니다"
+        },
+        "evidence": [
+          "SCR-1",
+          "SCR-3",
+          "DATA-2",
+          "DEC-3"
+        ],
+        "evidence_level": "derived",
+        "intent": {
+          "refs": [
+            "REQ-1",
+            "REQ-3"
+          ],
+          "verdict": "met"
+        }
+      },
+      {
+        "id": "XP-2",
+        "task": "TASK-1",
+        "user_condition": "UC-1",
+        "path": [
+          "TR-1",
+          "TR-2",
+          "TR-3"
+        ],
+        "scene": "포장이 끝나면 손님은 문자를 받습니다. 가게 주인이 목록에 어떻게 들어가는지는 정해지지 않았습니다.",
+        "detail": {
+          "situation": "주문을 마친 손님",
+          "action": "기다립니다",
+          "visible_response": "포장 완료 문자",
+          "hidden_behavior": "가게 주인이 포장 완료를 누릅니다(제안)",
+          "wait": "포장이 끝날 때까지, 시간은 정해지지 않음",
+          "next_actions": "가게에 가서 값을 내고 찾아갑니다",
+          "result": "반찬을 찾아갈 수 있음을 앎",
+          "verify": "주인 화면 들어가는 방법을 정한 뒤 문자 한 통을 보내 봅니다"
+        },
+        "evidence": [
+          "TIME-2",
+          "PERM-1",
+          "DEC-8",
+          "DEC-12"
+        ],
+        "evidence_level": "hypothesis",
+        "hypotheses": [
+          "OPEN-3"
+        ],
+        "intent": {
+          "refs": [
+            "REQ-8"
+          ],
+          "verdict": "met"
+        }
+      },
+      {
+        "id": "XP-3",
+        "task": "TASK-1",
+        "user_condition": "UC-1",
+        "path": [
+          "TR-1",
+          "TR-6"
+        ],
+        "scene": "오후 늦게 주문한 손님이 이미 다 팔린 반찬을 고를 수 있고, 찾아가서야 없다는 것을 알 수 있습니다.",
+        "detail": {
+          "situation": "인기 반찬을 늦게 고르는 손님",
+          "action": "다 팔린 반찬을 골라 주문",
+          "visible_response": "주문 번호가 보임",
+          "hidden_behavior": "수량을 저장하지 않습니다",
+          "wait": "포장이 끝날 때까지",
+          "next_actions": "정해지지 않음",
+          "result": "알 수 없음",
+          "verify": "수량을 저장할지 먼저 정합니다(질문 2)"
+        },
+        "evidence": [
+          "SCR-1",
+          "REC-5"
+        ],
+        "evidence_level": "hypothesis",
+        "hypotheses": [
+          "OPEN-2",
+          "HYP-2"
+        ],
+        "intent": {
+          "refs": [
+            "REQ-1",
+            "EX-15"
+          ],
+          "verdict": "mismatch",
+          "mismatch": "MIS-1"
+        }
+      },
+      {
+        "id": "XP-4",
+        "task": "TASK-1",
+        "user_condition": "UC-1",
+        "path": [
+          "TR-1",
+          "TR-4"
+        ],
+        "scene": "마감이 지난 뒤 주문하려는 손님은 그날 주문할 수 없습니다.",
+        "detail": {
+          "situation": "마감 뒤에 들어온 손님",
+          "action": "주문을 누릅니다",
+          "visible_response": "주문을 받지 않는다는 안내",
+          "hidden_behavior": "저장하지 않습니다",
+          "wait": "없음",
+          "next_actions": "다음 날 다시 주문합니다",
+          "result": "주문하지 못함",
+          "verify": "마감 시각을 지나게 두고 주문해 봅니다"
+        },
+        "evidence": [
+          "SCR-2",
+          "REC-4",
+          "DEC-6"
+        ],
+        "evidence_level": "derived",
+        "intent": {
+          "refs": [
+            "REQ-6"
+          ],
+          "verdict": "met"
+        }
+      },
+      {
+        "id": "XP-5",
+        "task": "TASK-2",
+        "user_condition": "UC-2",
+        "path": [
+          "TR-7"
+        ],
+        "scene": "가게 주인이 시간 순서 목록에서 포장 완료를 누릅니다. 목록에 어떻게 들어가는지는 정해지지 않았습니다.",
+        "detail": {
+          "situation": "가게 주인",
+          "action": "목록을 열고 포장 완료를 누릅니다",
+          "visible_response": "주문 목록",
+          "hidden_behavior": "문자가 나갑니다",
+          "wait": "없음",
+          "next_actions": "다음 주문을 포장합니다",
+          "result": "알 수 없음",
+          "verify": "들어가는 방법을 정합니다(질문 3)"
+        },
+        "evidence": [
+          "SCR-4",
+          "PERM-1"
+        ],
+        "evidence_level": "hypothesis",
+        "hypotheses": [
+          "OPEN-3"
+        ],
+        "intent": {
+          "refs": [
+            "REQ-4"
+          ],
+          "verdict": "mismatch",
+          "mismatch": "MIS-2"
+        }
+      },
+      {
+        "id": "XP-6",
+        "task": "TASK-3",
+        "user_condition": "UC-2",
+        "path": [
+          "TR-8"
+        ],
+        "scene": "가게 주인이 반찬과 가격을 올리면 손님 화면에 보입니다. 화면에 어떻게 들어가는지는 정해지지 않았습니다.",
+        "detail": {
+          "situation": "아침에 반찬을 만든 가게 주인",
+          "action": "반찬과 가격을 올립니다",
+          "visible_response": "오늘의 반찬 목록",
+          "hidden_behavior": "반찬이 저장됩니다",
+          "wait": "없음",
+          "next_actions": "주문을 기다립니다",
+          "result": "알 수 없음",
+          "verify": "들어가는 방법을 정합니다(질문 3)"
+        },
+        "evidence": [
+          "SCR-5",
+          "PERM-2"
+        ],
+        "evidence_level": "hypothesis",
+        "hypotheses": [
+          "OPEN-3"
+        ],
+        "intent": {
+          "refs": [
+            "REQ-5"
+          ],
+          "verdict": "mismatch",
+          "mismatch": "MIS-2"
+        }
+      }
+    ],
+    "mismatches": [
+      {
+        "id": "MIS-1",
+        "kind": "blank",
+        "cause": "requirement",
+        "severity": "critical",
+        "intent_refs": [
+          "REQ-1",
+          "EX-15"
+        ],
+        "predictions": [
+          "XP-3"
+        ],
+        "basis": "인기 반찬이 일찍 다 팔린다는데 반찬 자료에 수량이 없어, 손님이 없는 반찬을 주문하고 모를 수 있습니다.",
+        "scope": [
+          "TASK-1"
+        ],
+        "status": "open",
+        "handling": {
+          "planning": {
+            "open_item": "OPEN-2"
+          }
+        }
+      },
+      {
+        "id": "MIS-2",
+        "kind": "blank",
+        "cause": "requirement",
+        "severity": "critical",
+        "intent_refs": [
+          "REQ-4",
+          "REQ-5"
+        ],
+        "predictions": [
+          "XP-5",
+          "XP-6"
+        ],
+        "basis": "회원 가입이 없는 서비스에서 가게 주인만 들어오게 하는 방법이 없어, 주문의 이름과 휴대폰 번호가 드러날 수 있습니다.",
+        "scope": [
+          "TASK-2",
+          "TASK-3"
+        ],
+        "status": "open",
+        "handling": {
+          "planning": {
+            "open_item": "OPEN-3"
+          }
+        }
+      }
+    ],
+    "observations": []
+  },
+  "picture": {
+    "facts": [
+      {
+        "label": "회원 가입 없음",
+        "refs": [
+          "EX-3"
+        ]
+      },
+      {
+        "label": "휴대폰으로 미리 주문",
+        "refs": [
+          "EX-1"
+        ]
+      },
+      {
+        "label": "값은 가게에서",
+        "refs": [
+          "EX-13"
+        ]
+      },
+      {
+        "label": "배달 없음",
+        "refs": [
+          "EX-16"
+        ]
+      }
+    ],
+    "summaries": {
+      "service_flow": [
+        {
+          "text": "주인이 반찬을 올리면 손님이 골라 주문하고 문자를 받습니다.",
+          "refs": [
+            "DEC-5",
+            "DEC-1",
+            "DEC-8"
+          ]
+        },
+        {
+          "text": "다 팔린 반찬과 주문 취소는 정해지지 않았습니다.",
+          "refs": [
+            "OPEN-2",
+            "OPEN-1"
+          ]
+        }
+      ],
+      "structure": [
+        {
+          "text": "손님 화면 셋과 가게 주인 화면 둘, 저장 자료 둘입니다.",
+          "refs": [
+            "DEC-1",
+            "DEC-4",
+            "DEC-5"
+          ]
+        },
+        {
+          "text": "가게 주인이 화면에 들어가는 방법은 정해지지 않았습니다.",
+          "refs": [
+            "OPEN-3"
+          ]
+        }
+      ],
+      "data_flows": [
+        {
+          "text": "주문은 저장되어 가게 주인 목록에 시간 순서로 보입니다.",
+          "refs": [
+            "DEC-2",
+            "DEC-4"
+          ]
+        },
+        {
+          "text": "포장이 끝나면 문자로 손님에게 알립니다.",
+          "refs": [
+            "DEC-8"
+          ]
+        }
+      ],
+      "intent_links": [
+        {
+          "text": "다 팔린 반찬을 주문할 수 있는지 정해지지 않았습니다.",
+          "refs": [
+            "MIS-1"
+          ]
+        },
+        {
+          "text": "찾아오는 시간과 다 팔리는 시각은 짐작입니다.",
+          "refs": [
+            "HYP-1",
+            "HYP-2"
+          ]
+        }
+      ]
+    },
+    "service_flow": {
+      "lanes": [
+        {
+          "id": "LANE-1",
+          "label": "가게 주인",
+          "user_types": [
+            "UT-2"
+          ]
+        },
+        {
+          "id": "LANE-2",
+          "label": "손님",
+          "user_types": [
+            "UT-1"
+          ]
+        },
+        {
+          "id": "LANE-3",
+          "label": "서비스",
+          "system": true
+        }
+      ],
+      "steps": [
+        {
+          "id": "STEP-1",
+          "lane": "LANE-1",
+          "kind": "start",
+          "label": "오늘 반찬 올리기",
+          "refs": [
+            "TASK-3",
+            "TR-8",
+            "DEC-5",
+            "EX-9"
+          ]
+        },
+        {
+          "id": "STEP-2",
+          "lane": "LANE-2",
+          "kind": "action",
+          "label": "반찬과 수량 고르기",
+          "refs": [
+            "ST-1",
+            "TR-1",
+            "DEC-1",
+            "EX-5"
+          ]
+        },
+        {
+          "id": "STEP-3",
+          "lane": "LANE-2",
+          "kind": "action",
+          "label": "이름, 번호, 시간 넣기",
+          "refs": [
+            "TR-2",
+            "DEC-2",
+            "DEC-7",
+            "EX-6"
+          ]
+        },
+        {
+          "id": "STEP-4",
+          "lane": "LANE-3",
+          "kind": "decision",
+          "label": "마감 전인가?",
+          "refs": [
+            "TR-2",
+            "TR-4",
+            "DEC-6",
+            "EX-10"
+          ],
+          "criterion": [
+            "DEC-6",
+            "OPEN-4"
+          ]
+        },
+        {
+          "id": "STEP-5",
+          "lane": "LANE-3",
+          "kind": "action",
+          "label": "주문 저장",
+          "refs": [
+            "TR-2",
+            "TR-5",
+            "DEC-2",
+            "DEC-3",
+            "DEC-17"
+          ]
+        },
+        {
+          "id": "STEP-6",
+          "lane": "LANE-2",
+          "kind": "wait",
+          "label": "포장 기다리기",
+          "refs": [
+            "ST-3",
+            "DEC-3",
+            "EX-7"
+          ]
+        },
+        {
+          "id": "STEP-7",
+          "lane": "LANE-1",
+          "kind": "action",
+          "label": "목록 보고 포장 완료",
+          "refs": [
+            "TASK-2",
+            "TR-7",
+            "TR-3",
+            "DEC-4",
+            "DEC-8",
+            "EX-8"
+          ]
+        },
+        {
+          "id": "STEP-8",
+          "lane": "LANE-2",
+          "kind": "end",
+          "label": "포장 완료 문자 받기",
+          "refs": [
+            "ST-4",
+            "TR-3",
+            "DEC-8",
+            "EX-12"
+          ],
+          "empty": {
+            "screens": [
+              "EX-12"
+            ],
+            "notices": [
+              "EX-12"
+            ]
+          }
+        },
+        {
+          "id": "STEP-9",
+          "lane": "LANE-2",
+          "kind": "end",
+          "label": "주문 마감 안내",
+          "refs": [
+            "ST-5",
+            "TR-4",
+            "DEC-6",
+            "EX-10"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "id": "FLOW-1",
+          "from": "STEP-1",
+          "to": "STEP-2",
+          "kind": "main",
+          "refs": [
+            "DEC-5"
+          ]
+        },
+        {
+          "id": "FLOW-2",
+          "from": "STEP-2",
+          "to": "STEP-3",
+          "kind": "main"
+        },
+        {
+          "id": "FLOW-3",
+          "from": "STEP-3",
+          "to": "STEP-4",
+          "kind": "main"
+        },
+        {
+          "id": "FLOW-4",
+          "from": "STEP-4",
+          "to": "STEP-5",
+          "kind": "main",
+          "label": "마감 전"
+        },
+        {
+          "id": "FLOW-5",
+          "from": "STEP-5",
+          "to": "STEP-6",
+          "kind": "main"
+        },
+        {
+          "id": "FLOW-6",
+          "from": "STEP-6",
+          "to": "STEP-7",
+          "kind": "main"
+        },
+        {
+          "id": "FLOW-7",
+          "from": "STEP-7",
+          "to": "STEP-8",
+          "kind": "main"
+        },
+        {
+          "id": "FLOW-8",
+          "from": "STEP-4",
+          "to": "STEP-9",
+          "kind": "branch",
+          "label": "마감 지남",
+          "refs": [
+            "DEC-6"
+          ]
+        }
+      ]
+    },
+    "structure": {
+      "ui": [
+        {
+          "id": "PART-1",
+          "label": "손님 화면 세 개",
+          "status": "decided",
+          "refs": [
+            "SCR-1",
+            "SCR-2",
+            "SCR-3",
+            "DEC-1"
+          ]
+        },
+        {
+          "id": "PART-2",
+          "label": "가게 주문 목록",
+          "status": "decided",
+          "refs": [
+            "SCR-4",
+            "DEC-4"
+          ]
+        },
+        {
+          "id": "PART-3",
+          "label": "반찬 관리",
+          "status": "decided",
+          "refs": [
+            "SCR-5",
+            "DEC-5"
+          ]
+        },
+        {
+          "id": "PART-4",
+          "label": "가게 주인 들어가기",
+          "status": "open",
+          "refs": [
+            "SCR-6",
+            "OPEN-3"
+          ]
+        },
+        {
+          "id": "PART-5",
+          "label": "주문 취소",
+          "status": "open",
+          "refs": [
+            "OPEN-1"
+          ]
+        },
+        {
+          "id": "PART-6",
+          "label": "포장 완료 버튼과 발송 실패 표시",
+          "status": "open",
+          "refs": [
+            "OPEN-6",
+            "SCR-4",
+            "DEC-12"
+          ]
+        },
+        {
+          "id": "PART-7",
+          "label": "주문 저장 실패 안내",
+          "status": "proposed",
+          "refs": [
+            "SCR-7",
+            "DEC-15"
+          ]
+        }
+      ],
+      "design": [
+        {
+          "id": "PART-8",
+          "label": "표시 규칙(색, 글자 크기)",
+          "status": "proposed",
+          "refs": [
+            "DEC-18"
+          ]
+        }
+      ],
+      "structure": [
+        {
+          "id": "PART-9",
+          "label": "손님 화면 순서",
+          "status": "decided",
+          "refs": [
+            "DEC-1"
+          ]
+        },
+        {
+          "id": "PART-10",
+          "label": "마감 뒤 당일 주문 막기",
+          "status": "decided",
+          "refs": [
+            "DEC-6"
+          ]
+        },
+        {
+          "id": "PART-11",
+          "label": "문을 연 시간 안에서만 고르기",
+          "status": "decided",
+          "refs": [
+            "DEC-7"
+          ]
+        },
+        {
+          "id": "PART-12",
+          "label": "주문 마감 시각",
+          "status": "open",
+          "refs": [
+            "OPEN-4",
+            "DEC-10"
+          ]
+        },
+        {
+          "id": "PART-13",
+          "label": "문 여닫는 시각과 시간 단위",
+          "status": "open",
+          "refs": [
+            "OPEN-5",
+            "DEC-11"
+          ]
+        },
+        {
+          "id": "PART-14",
+          "label": "반찬별 수량과 품절",
+          "status": "open",
+          "refs": [
+            "OPEN-2"
+          ]
+        },
+        {
+          "id": "PART-15",
+          "label": "안 찾아간 주문",
+          "status": "open",
+          "refs": [
+            "OPEN-7",
+            "DEC-13"
+          ]
+        },
+        {
+          "id": "PART-16",
+          "label": "빈 칸 확인과 같은 주문 막기",
+          "status": "proposed",
+          "refs": [
+            "DEC-16",
+            "DEC-17"
+          ]
+        }
+      ],
+      "backend": [
+        {
+          "id": "PART-17",
+          "label": "오늘 파는 반찬",
+          "status": "decided",
+          "kind": "store",
+          "refs": [
+            "DATA-1",
+            "DEC-5"
+          ],
+          "retention": {
+            "text": "undecided",
+            "refs": [
+              "OPEN-8"
+            ]
+          }
+        },
+        {
+          "id": "PART-18",
+          "label": "주문",
+          "status": "decided",
+          "kind": "store",
+          "refs": [
+            "DATA-2",
+            "DEC-2"
+          ],
+          "retention": {
+            "text": "undecided",
+            "refs": [
+              "OPEN-8"
+            ]
+          }
+        },
+        {
+          "id": "PART-19",
+          "label": "포장 완료 문자 보내기",
+          "status": "decided",
+          "refs": [
+            "DEC-8"
+          ]
+        },
+        {
+          "id": "PART-21",
+          "label": "주문 번호 붙이기",
+          "status": "decided",
+          "refs": [
+            "DEC-3"
+          ]
+        },
+        {
+          "id": "PART-20",
+          "label": "이름과 번호를 다음 날 지우기",
+          "status": "proposed",
+          "refs": [
+            "DEC-14"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "from": "ui",
+          "to": "backend",
+          "label": "주문을 저장",
+          "refs": [
+            "DEC-2",
+            "TR-2"
+          ]
+        },
+        {
+          "from": "backend",
+          "to": "ui",
+          "label": "시간 순서 주문 목록",
+          "refs": [
+            "DEC-4"
+          ]
+        },
+        {
+          "from": "structure",
+          "to": "ui",
+          "label": "마감과 시간 범위",
+          "refs": [
+            "DEC-6",
+            "DEC-7"
+          ]
+        },
+        {
+          "from": "structure",
+          "to": "backend",
+          "label": "마감 뒤 주문 막기",
+          "refs": [
+            "DEC-6"
+          ]
+        }
+      ]
+    },
+    "channels": [
+      {
+        "id": "CH-1",
+        "label": "문자",
+        "refs": [
+          "EX-12",
+          "DEC-8"
+        ]
+      }
+    ],
+    "data_flows": [
+      {
+        "id": "MOVE-1",
+        "from": "LANE-1",
+        "to": "PART-17",
+        "label": "오늘 파는 반찬과 가격",
+        "refs": [
+          "DEC-5",
+          "TR-8"
+        ],
+        "data": "DATA-1"
+      },
+      {
+        "id": "MOVE-2",
+        "from": "PART-17",
+        "to": "LANE-2",
+        "label": "오늘의 반찬 목록",
+        "refs": [
+          "DEC-1",
+          "DEC-5"
+        ],
+        "data": "DATA-1"
+      },
+      {
+        "id": "MOVE-3",
+        "from": "LANE-2",
+        "to": "PART-18",
+        "label": "반찬, 수량, 이름, 번호, 찾아갈 시간",
+        "refs": [
+          "DEC-2",
+          "TR-2"
+        ],
+        "data": "DATA-2"
+      },
+      {
+        "id": "MOVE-4",
+        "from": "PART-18",
+        "to": "LANE-1",
+        "label": "찾아갈 시간 순서의 오늘 주문",
+        "refs": [
+          "DEC-4"
+        ],
+        "data": "DATA-2"
+      },
+      {
+        "id": "MOVE-5",
+        "from": "LANE-1",
+        "to": "PART-18",
+        "label": "포장 완료 표시",
+        "refs": [
+          "DEC-8",
+          "DEC-12"
+        ],
+        "data": "DATA-2"
+      },
+      {
+        "id": "MOVE-6",
+        "from": "PART-18",
+        "to": "PART-19",
+        "label": "휴대폰 번호와 주문 번호",
+        "refs": [
+          "DEC-8"
+        ]
+      },
+      {
+        "id": "MOVE-7",
+        "from": "PART-19",
+        "to": "CH-1",
+        "label": "포장 완료 문자",
+        "refs": [
+          "DEC-8"
+        ]
+      },
+      {
+        "id": "MOVE-8",
+        "from": "CH-1",
+        "to": "LANE-2",
+        "label": "포장 완료 문자",
+        "refs": [
+          "DEC-8",
+          "EX-12"
+        ]
+      }
+    ],
+    "intent_links": [
+      {
+        "id": "LINE-1",
+        "intent": {
+          "label": "있는 반찬을 미리 주문",
+          "refs": [
+            "REQ-1",
+            "EX-15"
+          ]
+        },
+        "rule": {
+          "label": "반찬 자료에 수량이 없음",
+          "refs": [
+            "DEC-5",
+            "OPEN-2"
+          ]
+        },
+        "experience": {
+          "label": "다 팔린 반찬도 주문될 수 있음",
+          "refs": [
+            "XP-3"
+          ]
+        },
+        "alignment": "blank",
+        "note": "다 팔린 반찬을 막을 수량 자료가 정해지지 않았습니다.",
+        "refs": [
+          "MIS-1",
+          "OPEN-2"
+        ]
+      },
+      {
+        "id": "LINE-2",
+        "intent": {
+          "label": "가게 주인이 오늘 주문을 봄",
+          "refs": [
+            "REQ-4"
+          ]
+        },
+        "rule": {
+          "label": "주인 화면 들어가는 방법이 없음",
+          "refs": [
+            "DEC-4",
+            "OPEN-3"
+          ]
+        },
+        "experience": {
+          "label": "누가 목록을 볼 수 있는지 모름",
+          "refs": [
+            "XP-5"
+          ]
+        },
+        "alignment": "blank",
+        "note": "가게 주문 목록에 손님의 이름과 번호가 보이는데 들어가는 방법이 없습니다.",
+        "refs": [
+          "MIS-2",
+          "OPEN-3"
+        ]
+      },
+      {
+        "id": "LINE-3",
+        "intent": {
+          "label": "가게 주인이 반찬을 올림",
+          "refs": [
+            "REQ-5"
+          ]
+        },
+        "rule": {
+          "label": "반찬 관리 화면",
+          "refs": [
+            "DEC-5",
+            "OPEN-3"
+          ]
+        },
+        "experience": {
+          "label": "들어가는 방법이 정해지면 올림",
+          "refs": [
+            "XP-6"
+          ]
+        },
+        "alignment": "blank",
+        "note": "반찬 관리도 가게 주인이 들어가는 방법에 달려 있습니다.",
+        "refs": [
+          "MIS-2",
+          "OPEN-3"
+        ]
+      },
+      {
+        "id": "LINE-4",
+        "intent": {
+          "label": "주문 번호와 찾아갈 시간 확인",
+          "refs": [
+            "REQ-3"
+          ]
+        },
+        "rule": {
+          "label": "주문 완료 화면",
+          "refs": [
+            "DEC-3"
+          ]
+        },
+        "experience": {
+          "label": "주문 직후 두 값을 봄",
+          "refs": [
+            "XP-1"
+          ]
+        },
+        "alignment": "aligned",
+        "note": "손님은 주문 직후 주문 번호와 찾아갈 시간을 봅니다.",
+        "refs": []
+      },
+      {
+        "id": "LINE-5",
+        "intent": {
+          "label": "포장이 끝나면 문자",
+          "refs": [
+            "REQ-8"
+          ]
+        },
+        "rule": {
+          "label": "포장 완료 버튼으로 문자(제안)",
+          "refs": [
+            "DEC-8",
+            "DEC-12"
+          ]
+        },
+        "experience": {
+          "label": "포장 완료 문자를 받음",
+          "refs": [
+            "XP-2"
+          ]
+        },
+        "alignment": "unverified",
+        "note": "문자를 보내는 버튼과 문구는 제안입니다.",
+        "refs": []
+      },
+      {
+        "id": "LINE-6",
+        "intent": {
+          "label": "정해진 시각까지만 주문",
+          "refs": [
+            "REQ-6"
+          ]
+        },
+        "rule": {
+          "label": "가게 주인이 마감 시각을 정함(제안)",
+          "refs": [
+            "DEC-6",
+            "DEC-10"
+          ]
+        },
+        "experience": {
+          "label": "마감 뒤에는 주문하지 못함",
+          "refs": [
+            "XP-4"
+          ]
+        },
+        "alignment": "unverified",
+        "note": "마감 시각을 누가 정하는지는 제안입니다.",
+        "refs": []
+      },
+      {
+        "id": "LINE-7",
+        "intent": {
+          "label": "저녁에 찾아옴",
+          "refs": [
+            "EX-14"
+          ]
+        },
+        "rule": {
+          "label": "찾아오는 시간대 짐작",
+          "refs": [
+            "HYP-1"
+          ]
+        },
+        "experience": {
+          "label": "잰 기록 없음",
+          "refs": []
+        },
+        "alignment": "unverified",
+        "note": "찾아오는 시간대는 원문의 짐작입니다.",
+        "refs": [
+          "HYP-1"
+        ]
+      },
+      {
+        "id": "LINE-8",
+        "intent": {
+          "label": "인기 반찬이 일찍 팔림",
+          "refs": [
+            "EX-15"
+          ]
+        },
+        "rule": {
+          "label": "다 팔리는 시각 짐작",
+          "refs": [
+            "HYP-2"
+          ]
+        },
+        "experience": {
+          "label": "잰 기록 없음",
+          "refs": []
+        },
+        "alignment": "unverified",
+        "note": "다 팔리는 시각은 원문의 짐작입니다.",
+        "refs": [
+          "HYP-2"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "answers": [
+    {
+      "answered": true,
+      "choice": "none_fit",
+      "fields": [
+        {
+          "column": 1,
+          "field": "choice",
+          "line": 10,
+          "quote": "Choice: none fit",
+          "value": "none fit"
+        },
+        {
+          "column": 1,
+          "field": "comment",
+          "line": 11,
+          "quote": "Comment: Neither. People often share one computer at home, so a list of past uploads would show everyone's cards. Send a text message with a link instead, but only if the user gives a phone number.",
+          "value": "Neither. People often share one computer at home, so a list of past uploads would show everyone's cards. Send a text message with a link instead, but only if the user gives a phone number."
+        }
+      ],
+      "number": 1,
+      "question": "OPEN-1",
+      "question_kind": "options"
+    },
+    {
+      "answered": true,
+      "fields": [
+        {
+          "column": 1,
+          "field": "answer",
+          "line": 14,
+          "quote": "Answer: If the photo cannot be read, say so right away and ask for a clearer photo. Do not keep a photo that could not be read.",
+          "value": "If the photo cannot be read, say so right away and ask for a clearer photo. Do not keep a photo that could not be read."
+        }
+      ],
+      "number": 2,
+      "question": "OPEN-2",
+      "question_kind": "blank"
+    },
+    {
+      "answered": false,
+      "choice": null,
+      "fields": [
+        {
+          "column": 1,
+          "field": "choice",
+          "line": 19,
+          "quote": "Choice:",
+          "value": ""
+        },
+        {
+          "column": 1,
+          "field": "comment",
+          "line": 20,
+          "quote": "Comment:",
+          "value": ""
+        }
+      ],
+      "number": 3,
+      "question": "OPEN-3",
+      "question_kind": "options"
+    }
+  ],
+  "asked": [
+    {
+      "pictured": [
+        "FLOW-8",
+        "LINE-1",
+        "PART-6",
+        "STEP-8"
+      ],
+      "question": "OPEN-1"
+    },
+    {
+      "pictured": [
+        "LINE-2",
+        "PART-5",
+        "SCR-5",
+        "STEP-3"
+      ],
+      "question": "OPEN-2"
+    },
+    {
+      "pictured": [
+        "PART-10",
+        "STEP-9"
+      ],
+      "question": "OPEN-3"
+    }
+  ],
+  "asked_version": 4,
+  "format": "uigwe-answers/1",
+  "round": 1,
+  "source": {
+    "kind": "answers",
+    "path": "answers-round-1.md",
+    "sha256": "69f848043f9688d64f3f43ebead1d0afa2188d36a2a3203f51569b123c1db453"
+  }
+}

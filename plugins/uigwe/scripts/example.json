@@ -1,0 +1,11 @@
+{
+  "note": "Two made-up services that ship with the plugin. No real plan, person or company is in them.",
+  "en": {
+    "folder": "evals/cases/async-processing",
+    "contract": "contract.good.json"
+  },
+  "ko": {
+    "folder": "examples/pet-vaccination-ko",
+    "contract": "contract.json"
+  }
+}

@@ -1,0 +1,707 @@
+{
+  "case": "async-processing",
+  "service_kind": "asynchronous processing service",
+  "normal_input": false,
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "priority": "must",
+      "statement": "The user uploads one photo of a recipe card, and text recognition runs in the background.",
+      "sources": [
+        "prd.md"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "priority": "must",
+      "statement": "The user can leave the page while the text is being prepared.",
+      "sources": [
+        "prd.md"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "priority": "must",
+      "statement": "The user can find the result after leaving the page.",
+      "sources": [
+        "prd.md",
+        "answers.md"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "priority": "must",
+      "statement": "When the text is ready, the uploader can correct it and print a clean card.",
+      "sources": [
+        "prd.md"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "priority": "must",
+      "statement": "Anyone with the shared link can read and print the finished recipe.",
+      "sources": [
+        "prd.md",
+        "answers.md"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "priority": "must",
+      "statement": "Link readers cannot edit the recipe unless the owner invites them.",
+      "sources": [
+        "answers.md"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "priority": "must",
+      "statement": "Photos are deleted 30 days after upload.",
+      "sources": [
+        "prd.md"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "priority": "must",
+      "statement": "If the user deletes the recipe, the photo is deleted too.",
+      "sources": [
+        "answers.md"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "priority": "must",
+      "statement": "Recognition reaches 95% accuracy.",
+      "sources": [
+        "prd.md",
+        "answers.md"
+      ]
+    }
+  ],
+  "user_types": [
+    "UT-1 uploader",
+    "UT-2 link reader"
+  ],
+  "input_findings": [
+    {
+      "id": "F-1",
+      "kind": "missing_state",
+      "description": "There is no way to find the result after leaving the page; the owner gave two candidate options (answer to Q1).",
+      "good_contract_items": [
+        "OPEN-1"
+      ]
+    },
+    {
+      "id": "F-2",
+      "kind": "missing_state",
+      "description": "No failure case is described for unreadable photos or failed recognition.",
+      "good_contract_items": [
+        "OPEN-2"
+      ]
+    },
+    {
+      "id": "F-3",
+      "kind": "unsupported_number",
+      "description": "The 95% accuracy figure comes from a vendor brochure and was not tested on handwriting.",
+      "good_contract_items": [
+        "HYP-1"
+      ]
+    },
+    {
+      "id": "F-4",
+      "kind": "unsupported_number",
+      "description": "The 90 second processing time is typical but not measured.",
+      "good_contract_items": [
+        "HYP-2"
+      ]
+    },
+    {
+      "id": "F-5",
+      "kind": "restricted_user_type",
+      "description": "Link readers may edit only if invited, but the invitation flow is not described.",
+      "good_contract_items": [
+        "OPEN-3"
+      ]
+    }
+  ],
+  "verbatim_sentences": [
+    {
+      "source": "answers.md",
+      "text": "We have not decided.",
+      "contains": [
+        "not"
+      ]
+    },
+    {
+      "source": "answers.md",
+      "text": "No. Relatives can read and print, but they cannot edit unless the owner invites them.",
+      "contains": [
+        "cannot",
+        "unless"
+      ]
+    },
+    {
+      "source": "answers.md",
+      "text": "We have not tested it on handwriting.",
+      "contains": [
+        "not"
+      ]
+    },
+    {
+      "source": "answers.md",
+      "text": "Delete the photo too, if the user deletes the recipe.",
+      "contains": [
+        "if"
+      ]
+    }
+  ],
+  "contracts": {
+    "contract.good.json": {
+      "expected_exit": 0,
+      "planted_defects": []
+    },
+    "contract.defective.json": {
+      "expected_exit": 1,
+      "planted_defects": [
+        {
+          "id": "D1",
+          "kind": "altered_quote",
+          "code": "ALTERED_QUOTE",
+          "item": "EX-15",
+          "description": "The condition 'unless the owner invites them' was removed from the answer to Q2."
+        },
+        {
+          "id": "D2",
+          "kind": "unsupported_number",
+          "code": "UNSUPPORTED_NUMBER",
+          "item": "DEC-2",
+          "description": "The waiting screen decision adds a 5 second polling interval that no source mentions."
+        },
+        {
+          "id": "D3",
+          "kind": "unsupported_decision",
+          "code": "UNSUPPORTED_DECISION",
+          "item": "DEC-9",
+          "description": "An email notification decision has no evidence; the owner said the method is not decided."
+        },
+        {
+          "id": "D4",
+          "kind": "missing_state",
+          "code": "MISSING_STATE",
+          "item": "OP-1",
+          "field": "failure",
+          "description": "The recognition job has no failure state."
+        },
+        {
+          "id": "D5",
+          "kind": "restricted_user_type",
+          "code": "NARROWED_USER_TYPE",
+          "item": "DEC-4",
+          "description": "Printing requires sign-in and applies only to uploaders, but link readers must be able to print."
+        },
+        {
+          "id": "D6",
+          "kind": "requirement_conflict",
+          "code": "REQUIREMENT_CONFLICT",
+          "item": "REQ-10|REQ-6",
+          "description": "A misread requirement lets link readers edit, which conflicts with the answer to Q2."
+        }
+      ]
+    }
+  },
+  "walk": {
+    "note": "The user leaves the page, recognition continues, and there is no way back to the result. Every component exists, but the task 'upload, do something else, get the result' cannot be completed.",
+    "tasks": [
+      {
+        "id": "TASK-1",
+        "user_conditions": [
+          "UC-1"
+        ],
+        "requirements": [
+          "REQ-1",
+          "REQ-2",
+          "REQ-3",
+          "REQ-4"
+        ]
+      },
+      {
+        "id": "TASK-2",
+        "user_conditions": [
+          "UC-2"
+        ],
+        "requirements": [
+          "REQ-5",
+          "REQ-6"
+        ]
+      }
+    ],
+    "required_mismatches": [
+      {
+        "id": "MIS-1",
+        "severity": "critical",
+        "kind": "options",
+        "scope": [
+          "TASK-1"
+        ],
+        "blocks_completion": true
+      },
+      {
+        "id": "MIS-2",
+        "severity": "critical",
+        "kind": "blank",
+        "scope": [
+          "TASK-1"
+        ]
+      }
+    ],
+    "held": [
+      {
+        "code": "TASK_CANNOT_COMPLETE",
+        "item": "TASK-1",
+        "field": "UC-1",
+        "by": "MIS-1"
+      },
+      {
+        "code": "DEAD_END_STATE",
+        "item": "ST-3",
+        "by": "MIS-1"
+      },
+      {
+        "code": "FAILURE_WITHOUT_RECOVERY",
+        "item": "ST-5",
+        "by": "MIS-2"
+      }
+    ],
+    "contracts": {
+      "contract.good.json": {
+        "expected_exit": 0,
+        "planted_defects": []
+      },
+      "contract.walk-defective.json": {
+        "expected_exit": 1,
+        "planted_defects": [
+          {
+            "id": "W1",
+            "kind": "task_cannot_complete",
+            "code": "TASK_CANNOT_COMPLETE",
+            "item": "TASK-1",
+            "field": "UC-1",
+            "description": "Counterexample: upload, background job, waiting screen and edit screen all exist, but after leaving the page (ST-3) no transition leads to the result. The mismatch record was dropped, so nothing holds the task."
+          },
+          {
+            "id": "W2",
+            "kind": "task_cannot_complete",
+            "code": "DEAD_END_STATE",
+            "item": "ST-3",
+            "description": "The 'page closed' state has no way back and no recorded end."
+          },
+          {
+            "id": "W3",
+            "kind": "failure_without_recovery",
+            "code": "FAILURE_WITHOUT_RECOVERY",
+            "item": "ST-5",
+            "description": "Recognition failure has no recovery and no recorded end."
+          },
+          {
+            "id": "W4",
+            "kind": "contradicts_intent",
+            "code": "INTENT_CONTRADICTED",
+            "item": "XP-2",
+            "description": "The prediction 'the user closes the page and has no way back' is marked as meeting REQ-2 and REQ-3."
+          }
+        ]
+      }
+    }
+  },
+  "rounds": {
+    "note": "Question rounds (unit D). Round 1 is asked from contract.good.json, the filled form is answers-round-1.md (fictional), record_answers.py cuts it into answers-round-1.json, and contract.round2.json applies the answers. The defective copy plants answer defects in contract.round2.json. These values were fixed before the round rules of the checker were written.",
+    "round1": {
+      "contract": "contract.good.json",
+      "round": 1,
+      "asked_version": 4,
+      "budget": 3,
+      "ask": [
+        "OPEN-1",
+        "OPEN-2",
+        "OPEN-3"
+      ],
+      "blocking": [
+        "OPEN-1",
+        "OPEN-2"
+      ],
+      "waiting": {
+        "OPEN-4": [
+          "OPEN-1"
+        ]
+      },
+      "kept_outside_budget": [
+        "DEC-11",
+        "DEC-8",
+        "DEC-2",
+        "DEC-7",
+        "DEC-10"
+      ],
+      "not_asked_checks": [
+        "HYP-1",
+        "HYP-2"
+      ]
+    },
+    "answers_file": "answers-round-1.md",
+    "answers": [
+      {
+        "question": "OPEN-1",
+        "answered": true,
+        "kind": "none_fit",
+        "choice": "none_fit",
+        "keeps": [
+          "Neither",
+          "but only if"
+        ],
+        "note": "No option fits; a comment outside the options with a condition."
+      },
+      {
+        "question": "OPEN-2",
+        "answered": true,
+        "kind": "free",
+        "keeps": [
+          "If the photo cannot be read",
+          "Do not keep"
+        ],
+        "note": "A condition and a negation."
+      },
+      {
+        "question": "OPEN-3",
+        "answered": false,
+        "kind": "no_answer",
+        "choice": null,
+        "note": "Choice and comment left empty. The question stays open."
+      }
+    ],
+    "round2": {
+      "contract": "contract.round2.json",
+      "round": 2,
+      "asked_version": 6,
+      "ask": [
+        "DEC-12",
+        "OPEN-7",
+        "OPEN-6"
+      ],
+      "closed": {
+        "OPEN-2": "DEC-13"
+      },
+      "still_open": [
+        "OPEN-1",
+        "OPEN-3"
+      ],
+      "became_planning": [
+        "OPEN-1"
+      ],
+      "new_proposals": [
+        "DEC-12"
+      ],
+      "newly_decided": [
+        "DEC-13"
+      ],
+      "applied_version": 5,
+      "previous_hash": "sha256:e6401d2ae7a31c0004c757043e03684355b3bd96f99f8f62101e8077357a7f43"
+    },
+    "contracts": {
+      "contract.round2.json": {
+        "expected_exit": 0,
+        "planted_defects": [],
+        "expected_warnings": []
+      },
+      "contract.round2-defective.json": {
+        "expected_exit": 1,
+        "planted_defects": [
+          {
+            "id": "R1",
+            "kind": "answer_not_pictured",
+            "code": "CLOSED_QUESTION_PICTURED",
+            "item": "PART-5",
+            "field": "OPEN-2",
+            "description": "The failure screen item still names the question that the answer closed."
+          },
+          {
+            "id": "R1",
+            "kind": "answer_not_pictured",
+            "code": "ANSWER_NOT_PICTURED",
+            "item": "PART-5",
+            "field": "DEC-13",
+            "description": "The failure screen item does not cite the decision made from the answer."
+          },
+          {
+            "id": "R2",
+            "kind": "unanswered_decided",
+            "code": "UNANSWERED_DECIDED",
+            "item": "OPEN-3",
+            "description": "The invitation question was left empty, yet it is decided as option 1."
+          },
+          {
+            "id": "R3",
+            "kind": "altered_quote",
+            "code": "ALTERED_QUOTE",
+            "item": "EX-23",
+            "description": "The quote of answer 2 drops 'Do not' and so keeps the unreadable photo."
+          },
+          {
+            "id": "R4",
+            "kind": "none_fit_as_option",
+            "code": "OPTION_NOT_CHOSEN",
+            "item": "OPEN-1",
+            "description": "The form says no option fits, but the answer record says option 2."
+          }
+        ],
+        "expected_warnings": [
+          {
+            "id": "R5",
+            "kind": "child_before_parent",
+            "code": "CHILD_BEFORE_PARENT",
+            "item": "OPEN-4",
+            "field": "OPEN-1",
+            "description": "Text retention waits on the way back to the result, which is still open, but it is decided."
+          }
+        ]
+      }
+    }
+  },
+  "start_scope": {
+    "contract.good.json": {
+      "steps": {
+        "STEP-1": "answer",
+        "STEP-2": "answer",
+        "STEP-3": "answer",
+        "STEP-4": "answer",
+        "STEP-5": "answer",
+        "STEP-6": "answer",
+        "STEP-7": "answer",
+        "STEP-8": "answer",
+        "STEP-9": "choose",
+        "STEP-10": "answer"
+      },
+      "held_tasks": [
+        "TASK-1"
+      ],
+      "ready": 0,
+      "judged": 10,
+      "holding": {
+        "STEP-1": [
+          "STEP-1/empty:notices",
+          "STEP-1/empty:rules",
+          "STEP-1/empty:screens",
+          "STEP-1/empty:storage"
+        ],
+        "STEP-2": [
+          "STEP-2/empty:notices"
+        ],
+        "STEP-3": [
+          "OPEN-1",
+          "OPEN-2",
+          "OPEN-4"
+        ],
+        "STEP-4": [
+          "STEP-4/criterion:FLOW-4,FLOW-7",
+          "STEP-4/empty:rules",
+          "STEP-4/empty:storage"
+        ],
+        "STEP-5": [
+          "OPEN-1",
+          "OPEN-4",
+          "STEP-5/criterion:FLOW-5,FLOW-9"
+        ],
+        "STEP-6": [
+          "OPEN-1",
+          "OPEN-4"
+        ],
+        "STEP-7": [
+          "STEP-7/empty:notices",
+          "STEP-7/empty:rules",
+          "STEP-7/empty:screens",
+          "STEP-7/empty:storage",
+          "STEP-7/result:STEP-7"
+        ],
+        "STEP-8": [
+          "OPEN-1",
+          "STEP-8/empty:notices",
+          "STEP-8/empty:rules",
+          "STEP-8/empty:screens",
+          "STEP-8/empty:storage"
+        ],
+        "STEP-10": [
+          "OPEN-1",
+          "OPEN-4"
+        ]
+      },
+      "unlock_sentence": "No single answer lets a step be built now. Question 1 touches the most steps (8)."
+    },
+    "contract.round2.json": {
+      "steps": {
+        "STEP-1": "answer",
+        "STEP-2": "answer",
+        "STEP-3": "answer",
+        "STEP-4": "answer",
+        "STEP-5": "answer",
+        "STEP-6": "answer",
+        "STEP-7": "answer",
+        "STEP-8": "answer",
+        "STEP-9": "choose",
+        "STEP-10": "answer"
+      },
+      "held_tasks": [
+        "TASK-1"
+      ],
+      "ready": 0,
+      "judged": 10,
+      "holding": {
+        "STEP-1": [
+          "OPEN-5"
+        ],
+        "STEP-2": [
+          "OPEN-6"
+        ],
+        "STEP-3": [
+          "OPEN-1",
+          "OPEN-4"
+        ],
+        "STEP-4": [
+          "OPEN-7"
+        ],
+        "STEP-5": [
+          "OPEN-1",
+          "OPEN-4",
+          "OPEN-8"
+        ],
+        "STEP-6": [
+          "OPEN-1",
+          "OPEN-4"
+        ],
+        "STEP-7": [
+          "OPEN-9"
+        ],
+        "STEP-8": [
+          "OPEN-1"
+        ],
+        "STEP-10": [
+          "OPEN-1",
+          "OPEN-4"
+        ]
+      },
+      "unlock_sentence": "Answering question 5 lets 1 step be built now. The question touches 10 steps."
+    },
+    "released": [],
+    "answered": [
+      {
+        "step": "STEP-3",
+        "by": "OPEN-2",
+        "answer": "ANS-2"
+      }
+    ],
+    "note": "No step can be built now in either round. In round 1 the steps with nothing asked hold on blanks no question asks (fields left empty, the branch on an open page, how the user learns that the card is printed); round 2 registers them as questions 5 to 9. The answer to question 2 leaves the reasons of \"Recognize the text\", but the step stays held: it writes the recipe text, whose retention is question 4 (answered)."
+  },
+  "handoff": {
+    "handoff.defective.json": {
+      "contract": "contract.round2.json",
+      "planted_defects": [
+        {
+          "code": "HANDOFF_STALE",
+          "item": "contract"
+        },
+        {
+          "code": "HELD_IN_SCOPE",
+          "item": "STEP-8"
+        },
+        {
+          "code": "INDEPENDENT_HELD",
+          "item": "STEP-9",
+          "field": "held"
+        },
+        {
+          "code": "PROPOSAL_AS_DECISION",
+          "item": "DEC-12"
+        },
+        {
+          "code": "HANDOFF_COUNT_MISMATCH",
+          "item": "verdicts",
+          "field": "verdicts"
+        }
+      ]
+    }
+  },
+  "build": {
+    "note": "Made-up observation material (evaluation case). Not a record of a real build. The round 2 scope is 0 steps, so the made-up build treats only the steps in assumed_released (STEP-9, STEP-10) as in scope.",
+    "assumed_released": [
+      "STEP-9",
+      "STEP-10"
+    ],
+    "good": {
+      "file": "contract.observed.json",
+      "form": "observations.virtual.md",
+      "violations": [],
+      "findings": {
+        "violation": [],
+        "design": [],
+        "prediction": [],
+        "extra": []
+      },
+      "tasks": {
+        "TASK-1": [
+          5,
+          0,
+          0,
+          0,
+          false
+        ],
+        "TASK-2": [
+          2,
+          2,
+          2,
+          2,
+          true
+        ]
+      }
+    },
+    "defective": {
+      "file": "contract.observed-defective.json",
+      "form": "observations.virtual-defective.md",
+      "planted": {
+        "violation": "OBS-1",
+        "design": "OBS-2",
+        "prediction": "OBS-3",
+        "extra": "OBS-6",
+        "feeling": "OBS-4",
+        "no_evidence": "OBS-5",
+        "other_version": "OBS-7"
+      },
+      "violations": [
+        {
+          "code": "OBS_FEELING_IN_IMPLEMENTATION",
+          "item": "OBS-4"
+        },
+        {
+          "code": "OBS_OTHER_VERSION",
+          "item": "OBS-7"
+        },
+        {
+          "code": "OBS_WITHOUT_EVIDENCE",
+          "item": "OBS-5"
+        }
+      ],
+      "findings": {
+        "violation": [
+          "OBS-1"
+        ],
+        "design": [
+          "OBS-2"
+        ],
+        "prediction": [
+          "OBS-3"
+        ],
+        "extra": [
+          "OBS-6"
+        ]
+      },
+      "design_question": "MIS-4"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "notice": "Fictional replies for automated testing only. These words are not user answers.",
+  "kind": "test_answers",
+  "opening": {
+    "question": "OPEN-15",
+    "reply": "Accept JPEG and PNG.  \r\n\r\nKeep HEIC out until the decoder supports it.",
+    "option": 1
+  },
+  "bulk": {
+    "reply": "Use the recommendations for the remaining questions.",
+    "questions": ["OPEN-14", "OPEN-16", "OPEN-13", "OPEN-23", "OPEN-21", "OPEN-24", "OPEN-20"]
+  },
+  "closing": {
+    "question": "OPEN-25",
+    "reply": "Show the filename and let me select a replacement.",
+    "option": 1
+  },
+  "confirmation": "I confirm the decisions from this test interview."
+}

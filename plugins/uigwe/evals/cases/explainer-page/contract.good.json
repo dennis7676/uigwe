@@ -1,0 +1,1870 @@
+{
+  "contract_format": "uigwe-contract/0.3",
+  "meta": {
+    "generated_at": "2026-12-02T12:00:00+09:00",
+    "run_id": "eval-authoring"
+  },
+  "version": {
+    "number": 3,
+    "previous_hash": "sha256:8669bfce1434e5882bfc4ecf24f9302337db57ad7efc724f55f73117cf6e991a",
+    "changes": [
+      "Added a summary to every picture."
+    ]
+  },
+  "project": {
+    "name": "Home composting explainer page",
+    "summary": "One page that explains home composting to first-time composters and offers a free starter kit."
+  },
+  "sources": [
+    {
+      "id": "SRC-1",
+      "path": "prd.md",
+      "kind": "prd"
+    },
+    {
+      "id": "SRC-2",
+      "path": "answers.md",
+      "kind": "answers"
+    }
+  ],
+  "excerpts": [
+    {
+      "id": "EX-1",
+      "source": "SRC-1",
+      "location": {
+        "line": 9,
+        "column": 3
+      },
+      "quote": "A resident who has never composted can understand what goes in the bin and what stays out after reading the page once."
+    },
+    {
+      "id": "EX-2",
+      "source": "SRC-1",
+      "location": {
+        "line": 10,
+        "column": 3
+      },
+      "quote": "The page works on a phone screen."
+    },
+    {
+      "id": "EX-3",
+      "source": "SRC-1",
+      "location": {
+        "line": 14,
+        "column": 3
+      },
+      "quote": "Residents who have never composted."
+    },
+    {
+      "id": "EX-4",
+      "source": "SRC-1",
+      "location": {
+        "line": 15,
+        "column": 3
+      },
+      "quote": "Residents who read the page with a screen reader."
+    },
+    {
+      "id": "EX-5",
+      "source": "SRC-1",
+      "location": {
+        "line": 19,
+        "column": 3
+      },
+      "quote": "The page explains the four steps: choose a bin, add greens and browns, turn the pile, use the compost."
+    },
+    {
+      "id": "EX-6",
+      "source": "SRC-1",
+      "location": {
+        "line": 20,
+        "column": 3
+      },
+      "quote": "Each step has one illustration."
+    },
+    {
+      "id": "EX-7",
+      "source": "SRC-1",
+      "location": {
+        "line": 21,
+        "column": 3
+      },
+      "quote": "The page lists items that must not go in the bin, such as meat, dairy, and oily food."
+    },
+    {
+      "id": "EX-8",
+      "source": "SRC-1",
+      "location": {
+        "line": 25,
+        "column": 3
+      },
+      "quote": "At the bottom, residents can request a free starter kit by entering a name and a postal address."
+    },
+    {
+      "id": "EX-9",
+      "source": "SRC-1",
+      "location": {
+        "line": 26,
+        "column": 3
+      },
+      "quote": "The office ships at most 200 kits per month."
+    },
+    {
+      "id": "EX-10",
+      "source": "SRC-1",
+      "location": {
+        "line": 30,
+        "column": 3
+      },
+      "quote": "Accounts and login."
+    },
+    {
+      "id": "EX-11",
+      "source": "SRC-1",
+      "location": {
+        "line": 31,
+        "column": 3
+      },
+      "quote": "Payments."
+    },
+    {
+      "id": "EX-12",
+      "source": "SRC-2",
+      "location": {
+        "line": 5,
+        "column": 1
+      },
+      "quote": "Yes, but only if kits are still available this month."
+    },
+    {
+      "id": "EX-13",
+      "source": "SRC-2",
+      "location": {
+        "line": 5,
+        "column": 55
+      },
+      "quote": "If the monthly limit is reached, show a short notice instead of the form."
+    },
+    {
+      "id": "EX-14",
+      "source": "SRC-2",
+      "location": {
+        "line": 9,
+        "column": 1
+      },
+      "quote": "No. Do not animate the illustrations, because some residents get dizzy from motion."
+    },
+    {
+      "id": "EX-15",
+      "source": "SRC-2",
+      "location": {
+        "line": 13,
+        "column": 1
+      },
+      "quote": "Not unless the resident ticks a box to receive reminders."
+    },
+    {
+      "id": "EX-16",
+      "source": "SRC-2",
+      "location": {
+        "line": 3,
+        "column": 5
+      },
+      "quote": "Q1. Should the page show the monthly kit limit to residents?"
+    },
+    {
+      "id": "EX-17",
+      "source": "SRC-2",
+      "location": {
+        "line": 11,
+        "column": 5
+      },
+      "quote": "Q3. Should we collect an email address on the kit form?"
+    },
+    {
+      "id": "EX-18",
+      "source": "SRC-2",
+      "location": {
+        "line": 7,
+        "column": 5
+      },
+      "quote": "Q2. Should the illustrations be animated?"
+    }
+  ],
+  "user_types": [
+    {
+      "id": "UT-1",
+      "name": "First-time composter",
+      "description": "A resident who has never composted.",
+      "excerpts": [
+        "EX-3",
+        "EX-1"
+      ]
+    },
+    {
+      "id": "UT-2",
+      "name": "Screen reader user",
+      "description": "A resident who reads the page with a screen reader.",
+      "excerpts": [
+        "EX-4"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "priority": "must",
+      "status": "active",
+      "statement": "The page explains the four composting steps: choose a bin, add greens and browns, turn the pile, use the compost.",
+      "interpretation": "The four steps are the core content; the goal is that a first-time reader understands them after one reading.",
+      "excerpts": [
+        "EX-5",
+        "EX-1"
+      ],
+      "user_types": [
+        "UT-1",
+        "UT-2"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "priority": "must",
+      "status": "active",
+      "statement": "The page lists items that must not go in the bin, including meat, dairy, and oily food.",
+      "interpretation": "The excluded items are named on the page, not only described in general terms.",
+      "excerpts": [
+        "EX-7",
+        "EX-1"
+      ],
+      "user_types": [
+        "UT-1",
+        "UT-2"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "priority": "must",
+      "status": "active",
+      "statement": "The page is readable and usable on a phone screen.",
+      "interpretation": "All content and the kit form work on a phone.",
+      "excerpts": [
+        "EX-2"
+      ],
+      "user_types": [
+        "UT-1",
+        "UT-2"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "priority": "must",
+      "status": "active",
+      "statement": "Each step has one illustration, and the illustrations are not animated.",
+      "interpretation": "The owner rejected animation because motion makes some residents dizzy.",
+      "excerpts": [
+        "EX-6",
+        "EX-14",
+        "EX-18"
+      ],
+      "user_types": [
+        "UT-1",
+        "UT-2"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "priority": "must",
+      "status": "active",
+      "statement": "Residents can request a free starter kit by entering a name and a postal address.",
+      "interpretation": "The form sits at the bottom of the page and asks for name and postal address.",
+      "excerpts": [
+        "EX-8"
+      ],
+      "user_types": [
+        "UT-1",
+        "UT-2"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "priority": "must",
+      "status": "active",
+      "statement": "The monthly kit limit is shown only while kits are still available this month; when the limit of 200 kits is reached, a short notice replaces the form.",
+      "interpretation": "The limit is visible only while kits remain; after the limit the form is replaced, not disabled.",
+      "excerpts": [
+        "EX-9",
+        "EX-12",
+        "EX-13",
+        "EX-16"
+      ],
+      "user_types": [
+        "UT-1",
+        "UT-2"
+      ],
+      "asserts": [
+        {
+          "key": "kit_limit.display",
+          "value": "only_while_available"
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "priority": "must",
+      "status": "active",
+      "statement": "The kit form asks for an email address only if the resident ticks a box to receive reminders.",
+      "interpretation": "Email is optional by default and requested only after the reminder opt-in.",
+      "excerpts": [
+        "EX-15",
+        "EX-17"
+      ],
+      "user_types": [
+        "UT-1",
+        "UT-2"
+      ],
+      "asserts": [
+        {
+          "key": "kit_form.email",
+          "value": "only_with_reminder_opt_in"
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "priority": "must",
+      "status": "active",
+      "statement": "Residents who use a screen reader can follow the four steps and the list of excluded items.",
+      "interpretation": "Screen reader users are listed as users, so the core content must not depend on seeing the illustrations.",
+      "excerpts": [
+        "EX-4",
+        "EX-1"
+      ],
+      "user_types": [
+        "UT-2"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "priority": "must",
+      "status": "active",
+      "statement": "The page has no accounts, login, or payments.",
+      "interpretation": "Out of scope items in the PRD are treated as prohibitions for this version.",
+      "excerpts": [
+        "EX-10",
+        "EX-11"
+      ],
+      "user_types": [
+        "UT-1",
+        "UT-2"
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "CON-1",
+      "statement": "Every illustration has a text alternative that states the step it shows.",
+      "derived_from": [
+        "REQ-4",
+        "REQ-8"
+      ],
+      "reasoning": "Screen reader users cannot see the illustrations, so each one needs text."
+    },
+    {
+      "id": "CON-2",
+      "statement": "Motion is not used to convey any step.",
+      "derived_from": [
+        "REQ-4"
+      ],
+      "reasoning": "The owner rejected animation for the illustrations."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "DEC-1",
+      "component": "structure",
+      "status": "decided",
+      "title": "Page order",
+      "choice": "Single page with sections in this order: the four steps, the items that stay out, the starter kit form.",
+      "evidence": [
+        "EX-5",
+        "EX-7",
+        "EX-8"
+      ],
+      "addresses": [
+        "REQ-1",
+        "REQ-2",
+        "REQ-5"
+      ]
+    },
+    {
+      "id": "DEC-2",
+      "component": "ui",
+      "status": "decided",
+      "title": "Step illustrations",
+      "choice": "Each step shows a static illustration with the step text next to it as page text, and the image has alt text naming the step.",
+      "evidence": [
+        "EX-6",
+        "EX-14",
+        "EX-4"
+      ],
+      "addresses": [
+        "REQ-4",
+        "REQ-8",
+        "CON-1",
+        "CON-2"
+      ]
+    },
+    {
+      "id": "DEC-3",
+      "component": "ui",
+      "status": "discretion",
+      "title": "Phone layout",
+      "choice": "The layout adapts to the phone screen width; the implementer chooses the breakpoints.",
+      "bounds": "All content and the form stay usable on a phone screen without horizontal scrolling.",
+      "evidence": [
+        "EX-2"
+      ],
+      "addresses": [
+        "REQ-3"
+      ]
+    },
+    {
+      "id": "DEC-4",
+      "component": "backend",
+      "status": "decided",
+      "title": "Kit limit",
+      "choice": "While kits remain this month the form shows the monthly limit; once 200 kits are requested the form is replaced by a short notice.",
+      "evidence": [
+        "EX-9",
+        "EX-12",
+        "EX-13"
+      ],
+      "addresses": [
+        "REQ-6"
+      ]
+    },
+    {
+      "id": "DEC-5",
+      "component": "ui",
+      "status": "decided",
+      "title": "Email field",
+      "choice": "The email field is hidden until the reminder box is ticked, and it is required only then.",
+      "evidence": [
+        "EX-15"
+      ],
+      "addresses": [
+        "REQ-7"
+      ]
+    },
+    {
+      "id": "DEC-6",
+      "component": "scope",
+      "status": "decided",
+      "title": "No accounts or payments",
+      "choice": "No login screen, account storage, or payment step is built.",
+      "evidence": [
+        "EX-10",
+        "EX-11"
+      ],
+      "addresses": [
+        "REQ-9"
+      ]
+    },
+    {
+      "id": "DEC-7",
+      "component": "ui",
+      "status": "proposed",
+      "title": "Form validation",
+      "choice": "Missing or invalid fields are marked next to the field.",
+      "bounds": "The message names the field and what is missing.",
+      "evidence": [
+        "EX-8"
+      ],
+      "addresses": [
+        "REQ-5"
+      ],
+      "rationale": "The PRD asks for a name and a postal address. How a missing or invalid field is shown is the agent's proposal."
+    },
+    {
+      "id": "DEC-8",
+      "component": "design",
+      "status": "proposed",
+      "title": "Display rules",
+      "choice": "No source names colours or type sizes, so default display rules are used until the design studio sets them.",
+      "evidence": [],
+      "addresses": [
+        "REQ-1"
+      ],
+      "rationale": "Neither the PRD nor the answers name design material."
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "HYP-1",
+      "statement": "First-time composters understand 'greens' and 'browns' without a definition.",
+      "basis": "The PRD uses the terms without defining them, and the target reader has never composted.",
+      "severity": "critical",
+      "status": "unverified",
+      "affects": [
+        "REQ-1"
+      ],
+      "check": {
+        "method": "small_test",
+        "description": "Ask a few first-time readers to sort sample items into greens and browns using only the page."
+      }
+    }
+  ],
+  "open_items": [
+    {
+      "id": "OPEN-1",
+      "question": "What does a resident see after the kit request is sent?",
+      "kind": "options",
+      "options": [
+        "A confirmation message on the page",
+        "A confirmation message on the page and a reminder email if the reminder box was ticked"
+      ],
+      "severity": "minor",
+      "status": "open",
+      "affects": [
+        "REQ-5",
+        "OP-1"
+      ],
+      "anchor": "STEP-7",
+      "option_effects": [
+        "The resident sees a confirmation on the page, and nothing else arrives.",
+        "The resident sees a confirmation on the page and, with the reminder box ticked, also gets a reminder email."
+      ]
+    },
+    {
+      "id": "OPEN-2",
+      "question": "What happens when the kit request cannot be saved?",
+      "kind": "blank",
+      "situation_report": "The PRD and the answers do not describe a failure case for the kit form. No option can be proposed without knowing how requests are stored and handled by the office.",
+      "severity": "critical",
+      "status": "open",
+      "affects": [
+        "REQ-5",
+        "OP-1"
+      ],
+      "anchor": "STEP-6"
+    },
+    {
+      "id": "OPEN-3",
+      "question": "What happens when the same postal address requests a second kit in the same month?",
+      "kind": "options",
+      "options": [
+        "Accept the request",
+        "Refuse it with a short notice"
+      ],
+      "severity": "minor",
+      "status": "open",
+      "affects": [
+        "REQ-5",
+        "OP-1"
+      ],
+      "anchor": "STEP-6",
+      "option_effects": [
+        "A second request from the same address goes through like the first.",
+        "The resident sees a short notice that this address already asked for a kit this month."
+      ]
+    },
+    {
+      "id": "OPEN-4",
+      "question": "How long are kit requests kept?",
+      "kind": "blank",
+      "situation_report": "A kit request holds a name, a postal address and maybe an email. No source says when the office deletes it after the kit is shipped.",
+      "severity": "minor",
+      "status": "open",
+      "affects": [
+        "REQ-5"
+      ],
+      "anchor": "STEP-6"
+    }
+  ],
+  "operations": [
+    {
+      "id": "OP-1",
+      "name": "Request a starter kit",
+      "kind": "submit",
+      "for": [
+        "REQ-5"
+      ],
+      "states": {
+        "success": {
+          "ref": "OPEN-1"
+        },
+        "validation_error": {
+          "ref": "DEC-7"
+        },
+        "failure": {
+          "ref": "OPEN-2"
+        },
+        "duplicate": {
+          "ref": "OPEN-3"
+        }
+      }
+    }
+  ],
+  "design": {
+    "asset_source": {
+      "bundle": null,
+      "version": null,
+      "fallback": "minimal-default-tokens"
+    },
+    "handoff_points": [
+      {
+        "id": "HAND-1",
+        "description": "Illustration style for the four steps.",
+        "decisions": [
+          "DEC-2"
+        ],
+        "screens": [
+          "SCR-1"
+        ]
+      }
+    ]
+  },
+  "walk": {
+    "user_conditions": [
+      {
+        "id": "UC-1",
+        "user_type": "UT-1",
+        "start_situation": "Has never composted and opens the page on a phone.",
+        "knows": [
+          "That the office gives away starter kits"
+        ],
+        "does_not_know": [
+          "What greens and browns are",
+          "Whether kits are left this month"
+        ],
+        "device": "Phone",
+        "basis": [
+          "EX-1",
+          "EX-2",
+          "EX-3"
+        ]
+      },
+      {
+        "id": "UC-2",
+        "user_type": "UT-2",
+        "start_situation": "Reads the page with a screen reader.",
+        "knows": [
+          "How to use their screen reader"
+        ],
+        "does_not_know": [
+          "What greens and browns are"
+        ],
+        "basis": [
+          "EX-4"
+        ]
+      }
+    ],
+    "components": {
+      "screens": [
+        {
+          "id": "SCR-1",
+          "name": "Explainer sections",
+          "basis": [
+            "DEC-1",
+            "DEC-2",
+            "DEC-3"
+          ],
+          "step": "STEP-2",
+          "blocks": [
+            {
+              "kind": "list",
+              "label": "Four steps, each with a still illustration and its text"
+            },
+            {
+              "kind": "list",
+              "label": "Items that stay out of the bin"
+            },
+            {
+              "kind": "notice",
+              "label": "A text alternative for every illustration"
+            }
+          ]
+        },
+        {
+          "id": "SCR-2",
+          "name": "Kit form",
+          "basis": [
+            "DEC-1",
+            "DEC-5",
+            "DEC-7"
+          ],
+          "step": "STEP-5",
+          "blocks": [
+            {
+              "kind": "notice",
+              "label": "Monthly limit, while kits remain"
+            },
+            {
+              "kind": "input",
+              "label": "Name"
+            },
+            {
+              "kind": "input",
+              "label": "Postal address"
+            },
+            {
+              "kind": "selection",
+              "label": "Box to receive reminders"
+            },
+            {
+              "kind": "input",
+              "label": "Email, shown and required only when the box is ticked"
+            },
+            {
+              "kind": "notice",
+              "label": "Missing or invalid fields marked next to the field",
+              "open": "DEC-7"
+            },
+            {
+              "kind": "action",
+              "label": "Send"
+            }
+          ]
+        },
+        {
+          "id": "SCR-3",
+          "name": "Confirmation after sending",
+          "basis": [
+            "OPEN-1"
+          ],
+          "description": "Not decided.",
+          "step": "STEP-7",
+          "blocks": [
+            {
+              "kind": "status",
+              "label": "Confirmation",
+              "open": "OPEN-1"
+            }
+          ]
+        },
+        {
+          "id": "SCR-4",
+          "name": "Save failure",
+          "basis": [
+            "OPEN-2"
+          ],
+          "description": "Not decided.",
+          "step": "STEP-6"
+        },
+        {
+          "id": "SCR-5",
+          "name": "Monthly limit notice",
+          "basis": [
+            "DEC-4"
+          ],
+          "step": "STEP-8",
+          "blocks": [
+            {
+              "kind": "notice",
+              "label": "Short notice in place of the form"
+            }
+          ]
+        }
+      ],
+      "data": [
+        {
+          "id": "DATA-1",
+          "name": "Page text and alt text",
+          "basis": [
+            "DEC-2"
+          ]
+        },
+        {
+          "id": "DATA-2",
+          "name": "Kit request",
+          "basis": [
+            "DEC-5"
+          ],
+          "lifetime": "Not specified."
+        },
+        {
+          "id": "DATA-3",
+          "name": "Monthly kit count",
+          "basis": [
+            "DEC-4"
+          ]
+        }
+      ],
+      "permissions": [],
+      "timings": [
+        {
+          "id": "TIME-1",
+          "name": "Immediate",
+          "basis": [
+            "DEC-1"
+          ],
+          "wait": false
+        }
+      ],
+      "recoveries": [
+        {
+          "id": "REC-1",
+          "name": "Fix marked fields",
+          "basis": [
+            "DEC-7"
+          ],
+          "kind": "edit"
+        },
+        {
+          "id": "REC-2",
+          "name": "After a failed save",
+          "basis": [
+            "OPEN-2"
+          ],
+          "kind": "undecided"
+        }
+      ]
+    },
+    "tasks": [
+      {
+        "id": "TASK-1",
+        "name": "Read the page once and know what goes in the bin",
+        "goal": "After one reading, the resident knows the four steps and what stays out of the bin.",
+        "user_conditions": [
+          "UC-1",
+          "UC-2"
+        ],
+        "requirements": [
+          "REQ-1",
+          "REQ-2",
+          "REQ-3",
+          "REQ-4",
+          "REQ-8"
+        ],
+        "start": "ST-1",
+        "done": [
+          "ST-2"
+        ],
+        "states": [
+          {
+            "id": "ST-1",
+            "name": "Page opened",
+            "kind": "start"
+          },
+          {
+            "id": "ST-2",
+            "name": "Read the four steps and the items that stay out",
+            "kind": "done"
+          }
+        ],
+        "transitions": [
+          {
+            "id": "TR-1",
+            "from": "ST-1",
+            "to": "ST-2",
+            "actor": "user",
+            "action": "Reads from top to bottom",
+            "screen": {
+              "ref": "SCR-1"
+            },
+            "data": {
+              "ref": "DATA-1"
+            },
+            "permission": {
+              "not_applicable": "Public page without login (DEC-6)."
+            },
+            "time": {
+              "ref": "TIME-1"
+            },
+            "recovery": {
+              "not_applicable": "Reading changes nothing; the reader can scroll back."
+            }
+          }
+        ]
+      },
+      {
+        "id": "TASK-2",
+        "name": "Request a starter kit",
+        "goal": "The resident sends a kit request and knows it was received.",
+        "user_conditions": [
+          "UC-1",
+          "UC-2"
+        ],
+        "requirements": [
+          "REQ-5",
+          "REQ-6",
+          "REQ-7"
+        ],
+        "start": "ST-3",
+        "done": [
+          "ST-4"
+        ],
+        "states": [
+          {
+            "id": "ST-3",
+            "name": "Reached the kit form",
+            "kind": "start"
+          },
+          {
+            "id": "ST-4",
+            "name": "Request confirmed",
+            "kind": "done"
+          },
+          {
+            "id": "ST-5",
+            "name": "Request not saved",
+            "kind": "failure",
+            "end": {
+              "mismatch": "MIS-1"
+            }
+          },
+          {
+            "id": "ST-6",
+            "name": "Monthly limit reached",
+            "kind": "failure",
+            "end": {
+              "reason": "When the monthly limit is reached, a short notice replaces the form.",
+              "basis": [
+                "EX-13",
+                "DEC-4"
+              ]
+            }
+          }
+        ],
+        "transitions": [
+          {
+            "id": "TR-2",
+            "from": "ST-3",
+            "to": "ST-4",
+            "actor": "user",
+            "action": "Enters name and address, ticks the reminder box and enters an email if wanted, and sends",
+            "screen": {
+              "ref": "SCR-3"
+            },
+            "data": {
+              "ref": "DATA-2"
+            },
+            "permission": {
+              "not_applicable": "Public form without login (DEC-6)."
+            },
+            "time": {
+              "ref": "TIME-1"
+            },
+            "recovery": {
+              "ref": "REC-1"
+            }
+          },
+          {
+            "id": "TR-3",
+            "from": "ST-3",
+            "to": "ST-5",
+            "actor": "system",
+            "action": "Saving the request fails",
+            "screen": {
+              "ref": "SCR-4"
+            },
+            "data": {
+              "ref": "DATA-2"
+            },
+            "permission": {
+              "not_applicable": "A system event."
+            },
+            "time": {
+              "ref": "TIME-1"
+            },
+            "recovery": {
+              "ref": "REC-2"
+            }
+          },
+          {
+            "id": "TR-4",
+            "from": "ST-3",
+            "to": "ST-6",
+            "actor": "system",
+            "action": "The monthly limit is reached and a notice replaces the form",
+            "screen": {
+              "ref": "SCR-5"
+            },
+            "data": {
+              "ref": "DATA-3"
+            },
+            "permission": {
+              "not_applicable": "A system event."
+            },
+            "time": {
+              "ref": "TIME-1"
+            },
+            "recovery": {
+              "not_applicable": "No kits are left this month."
+            }
+          }
+        ]
+      }
+    ],
+    "predictions": [
+      {
+        "id": "XP-1",
+        "task": "TASK-1",
+        "user_condition": "UC-1",
+        "path": [
+          "TR-1"
+        ],
+        "scene": "A first-time composter reads the four steps and the items that stay out. The page does not define greens and browns, so whether the reader can sort items is not known.",
+        "detail": {
+          "situation": "First-time composter on a phone",
+          "action": "Reads the page once",
+          "visible_response": "Four steps with static pictures, then the list of excluded items",
+          "hidden_behavior": "None",
+          "wait": "None",
+          "next_actions": "Request a kit or leave",
+          "result": "Knows the steps; sorting into greens and browns is unchecked",
+          "verify": "Ask first-time readers to sort sample items using only the page (HYP-1)"
+        },
+        "evidence": [
+          "SCR-1",
+          "DATA-1",
+          "DEC-2"
+        ],
+        "evidence_level": "hypothesis",
+        "hypotheses": [
+          "HYP-1"
+        ],
+        "intent": {
+          "refs": [
+            "REQ-1",
+            "EX-1"
+          ],
+          "verdict": "unknown"
+        }
+      },
+      {
+        "id": "XP-2",
+        "task": "TASK-1",
+        "user_condition": "UC-2",
+        "path": [
+          "TR-1"
+        ],
+        "scene": "A screen reader user hears each step as page text and each picture's alt text names its step.",
+        "detail": {
+          "situation": "Screen reader user",
+          "action": "Reads the page with the screen reader",
+          "visible_response": "Step text and alt text are read out",
+          "hidden_behavior": "None",
+          "wait": "None",
+          "next_actions": "Move to the kit form",
+          "result": "Can follow the four steps and the excluded items",
+          "verify": "Read the page with a screen reader"
+        },
+        "evidence": [
+          "SCR-1",
+          "DATA-1",
+          "DEC-2"
+        ],
+        "evidence_level": "derived",
+        "intent": {
+          "refs": [
+            "REQ-8"
+          ],
+          "verdict": "met"
+        }
+      },
+      {
+        "id": "XP-3",
+        "task": "TASK-2",
+        "user_condition": "UC-1",
+        "path": [
+          "TR-2"
+        ],
+        "scene": "The resident sends the form. What confirmation they see is not decided.",
+        "detail": {
+          "situation": "Resident at the kit form",
+          "action": "Fills in the form and sends",
+          "visible_response": "Not decided (OPEN-1)",
+          "hidden_behavior": "The request is stored",
+          "wait": "None",
+          "next_actions": "Leave the page",
+          "result": "The request is stored; the confirmation shown is not decided",
+          "verify": "Decide the confirmation, then send a test request"
+        },
+        "evidence": [
+          "SCR-3",
+          "DATA-2",
+          "REC-1"
+        ],
+        "evidence_level": "hypothesis",
+        "hypotheses": [
+          "OPEN-1"
+        ],
+        "intent": {
+          "refs": [
+            "REQ-5"
+          ],
+          "verdict": "unknown"
+        }
+      },
+      {
+        "id": "XP-4",
+        "task": "TASK-2",
+        "user_condition": "UC-1",
+        "path": [
+          "TR-3"
+        ],
+        "scene": "If the request cannot be saved, nobody has decided what the resident sees or can do.",
+        "detail": {
+          "situation": "Resident who sends the form",
+          "action": "Sends",
+          "visible_response": "Not decided",
+          "hidden_behavior": "Saving fails",
+          "wait": "None",
+          "next_actions": "Not decided",
+          "result": "The resident may think the kit is coming",
+          "verify": "Decide the failure behavior first (OPEN-2)"
+        },
+        "evidence": [
+          "SCR-4",
+          "REC-2"
+        ],
+        "evidence_level": "hypothesis",
+        "hypotheses": [
+          "OPEN-2"
+        ],
+        "intent": {
+          "refs": [
+            "REQ-5"
+          ],
+          "verdict": "mismatch",
+          "mismatch": "MIS-1"
+        }
+      },
+      {
+        "id": "XP-5",
+        "task": "TASK-2",
+        "user_condition": "UC-1",
+        "path": [
+          "TR-4"
+        ],
+        "scene": "When the monthly limit is reached, the resident sees a short notice instead of the form.",
+        "detail": {
+          "situation": "Resident after the monthly limit is reached",
+          "action": "Scrolls to the form",
+          "visible_response": "A short notice instead of the form",
+          "hidden_behavior": "The monthly count is at the limit",
+          "wait": "None",
+          "next_actions": "Come back next month",
+          "result": "No request can be sent this month",
+          "verify": "Set the count to the limit and open the page"
+        },
+        "evidence": [
+          "SCR-5",
+          "DATA-3",
+          "DEC-4"
+        ],
+        "evidence_level": "derived",
+        "intent": {
+          "refs": [
+            "REQ-6",
+            "EX-13"
+          ],
+          "verdict": "met"
+        }
+      }
+    ],
+    "mismatches": [
+      {
+        "id": "MIS-1",
+        "kind": "blank",
+        "cause": "requirement",
+        "severity": "critical",
+        "intent_refs": [
+          "REQ-5"
+        ],
+        "predictions": [
+          "XP-4"
+        ],
+        "basis": "No source describes what happens when a kit request cannot be saved.",
+        "scope": [
+          "TASK-2"
+        ],
+        "status": "open",
+        "handling": {
+          "planning": {
+            "open_item": "OPEN-2"
+          }
+        }
+      }
+    ],
+    "observations": []
+  },
+  "picture": {
+    "architecture": [
+      {"id": "SCR-1", "mode": "online", "refs": ["EX-2", "EX-5"]},
+      {"id": "SCR-2", "mode": "online", "refs": ["EX-8"]},
+      {"id": "SCR-5", "mode": "online", "refs": ["EX-13"]},
+      {"id": "PART-14", "mode": "online", "refs": ["EX-8"]},
+      {"id": "PART-15", "mode": "online", "refs": ["EX-8", "EX-13"]},
+      {"id": "PART-16", "mode": "online", "refs": ["EX-5"]},
+      {"id": "PART-18", "mode": "offline", "refs": ["EX-9"]},
+      {"id": "STEP-4", "mode": "online", "refs": ["EX-13"]}
+    ],
+    "facts": [
+      {
+        "label": "One page",
+        "refs": [
+          "DEC-1"
+        ]
+      },
+      {
+        "label": "Free starter kit",
+        "refs": [
+          "EX-8"
+        ]
+      },
+      {
+        "label": "Works on a phone",
+        "refs": [
+          "EX-2",
+          "DEC-3"
+        ]
+      },
+      {
+        "label": "No animation",
+        "refs": [
+          "EX-14",
+          "DEC-2"
+        ]
+      },
+      {
+        "label": "No accounts or payments",
+        "refs": [
+          "EX-10",
+          "EX-11",
+          "DEC-6"
+        ]
+      }
+    ],
+    "summaries": {
+      "service_flow": [
+        {
+          "text": "A resident reads the four steps and what stays out.",
+          "refs": [
+            "EX-5",
+            "EX-7"
+          ]
+        },
+        {
+          "text": "While kits remain, the resident can request a free kit.",
+          "refs": [
+            "EX-8",
+            "EX-12"
+          ]
+        }
+      ],
+      "structure": [
+        {
+          "text": "One page holds the steps, the items and the kit form.",
+          "refs": [
+            "DEC-1"
+          ]
+        },
+        {
+          "text": "Illustrations stay still and each has a text alternative.",
+          "refs": [
+            "DEC-2",
+            "EX-14"
+          ]
+        }
+      ],
+      "data_flows": [
+        {
+          "text": "Name and address are stored and counted against the limit.",
+          "refs": [
+            "DEC-4",
+            "EX-8",
+            "EX-9"
+          ]
+        },
+        {
+          "text": "How long kit requests are kept is not decided.",
+          "refs": [
+            "OPEN-4"
+          ]
+        }
+      ],
+      "intent_links": [
+        {
+          "text": "Screen reader users and the kit limit work as intended.",
+          "refs": [
+            "DEC-2",
+            "DEC-4"
+          ]
+        },
+        {
+          "text": "A failed save and the message after sending are not decided.",
+          "refs": [
+            "OPEN-2",
+            "OPEN-1"
+          ]
+        }
+      ]
+    },
+    "service_flow": {
+      "lanes": [
+        {
+          "id": "LANE-1",
+          "label": "Resident",
+          "user_types": [
+            "UT-1",
+            "UT-2"
+          ]
+        },
+        {
+          "id": "LANE-2",
+          "label": "Service",
+          "system": true
+        }
+      ],
+      "steps": [
+        {
+          "id": "STEP-1",
+          "lane": "LANE-1",
+          "kind": "start",
+          "label": "Open the page",
+          "refs": [
+            "ST-1"
+          ]
+        },
+        {
+          "id": "STEP-2",
+          "lane": "LANE-1",
+          "kind": "action",
+          "label": "Read the four steps",
+          "refs": [
+            "TR-1",
+            "DEC-1",
+            "DEC-2",
+            "EX-5"
+          ]
+        },
+        {
+          "id": "STEP-3",
+          "lane": "LANE-1",
+          "kind": "action",
+          "label": "Read what stays out",
+          "refs": [
+            "TR-1",
+            "DEC-1",
+            "EX-7"
+          ]
+        },
+        {
+          "id": "STEP-4",
+          "lane": "LANE-2",
+          "kind": "decision",
+          "label": "Kits left this month?",
+          "refs": [
+            "TR-4",
+            "DEC-4",
+            "EX-12",
+            "EX-13"
+          ]
+        },
+        {
+          "id": "STEP-5",
+          "lane": "LANE-1",
+          "kind": "action",
+          "label": "Enter name and address",
+          "refs": [
+            "TR-2",
+            "DEC-5",
+            "DEC-7",
+            "EX-8"
+          ]
+        },
+        {
+          "id": "STEP-6",
+          "lane": "LANE-2",
+          "kind": "action",
+          "label": "Save the request",
+          "refs": [
+            "TR-2",
+            "TR-3"
+          ]
+        },
+        {
+          "id": "STEP-7",
+          "lane": "LANE-1",
+          "kind": "end",
+          "label": "Request confirmed",
+          "refs": [
+            "ST-4",
+            "TR-2"
+          ]
+        },
+        {
+          "id": "STEP-8",
+          "lane": "LANE-1",
+          "kind": "end",
+          "label": "Sees the limit notice",
+          "refs": [
+            "ST-6",
+            "TR-4",
+            "DEC-4",
+            "EX-13"
+          ]
+        },
+        {
+          "id": "STEP-9",
+          "lane": "LANE-1",
+          "kind": "end",
+          "label": "Knows what goes in",
+          "refs": [
+            "ST-2",
+            "EX-1"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "id": "FLOW-1",
+          "from": "STEP-1",
+          "to": "STEP-2",
+          "kind": "main"
+        },
+        {
+          "id": "FLOW-2",
+          "from": "STEP-2",
+          "to": "STEP-3",
+          "kind": "main"
+        },
+        {
+          "id": "FLOW-3",
+          "from": "STEP-3",
+          "to": "STEP-9",
+          "kind": "main"
+        },
+        {
+          "id": "FLOW-4",
+          "from": "STEP-3",
+          "to": "STEP-4",
+          "kind": "branch",
+          "label": "Wants a kit",
+          "refs": [
+            "DEC-1",
+            "EX-8"
+          ]
+        },
+        {
+          "id": "FLOW-5",
+          "from": "STEP-4",
+          "to": "STEP-5",
+          "kind": "branch",
+          "label": "Kits left",
+          "refs": [
+            "DEC-4"
+          ]
+        },
+        {
+          "id": "FLOW-6",
+          "from": "STEP-4",
+          "to": "STEP-8",
+          "kind": "branch",
+          "label": "Limit reached",
+          "refs": [
+            "DEC-4"
+          ]
+        },
+        {
+          "id": "FLOW-7",
+          "from": "STEP-5",
+          "to": "STEP-6",
+          "kind": "branch",
+          "refs": [
+            "TR-2"
+          ]
+        },
+        {
+          "id": "FLOW-8",
+          "from": "STEP-6",
+          "to": "STEP-7",
+          "kind": "branch",
+          "refs": [
+            "TR-2"
+          ]
+        }
+      ]
+    },
+    "structure": {
+      "ui": [
+        {
+          "id": "PART-1",
+          "label": "Explainer sections",
+          "status": "decided",
+          "refs": [
+            "SCR-1",
+            "DEC-1",
+            "DEC-2"
+          ]
+        },
+        {
+          "id": "PART-2",
+          "label": "Kit form",
+          "status": "decided",
+          "refs": [
+            "SCR-2",
+            "DEC-5"
+          ]
+        },
+        {
+          "id": "PART-17",
+          "label": "Missing fields marked next to the field",
+          "status": "proposed",
+          "refs": [
+            "SCR-2",
+            "DEC-7"
+          ]
+        },
+        {
+          "id": "PART-3",
+          "label": "Monthly limit notice",
+          "status": "decided",
+          "refs": [
+            "SCR-5",
+            "DEC-4"
+          ]
+        },
+        {
+          "id": "PART-4",
+          "label": "Confirmation after sending",
+          "status": "open",
+          "refs": [
+            "SCR-3",
+            "OPEN-1"
+          ]
+        },
+        {
+          "id": "PART-5",
+          "label": "Save failure screen",
+          "status": "open",
+          "refs": [
+            "SCR-4",
+            "OPEN-2"
+          ]
+        }
+      ],
+      "design": [
+        {
+          "id": "PART-6",
+          "label": "Illustration style for the four steps",
+          "status": "decided",
+          "refs": [
+            "HAND-1"
+          ]
+        },
+        {
+          "id": "PART-7",
+          "label": "Still illustrations, no motion",
+          "status": "decided",
+          "refs": [
+            "DEC-2",
+            "CON-2"
+          ]
+        },
+        {
+          "id": "PART-8",
+          "label": "Phone layout; breakpoints are the implementer's",
+          "status": "decided",
+          "refs": [
+            "DEC-3"
+          ]
+        },
+        {
+          "id": "PART-9",
+          "label": "Display rules (colours, type sizes)",
+          "status": "proposed",
+          "refs": [
+            "DEC-8"
+          ]
+        }
+      ],
+      "structure": [
+        {
+          "id": "PART-10",
+          "label": "One page: steps, items, kit form",
+          "status": "decided",
+          "refs": [
+            "DEC-1"
+          ]
+        },
+        {
+          "id": "PART-11",
+          "label": "Text alternative for every illustration",
+          "status": "decided",
+          "refs": [
+            "CON-1",
+            "DEC-2"
+          ]
+        },
+        {
+          "id": "PART-12",
+          "label": "No accounts, login or payments",
+          "status": "decided",
+          "refs": [
+            "DEC-6"
+          ]
+        },
+        {
+          "id": "PART-13",
+          "label": "A second kit for one address",
+          "status": "open",
+          "refs": [
+            "OPEN-3"
+          ]
+        }
+      ],
+      "backend": [
+        {"id": "PART-18", "label": "Office ships starter kits", "status": "decided", "refs": ["EX-9"]},
+        {
+          "id": "PART-14",
+          "label": "Kit requests",
+          "status": "decided",
+          "refs": [
+            "DATA-2",
+            "DEC-5"
+          ],
+          "kind": "store",
+          "retention": {
+            "text": "undecided",
+            "refs": [
+              "OPEN-4"
+            ]
+          }
+        },
+        {
+          "id": "PART-15",
+          "label": "Monthly kit count",
+          "status": "decided",
+          "refs": [
+            "DATA-3",
+            "DEC-4"
+          ],
+          "kind": "store",
+          "retention": {
+            "text": "Counted for the current month",
+            "refs": [
+              "DEC-4",
+              "EX-9"
+            ]
+          }
+        },
+        {
+          "id": "PART-16",
+          "label": "Page text and alt text",
+          "status": "decided",
+          "refs": [
+            "DATA-1",
+            "DEC-2"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "from": "ui",
+          "to": "backend",
+          "label": "Sends the kit request",
+          "refs": [
+            "DEC-5",
+            "TR-2"
+          ]
+        },
+        {
+          "from": "backend",
+          "to": "ui",
+          "label": "Form or limit notice",
+          "refs": [
+            "DEC-4"
+          ]
+        },
+        {
+          "from": "structure",
+          "to": "ui",
+          "label": "Section order and alt text",
+          "refs": [
+            "DEC-1",
+            "CON-1"
+          ]
+        },
+        {
+          "from": "design",
+          "to": "ui",
+          "label": "Illustration style handed off",
+          "refs": [
+            "HAND-1"
+          ]
+        }
+      ]
+    },
+    "channels": [],
+    "data_flows": [
+      {
+        "id": "MOVE-1",
+        "from": "LANE-1",
+        "to": "PART-14",
+        "label": "Name, postal address, email if ticked",
+        "refs": [
+          "DEC-5",
+          "EX-8",
+          "EX-15"
+        ],
+        "data": "DATA-2"
+      },
+      {
+        "id": "MOVE-2",
+        "from": "PART-14",
+        "to": "PART-15",
+        "label": "One more request this month",
+        "refs": [
+          "DEC-4"
+        ],
+        "data": "DATA-3"
+      },
+      {
+        "id": "MOVE-3",
+        "from": "PART-15",
+        "to": "LANE-1",
+        "label": "Limit, or a notice in place of the form",
+        "refs": [
+          "DEC-4",
+          "EX-12",
+          "EX-13"
+        ],
+        "data": "DATA-3"
+      }
+    ],
+    "intent_links": [
+      {
+        "id": "LINE-1",
+        "intent": {
+          "label": "Know what goes in after one read",
+          "refs": [
+            "REQ-1",
+            "REQ-2"
+          ]
+        },
+        "rule": {
+          "label": "Four steps, then the items that stay out",
+          "refs": [
+            "DEC-1"
+          ]
+        },
+        "experience": {
+          "label": "Reads 'greens' and 'browns' without a definition",
+          "refs": [
+            "XP-1"
+          ]
+        },
+        "alignment": "unverified",
+        "note": "Whether first-time composters understand 'greens' and 'browns' is not checked.",
+        "refs": [
+          "HYP-1"
+        ]
+      },
+      {
+        "id": "LINE-2",
+        "intent": {
+          "label": "Screen reader users follow the steps",
+          "refs": [
+            "REQ-8"
+          ]
+        },
+        "rule": {
+          "label": "Step text as page text, alt text per picture",
+          "refs": [
+            "DEC-2",
+            "CON-1"
+          ]
+        },
+        "experience": {
+          "label": "Hears each step and each picture's text",
+          "refs": [
+            "XP-2"
+          ]
+        },
+        "alignment": "aligned",
+        "note": "Nothing in a step is shown only in a picture.",
+        "refs": []
+      },
+      {
+        "id": "LINE-3",
+        "intent": {
+          "label": "Request a free starter kit",
+          "refs": [
+            "REQ-5"
+          ]
+        },
+        "rule": {
+          "label": "A failed save is not decided",
+          "refs": [
+            "OPEN-2"
+          ]
+        },
+        "experience": {
+          "label": "Nobody knows what a failed save shows",
+          "refs": [
+            "XP-4"
+          ]
+        },
+        "alignment": "blank",
+        "note": "No source says what the resident sees when the request cannot be saved.",
+        "refs": [
+          "MIS-1",
+          "OPEN-2"
+        ]
+      },
+      {
+        "id": "LINE-4",
+        "intent": {
+          "label": "Limit shown only while kits remain",
+          "refs": [
+            "REQ-6"
+          ]
+        },
+        "rule": {
+          "label": "Form shows the limit; a notice once the limit is reached",
+          "refs": [
+            "DEC-4"
+          ]
+        },
+        "experience": {
+          "label": "Sees a short notice in place of the form",
+          "refs": [
+            "XP-5"
+          ]
+        },
+        "alignment": "aligned",
+        "note": "A resident who comes after the limit cannot send a request that month.",
+        "refs": []
+      },
+      {
+        "id": "LINE-5",
+        "intent": {
+          "label": "Email only for reminders",
+          "refs": [
+            "REQ-7"
+          ]
+        },
+        "rule": {
+          "label": "Email field appears with the reminder box",
+          "refs": [
+            "DEC-5"
+          ]
+        },
+        "experience": {
+          "label": "Confirmation after sending is not chosen",
+          "refs": [
+            "XP-3"
+          ]
+        },
+        "alignment": "blank",
+        "note": "What the resident sees after sending depends on a choice that is still open.",
+        "refs": [
+          "OPEN-1"
+        ]
+      }
+    ]
+  }
+}

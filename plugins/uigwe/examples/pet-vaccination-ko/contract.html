@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; script-src 'sha256-7dqZVS3WTbMMOp6uRLuAa1z1ziwUqmLU5Zw5cyVtK+g='">
+<title>반려동물 예방접종 알림</title><style>:root{--bg:#ffffff;--fg:#1f2937;--muted:#4b5563;--line:#1f2937;--band:#f2f3f5;--out:#f7f7f8;--guide:#d6d9de;
+--warn:#c2410c;--risk:#b91c1c;color-scheme:light dark}
+@media (prefers-color-scheme: dark){:root{--bg:#121417;--fg:#e5e7eb;--muted:#a7adb7;--line:#c9ced6;--band:#1c1f24;
+--out:#181b1f;--guide:#3a3f47;--warn:#fb923c;--risk:#f87171}}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--fg)}
+body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+ background:var(--bg);color:var(--fg);overflow-wrap:anywhere}
+html[lang="ko"] body{word-break:keep-all}
+main{max-width:1280px;margin:0 auto;padding:8px 20px 24px}
+@media (max-width:600px){main{padding:12px 16px 24px}}
+h1{font-size:22px;margin:0 0 2px}
+h2{font-size:18px;margin:26px 0 4px;padding-top:10px;border-top:1px solid var(--line)}
+h3{font-size:16px;margin:16px 0 4px}
+p{margin:4px 0}
+a{color:var(--fg)}
+.m{color:var(--muted)}
+.w{color:var(--warn)}
+.leadrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:0 0 4px}
+.lead{margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.facts li{border:1px solid var(--line);border-radius:3px;padding:0 8px;font-size:14px}
+.counts{font-size:14px;margin:2px 0}
+nav.ov ol{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--guide)}
+nav.ov li a{display:grid;grid-template-columns:15.5em 1fr auto;gap:12px;align-items:baseline;padding:1px 0;
+ text-decoration:none;border-bottom:1px solid var(--guide)}
+nav.ov li a:hover .ovs,nav.ov li a:focus .ovs{text-decoration:underline}
+.ovn{font-weight:600;font-size:15px;line-height:1.35}.ovs{font-size:16px;line-height:1.35}.ovc{font-size:14px;color:var(--muted)}
+nav.ov li.alert a{display:block;color:var(--risk);font-size:16px;line-height:1.35}
+@media (max-width:600px){nav.ov li a{grid-template-columns:1fr;gap:0;padding:3px 0}}
+.tri,svg .tri{fill:var(--risk)}
+.sum{font-size:16px;line-height:1.4;margin:2px 0}
+.agg{font-size:14px;margin:0 0 4px}
+.agg .note{margin:0 0 0 12px;color:var(--muted)}
+.iw{display:none}
+@media (min-width:900px){.iw{display:inline}.in{display:none}}
+.nb{display:inline-block;min-width:20px;height:20px;line-height:20px;border-radius:10px;background:var(--line);
+ color:var(--bg);text-align:center;font-size:14px;font-weight:600;margin-right:4px}
+.figsec h2{margin-top:8px;padding-top:4px}
+.flow-detail{margin:14px 0 20px;padding:0 10px 8px;border:1px solid var(--guide);border-radius:3px}
+.flow-detail>h3{margin-top:8px}
+.flow-detail .tag{white-space:normal}
+.note{font-size:14px;color:var(--muted);margin:0 0 6px}
+.fig{display:block;max-width:100%;height:auto;margin:6px 0}
+.fig.wide{display:none}.only-wide{display:none}
+@media (min-width:900px){.fig.wide{display:block}.fig.narrow{display:none}.only-wide{display:block}.only-narrow{display:none}}
+.chain{font-size:14px;margin:4px 0 6px}
+svg text{font-size:13px;font-family:system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+svg .t{fill:var(--fg)}svg .m{fill:var(--muted)}svg .w{fill:var(--warn)}
+svg .band{fill:var(--band);stroke:none}
+svg .bx{fill:var(--bg);stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
+svg .bx.out{fill:var(--out);stroke:var(--muted)}
+svg .bx.warn,svg .bx.mark{stroke:var(--warn)}
+svg .bx.mark.fill{fill:var(--warn)}svg .wf{fill:var(--bg)}svg .bx.mark.dash{stroke-dasharray:3 2}
+svg circle.num{fill:var(--line);stroke:none}svg .nt{fill:var(--bg)}
+svg .bx.risk{stroke:var(--risk);stroke-width:2}svg .r{fill:var(--risk)}
+svg .ln.risk{stroke:var(--risk)}svg .ah.risk{fill:var(--risk)}
+svg .seg.risk{fill:var(--risk)}svg .seg.warn{fill:var(--warn)}svg .seg.ok{fill:var(--guide)}
+.qs h3.sub{grid-column:1/-1;margin:4px 0 0}
+svg .bx.nofill{fill:none}
+svg .ln{fill:none;stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
+svg .ln.main{stroke-width:2.5}
+svg .ln.dash{stroke-dasharray:5 4}
+svg .ln.warn{stroke:var(--warn)}
+svg .ah{fill:var(--line);stroke:none}svg .ah.warn{fill:var(--warn)}
+svg .gd{fill:none;stroke:var(--guide);stroke-width:1;vector-effect:non-scaling-stroke}
+svg a:hover .bx,svg a:focus .bx{stroke-width:2}
+svg a:hover text,svg a:focus text{text-decoration:underline}
+.key{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px;margin:2px 0 0;padding:0;list-style:none}
+.key li{display:flex;align-items:center;gap:6px}
+.key svg{flex:none}
+.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr));gap:10px;margin:8px 0}
+.q{border:1px solid var(--warn);border-radius:3px;padding:8px 12px}
+.q h3{margin:0 0 4px;font-size:15px}
+.tag{color:var(--warn);font-weight:600;border:1px solid var(--warn);border-radius:2px;padding:0 5px;margin-right:6px;
+ white-space:nowrap;text-decoration:none}
+.tagf{background:var(--warn);color:var(--bg)}.tagd{border-style:dashed}
+.ql{list-style:none;margin:6px 0;padding:0;border-top:1px solid var(--guide)}
+.ql li a{display:grid;grid-template-columns:10.5em 1fr minmax(0,17em);gap:10px;padding:2px 0;align-items:baseline;
+ border-bottom:1px solid var(--guide);text-decoration:none}
+.ql li a:hover .qt,.ql li a:focus .qt{text-decoration:underline}
+.ql .tag{justify-self:start;max-width:100%;white-space:normal}.ql .qw{color:var(--muted);font-size:14px}
+.first{color:var(--warn);font-size:14px;margin-right:6px}
+@media (max-width:600px){.ql li a{grid-template-columns:1fr;gap:2px;padding:4px 0}}
+details.cards>summary{font-size:16px}
+details.more>summary{font-weight:400;font-size:14px;color:var(--muted)}
+.q.r{border-color:var(--line)}
+.tagn{color:var(--fg);border-color:var(--line)}
+.nl{margin:4px 0;padding:0;list-style:none}.nl li{border-top:1px solid var(--guide);padding:4px 0}
+pre.form{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;border:1px solid var(--line);
+ border-radius:3px;padding:8px 10px;margin:6px 0;background:var(--out);color:var(--fg)}
+.opts{margin:4px 0;padding:0;list-style:none}
+.opts li{border-top:1px solid var(--guide);padding:4px 0}
+.opts b{font-weight:600}
+details{margin:6px 0}
+summary{cursor:pointer;font-weight:600}
+details.sec>summary{font-size:18px}
+.card{border:1px solid var(--guide);border-radius:3px;padding:6px 10px;margin:6px 0}
+.blocks{margin:4px 0;padding-left:0;list-style:none}
+.blocks li{padding:2px 0}
+.kind{display:inline-block;min-width:3.5em;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}
+th,td{border:1px solid var(--guide);padding:3px 6px;text-align:left;vertical-align:top}
+.tbl{overflow-x:auto;max-width:100%}
+blockquote{margin:4px 0;padding:2px 10px;border-left:1px solid var(--line)}
+.code{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
+:target{outline:1px solid var(--warn);outline-offset:2px}
+footer{margin-top:24px;font-size:14px;color:var(--muted)}
+@media print{details::details-content{content-visibility:visible;display:contents}.fig.wide{display:block!important}
+ .fig.narrow{display:none!important}}
+
+.arch{margin:12px 0 20px;padding:16px;border-block:var(--hair) solid var(--wire-front);
+ font-size:14px;line-height:1.4}
+.arch h3{margin:0 0 6px;font-size:18px}
+.arch h4{margin:18px 0 6px;font-size:15px}
+.arch h5,.arch-key,.arch-node-type,.arch-mode-note,.arch-status,.arch-port,.arch-wire-label{font-size:13px}
+.arch h5{margin:0 0 8px}
+.arch-key,.arch-node-type,.arch-mode-note{color:var(--muted)}
+.arch-key{margin:4px 0 12px}
+.arch-summary,.arch-counts{font-weight:600}
+.arch-flow{position:relative;isolation:isolate}
+.arch-columns,.arch-row,.arch-extras{display:grid;grid-template-columns:repeat(var(--arch-cols),minmax(0,1fr))}
+.arch-columns>span{padding:6px 12px;border-block:1px solid var(--guide);font-weight:650}
+ .arch-mode-meaning{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.arch-chain{position:relative;padding-block:10px}
+.arch-col-unknown,.arch-mode-note,.arch-unresolved-title{color:var(--warn)}
+.arch-row>.arch-node{grid-column:var(--arch-col);margin-inline:10px}
+.arch-row+.arch-row{margin-top:10px}
+.arch-node{min-width:0;padding:8px 10px;border:var(--hair) solid var(--wire-front);color:var(--fg)}
+.arch-node.arch-proposed{border-style:dashed}
+.arch-node.arch-open{border-color:var(--warn)}
+.arch-node.arch-not_specified{border-style:dotted}
+.arch-node-type,.arch-mode-note{margin:0}
+.arch-node-main{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}
+.arch-node-main strong{font-size:15px}
+.arch-status{margin-inline-start:auto;color:var(--muted)}
+.arch-node:not(.arch-decided) .arch-status{color:var(--warn)}
+.arch-status a{color:inherit}
+.arch-step{display:inline-grid;place-items:center;min-width:20px;min-height:20px;padding-inline:3px;
+ border:var(--hair) solid var(--wire-front);border-radius:100px;font-size:13px;font-weight:650}
+.arch-band{padding:8px 10px;border-top:1px solid var(--guide);min-width:0}
+.arch-band .arch-node+.arch-node{margin-top:8px}
+.arch-connection{position:relative;height:44px;color:var(--line)}
+.arch-check{color:var(--warn)}
+.arch-connection svg{display:block;width:100%;height:44px;overflow:visible}
+.arch-connection .arch-wire-narrow{display:none}
+.arch-wire,.arch-tip{fill:none;stroke:currentColor;stroke-width:var(--hair);vector-effect:non-scaling-stroke}
+.arch-check .arch-wire{stroke-dasharray:2 3}
+.arch-head{position:absolute;top:34px;left:calc(var(--arch-x) - 4px);width:8px;height:8px;
+ border:solid currentColor;border-width:0 var(--hair) var(--hair) 0;transform:rotate(45deg)}
+.arch-wire-label{position:absolute;top:22px;left:calc(var(--arch-x) + 13px);right:0;font-weight:650}
+.arch-connection[data-end-side="right"] .arch-wire-label{left:0;right:calc(100% - var(--arch-x) + 13px);text-align:right}
+.arch-ports{list-style:none;margin:6px 0 0;padding:4px 0 0;border-top:1px solid var(--guide);
+ display:grid;gap:3px}
+.arch-port{display:flex;align-items:baseline;gap:6px}
+.arch-port svg{overflow:visible;flex:none;align-self:center;margin-inline-start:-11px}
+.arch-outgoing svg{transform:scaleX(-1)}
+.arch-counts{margin:12px 0 0}
+.arch-unresolved{margin:0;padding-inline-start:22px}
+.arch-surroundings summary,.arch-routes summary,.arch-foot a{min-height:26px;padding:4px 0}
+.arch-routes summary{cursor:pointer;width:max-content;max-width:100%}
+.arch-routes ol{margin:0;padding-inline-start:28px}
+.arch-foot{margin:0}
+.arch-foot a{display:inline-block}
+@media (max-width:650px){
+ .arch{padding:12px}
+ .arch-columns>span{padding-inline:5px}
+ .arch-row,.arch-extras{grid-template-columns:minmax(0,1fr)}
+ .arch-row>.arch-node,.arch-extras>.arch-band{grid-column:1}
+ .arch-row>.arch-node{margin-inline:8px}
+ .arch-connection{--arch-x:50%!important}
+ .arch-connection .arch-wire-wide{display:none}
+ .arch-connection .arch-wire-narrow{display:block}
+ .arch-connection[data-end-side="right"] .arch-wire-label{left:calc(var(--arch-x) + 13px);right:0;text-align:start}
+}
+
+.sc-tally{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0;font-size:15px}
+.sc-key{color:var(--muted)}
+.sc-keys{margin:2px 0 4px;padding-left:1.4em}
+.sc-keys li{margin:0 0 2px}
+.sc-tally span{display:inline-flex;align-items:center;gap:6px}
+.v{display:inline-block;font-size:14px;font-weight:600;padding:0 7px;border-radius:2px;border:1px solid;white-space:nowrap}
+.v.ready{color:var(--fg);border-color:var(--line)}
+.v.confirm{color:var(--warn);border-color:var(--warn);border-style:dashed}
+.v.choose{color:var(--warn);border-color:var(--warn)}
+.v.answer{color:var(--bg);background:var(--warn);border-color:var(--warn)}
+.v.after{color:var(--warn);border-color:var(--warn);border-style:dotted}
+.sc-unlock{font-weight:600}
+.qs-sum{margin:8px 0 10px}
+.qs-sum h3{font-size:15px;margin:0 0 2px}
+.qs-sum ol{list-style:none;margin:4px 0;padding:0}
+.qs-sum li{display:grid;grid-template-columns:minmax(0,26em) minmax(0,1fr);gap:2px 10px;align-items:center;margin:0 0 4px;font-size:14px}
+.qs-sum .qt{overflow-wrap:anywhere}
+.qs-sum .qb{display:flex;align-items:center;gap:8px;min-width:0}
+.qs-sum .bar{display:inline-block;height:10px;background:var(--warn);flex:none}
+.qs-sum .bar.choice{background:none;border:1px solid var(--warn);height:8px}
+.qs-sum .qn{color:var(--muted);flex:1 1 7em;min-width:0;overflow-wrap:anywhere}
+.sc-one{font-weight:600}
+table.sc details{margin:3px 0 0}
+table.sc details summary{font-size:13px;color:var(--muted)}
+table.sc h4{font-size:13px;margin:4px 0 2px;color:var(--muted)}
+@media (max-width:800px){.qs-sum li{grid-template-columns:1fr}}
+.tag.tagb{border:1px solid var(--warn);color:var(--warn);background:none}
+.tag.tags{border:1px dotted var(--warn);color:var(--warn);background:none}
+.v.out{color:var(--muted);border-color:var(--guide)}
+table.sc{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0;table-layout:fixed}
+table.sc th,table.sc td{border-bottom:1px solid var(--guide);padding:5px 6px;text-align:left;vertical-align:top}
+table.sc th{color:var(--muted);font-weight:600;border-bottom:1px solid var(--line)}
+table.sc th:nth-child(1){width:14%}table.sc th:nth-child(5){width:26%}table.sc th:nth-child(6){width:15%}
+table.sc td .v{white-space:normal}
+table.sc td .tag{white-space:normal;overflow-wrap:anywhere}
+table.sc td.st{font-weight:600;font-size:15px}
+table.sc td.st small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+table.sc ul{margin:0;padding:0;list-style:none}
+table.sc li{margin:0 0 3px}
+table.sc li.d::before,table.sc li.p::before,table.sc li.o::before{content:"";display:inline-block;width:8px;
+ height:8px;margin-right:6px}
+table.sc li.d::before{background:var(--line)}
+table.sc li.p::before{border:1px dashed var(--warn)}
+table.sc li.o::before{border:1px solid var(--warn)}
+table.sc .none{color:var(--muted)}
+table.sc tr.outside td{color:var(--muted)}
+@media (max-width:800px){table.sc,table.sc thead,table.sc tbody,table.sc tr,table.sc td{display:block;width:100%}
+ table.sc thead{display:none}table.sc tr{border:1px solid var(--guide);border-radius:3px;padding:6px 8px;margin:0 0 8px}
+ table.sc td{border:0;padding:2px 0}
+ table.sc td[data-h]::before{content:attr(data-h);display:block;font-size:13px;color:var(--muted);font-weight:600}}
+
+.v.proposed{color:var(--warn);border-color:var(--warn);border-style:dashed}
+.proposal-groups{margin:16px 0 20px}
+.proposal-groups h3{margin:0 0 4px}
+.proposal-group{border:1px dashed var(--guide);padding:6px 10px;margin:7px 0;overflow-wrap:anywhere}
+.proposal-group summary{cursor:pointer;line-height:1.5}
+.proposal-group summary span{display:block;color:var(--muted);font-size:14px}
+.proposal-group ul{list-style:none;padding:0;margin:10px 0 0}
+.proposal-group li{padding:8px 0;border-top:1px solid var(--guide)}
+.proposal-group li p{margin:2px 0;font-size:14px}
+.round-impact{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;margin:10px 0}
+.round-impact div,.q .option-effects li{border:1px solid var(--guide);border-radius:5px;padding:8px 10px;overflow-wrap:anywhere}
+.round-impact div:first-child{border-color:var(--warn)}
+.round-impact ul{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 0;padding:0;list-style:none}
+.round-impact div span,.round-impact li{font-size:14px;color:var(--muted);display:block}
+.round-impact li{border:1px solid var(--guide);border-radius:3px;padding:0 5px}
+.q.compare-options{grid-column:1/-1}
+.q .option-effects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));list-style:none;padding:0;gap:8px}
+.q .option-effects li{margin:0}
+@media (max-width:520px){.round-impact{grid-template-columns:1fr;gap:4px}.round-impact>span{justify-self:center;transform:rotate(90deg)}}
+@media (max-width:800px){.core-readiness .sc tbody tr{display:flex;flex-direction:column}
+ .core-readiness .sc td.st{order:-2}.core-readiness .sc td:last-child{order:-1;margin-bottom:6px}}
+
+:root{color-scheme:dark;--bg:#000000;--fg:#f7f6fb;--muted:#bcb8ce;--line:#77718d;
+ --guide:#575268;--band:#12101a;--out:#0c0a12;--accent:#cdbbff;--focus:#decfff;
+ --warn:#dec18e;--risk:#f4aaa6;--selected:#211a34;--hair:1px;--depth:6px;--rail:4px;
+ --wire-front:var(--line);--wire-back:var(--guide)}
+@media (prefers-color-scheme:light){:root{color-scheme:light;--bg:#f8f7fc;--fg:#252338;
+ --muted:#5b576e;--line:#c7c2d7;--guide:#d4cfe1;--band:#eeebf5;--out:#f1eef7;
+ --accent:#574187;--focus:#574187;--warn:#774c13;--risk:#973d3b;--selected:#ebe5f5;
+ --wire-front:#8c849f;--wire-back:#a49bb6}}
+@media (min-resolution:2dppx){:root{--hair:.5px}}
+html{scroll-padding-block-start:40px}
+main{max-width:1392px;padding:6px clamp(18px,5.6vw,90px) 24px}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:var(--hair)}
+a:focus-visible,summary:focus-visible{outline:1px solid var(--focus);outline-offset:3px}
+label,summary{cursor:pointer}
+.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;
+ overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.page-nav{position:sticky;inset-block-start:0;z-index:3;background:var(--bg);border-block-end:var(--hair) solid var(--guide)}
+.page-nav-inner{display:grid;grid-template-columns:minmax(0,1fr) repeat(5,auto);align-items:center;
+ max-width:1392px;margin-inline:auto;padding-inline:clamp(18px,5.6vw,90px);gap:0 10px;font-size:13px;white-space:nowrap}
+.page-nav-title{min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:650}
+.page-nav-status{color:var(--muted);font-variant-numeric:tabular-nums}
+.page-nav a{display:grid;place-items:center;min-height:32px;padding-inline:4px;text-decoration:none}
+.page-nav a:hover{text-decoration:underline}
+#top{position:relative}
+#top h1{font-size:clamp(28px,3.3vw,46px);font-weight:630;letter-spacing:-.038em;line-height:1.24}
+.exec-intro{position:relative;padding-block:7px 11px}
+.exec-summary{font-size:16px}
+.exec-users,.round-continuity{font-size:14px;margin-block:12px}
+.round-continuity ul{padding-inline-start:20px}
+.brief-jumps{font-size:13px;color:var(--muted)}
+.exec-users b,.brief-ready strong{color:var(--fg);font-weight:650}
+.round-continuity{font-size:14px;margin-block:12px}
+.round-continuity ul{padding-inline-start:20px}
+.brief-jumps{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 16px}
+.brief-ready{min-height:28px;align-content:center}
+.brief-tasks>summary{min-height:28px;align-content:center}
+.brief-tasks ul,.role-index ul{margin-block:0 6px}
+.brief-warnings{padding:7px 0;margin:0 0 12px;list-style:none;border-block:var(--hair) solid var(--guide);
+ color:var(--muted);font-size:13px}
+.brief-risk,.brief-mobile-risk>summary{color:var(--risk);font-weight:650}
+.brief-mobile-risk{display:none}
+.brief-warnings label{color:var(--accent);text-decoration:underline;text-underline-offset:.2em}
+.exec-flow,.decision-index,.decision-panels,.flow-step{min-width:0}
+.exec h2{font-size:17px;letter-spacing:-.02em;border:0;margin:0;padding:0}
+.exec-flow{margin-block:14px 6px}
+.flow-head,.decision-index{display:flex;align-items:center;justify-content:space-between;gap:5px 16px;flex-wrap:wrap}
+.flow-head h2 a{text-decoration:none}
+.flow-head h2 a:hover{text-decoration:underline}
+.mode-tabs,.question-tabs{display:flex;flex-wrap:wrap;min-width:0}
+.mode-tabs label,.question-tabs label{display:flex;gap:6px;align-items:center;padding:5px 10px;
+ min-height:34px;color:var(--muted);font-size:13px}
+.mode-tabs label:hover,.question-tabs label:hover{color:var(--fg)}
+#mode-flow:checked ~ .flow-head label[for="mode-flow"],
+#mode-screens:checked ~ .flow-head label[for="mode-screens"],
+#mode-scenes:checked ~ .flow-head label[for="mode-scenes"]{color:var(--fg);font-weight:650;
+ border-bottom:var(--hair) solid var(--wire-front)}
+#mode-flow:focus-visible ~ .flow-head label[for="mode-flow"],
+#mode-screens:focus-visible ~ .flow-head label[for="mode-screens"],
+#mode-scenes:focus-visible ~ .flow-head label[for="mode-scenes"]{outline:1px solid var(--focus);outline-offset:-2px}
+.view-panel,.exec-decision{display:none}
+#mode-flow:checked ~ #view-flow,#mode-screens:checked ~ #view-screens,#mode-scenes:checked ~ #view-scenes{display:block}
+.flow-strip{display:grid;grid-template-columns:repeat(var(--stages),minmax(min-content,1fr));
+ margin:7px 0 0;padding:0;list-style:none;position:relative}
+.flow-strip::after{content:"";width:8px;height:8px;position:absolute;right:0;bottom:18px;
+ border:solid var(--wire-front);border-width:var(--hair) var(--hair) 0 0;transform:rotate(45deg)}
+.flow-step{min-width:min-content;display:flex;flex-direction:column;justify-content:end;text-align:center;overflow-wrap:anywhere}
+.flow-role{font-size:12px;color:var(--muted)}
+.flow-step strong{font-size:14px;font-weight:630;padding-inline:3px}
+.flow-point{height:44px;position:relative;display:flex;justify-content:center;align-items:center;gap:1px}
+.flow-point::before{content:"";position:absolute;inset:calc(50% - var(--rail)/2) 0 auto;
+ height:calc(var(--rail) + var(--hair));border-block:var(--hair) solid var(--wire-front);pointer-events:none}
+.flow-unplaced{display:flex;align-items:center;justify-content:end;gap:4px;margin:0 0 4px;color:var(--muted);font-size:12px}
+.flow-pin,.exec-pin{position:relative;z-index:1;display:grid;place-items:center;flex:none;
+ min-width:34px;width:auto;padding-inline:5px;white-space:nowrap;box-sizing:border-box;
+ background:var(--bg);height:26px;border:var(--hair) solid var(--wire-front);border-radius:50%;color:var(--fg);
+ font-size:13px;line-height:1;cursor:pointer}
+.flow-pin::before,.exec-pin::before{content:"";position:absolute;inset:3px;
+ border:var(--hair) solid var(--wire-back);border-radius:50%;pointer-events:none}
+.flow-pin::after{display:none;content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);box-sizing:content-box;
+ width:var(--rail);height:13px;border-inline:var(--hair) solid var(--wire-front);pointer-events:none}
+.question-tabs{flex:1;justify-content:end;gap:4px}
+.question-tabs label{flex:0 1 auto;max-width:32%;line-height:1.35;border-block:var(--hair) solid transparent}
+.question-tabs label:has(b){padding-inline:7px}
+.question-tabs b{font-variant-numeric:tabular-nums;color:var(--accent)}
+.decision-index{border-top:var(--hair) solid var(--guide);padding-block:6px}
+.decision-panels{margin:6px var(--depth) var(--depth) 0}
+.exec-decision{position:relative;padding:10px clamp(12px,1.4vw,20px);
+ border:var(--hair) solid var(--wire-front)}
+.exec-decision::before{content:"";position:absolute;inset:calc(-1 * var(--hair));
+ transform:translate(var(--depth),var(--depth));border:var(--hair) solid var(--wire-back);pointer-events:none}
+.decision-corners{position:absolute;inset:calc(-1 * var(--hair))
+ calc(-1 * (var(--depth) + var(--hair))) calc(-1 * (var(--depth) + var(--hair))) calc(-1 * var(--hair));
+ pointer-events:none}
+.decision-corners svg{position:absolute;width:var(--depth);height:var(--depth);overflow:visible;
+ fill:none;stroke:var(--wire-back);stroke-width:var(--hair)}
+.decision-corners svg:nth-child(1){top:0;left:0}
+.decision-corners svg:nth-child(2){top:0;right:0}
+.decision-corners svg:nth-child(3){bottom:0;left:0}
+.decision-corners svg:nth-child(4){bottom:0;right:0}
+.decision-number,.decision-context,.decision-impact,.decision-links{font-size:13px;color:var(--muted)}
+.decision-number{color:var(--accent);margin:0}
+.exec-decision h3{font-size:clamp(20px,2.2vw,30px);line-height:1.25;letter-spacing:-.027em;margin:3px 0}
+.decision-links{display:flex;gap:3px 17px;flex-wrap:wrap;align-items:baseline}
+.decision-links details[open]{flex-basis:100%}
+.decision-links a,.decision-links summary{min-height:28px;align-content:center}
+.fig.struct .band{fill:none;stroke:var(--wire-front);stroke-width:var(--hair);
+ vector-effect:non-scaling-stroke}
+.fig.struct .bx{fill:none;stroke-width:var(--hair)}
+.structure-tabs{border-block-end:var(--hair) solid var(--guide);margin-block-start:8px}
+.structure-tabs label{border-block-end:var(--hair) solid transparent}
+.structure-views>#show-backend:checked ~ .structure-tabs label[for="show-backend"],
+.structure-views>#show-components:checked ~ .structure-tabs label[for="show-components"],
+.structure-views>#show-relations:checked ~ .structure-tabs label[for="show-relations"]{
+ color:var(--fg);font-weight:650;border-block-end-color:var(--wire-front)}
+.structure-views>#show-backend:focus-visible ~ .structure-tabs label[for="show-backend"],
+.structure-views>#show-components:focus-visible ~ .structure-tabs label[for="show-components"],
+.structure-views>#show-relations:focus-visible ~ .structure-tabs label[for="show-relations"]{
+ outline:1px solid var(--focus);outline-offset:-2px}
+.structure-views>#show-backend:checked ~ #structure-backend,
+.structure-views>#show-components:checked ~ #structure-components,
+.structure-views>#show-relations:checked ~ #structure-relations{display:block}
+.key-mini{display:flex;align-items:center;gap:6px 14px;margin:6px 0;padding:0;list-style:none;
+ font-size:13px;color:var(--warn)}
+.key-mini li{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.key-mini svg{width:24px;height:16px;flex:none}
+.data-retention{color:var(--warn);font-weight:650;font-size:14px}
+.key-details>summary,.data-sequence>summary,.intent-details>summary{min-height:30px;align-content:center}
+.fig.bar .seg{fill:none;stroke:var(--guide);stroke-width:var(--hair);vector-effect:non-scaling-stroke}
+.fig.bar .seg.risk{stroke:var(--risk)}
+.fig.bar .seg.warn{stroke:var(--warn)}
+.intent-row{padding-block:8px;border-block-start:var(--hair) solid var(--guide)}
+.intent-marks{display:flex;flex-wrap:wrap;gap:2px 12px;margin:0 0 6px;font-size:14px}
+.intent-status{font-weight:650;color:var(--muted)}
+.intent-reference,[data-alignment="blank"] .intent-status,[data-alignment="unverified"] .intent-status{color:var(--warn)}
+[data-alignment="conflict"] .intent-status{color:var(--risk)}
+.intent-comparison{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0}
+.intent-comparison>div{padding:7px 10px;border:var(--hair) solid var(--wire-front)}
+[data-alignment="conflict"] .intent-comparison>div:last-child{border-color:var(--risk)}
+[data-alignment="blank"] .intent-comparison>div:last-child,
+[data-alignment="unverified"] .intent-comparison>div:last-child{border-color:var(--warn)}
+[data-alignment="unverified"] .intent-comparison>div:last-child{border-style:dashed}
+.intent-comparison dt,.intent-comparison dd strong{color:var(--muted);font-size:13px;font-weight:650}
+.intent-comparison dd{margin:2px 0 0}
+.intent-note{margin:5px 0 0;font-size:14px}
+.exec-visuals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:7px 0 14px}
+.exec-model,.exec-scene{min-width:0;padding:8px;border:var(--hair) solid var(--guide)}
+.exec-panel-title{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:4px}
+.exec-panel-title h3,.exec-scene h3{font-size:14px;margin:0}
+.exec-blocks{list-style:none;margin:0;padding:0 8px;border:var(--hair) solid var(--guide)}
+.exec-block{font-size:13px;display:flex;gap:5px;align-items:center;min-height:25px;padding:2px 0}
+.exec-block+.exec-block{border-top:var(--hair) solid var(--guide)}
+.exec-slot{height:10px;flex:1 0 16%;border-bottom:var(--hair) solid var(--guide)}
+.exec-block.action{font-weight:650}
+.exec-channel .exec-block{min-height:37px}
+.exec-channel .exec-slot{flex:0 1 35%;min-width:8px}
+.exec-status{display:block;font-size:13px;color:var(--warn)}
+.exec-art{position:relative;display:grid;place-items:center;min-height:112px}
+.exec-art svg{height:112px;max-width:100%;color:var(--fg);stroke:currentColor;stroke-width:1;
+ stroke-linecap:round;stroke-linejoin:round;fill:none}
+.exec-art .exec-prop{stroke:var(--warn)}
+.exec-art .exec-ground{stroke:var(--muted)}
+.exec-scene-pins{position:absolute;inset:5px 5px auto auto;display:flex;gap:4px}
+.exec-scene p,.exec-scene blockquote{font-size:14px;margin:3px 0}
+.exec-scene blockquote{padding-inline-start:8px;border-inline-start:var(--hair) solid var(--guide)}
+.brief-drawers{margin-block-start:20px;border-top:var(--hair) solid var(--guide)}
+.brief-drawer{min-width:0;border-bottom:var(--hair) solid var(--guide)}
+.brief-drawer>summary{font-size:14px;color:var(--muted);min-height:34px;align-content:center}
+.brief-drawer[open]>summary{border-bottom:var(--hair) solid var(--guide);color:var(--fg)}
+.brief-drawer>summary:hover{color:var(--fg)}
+.role-index{display:flex;flex-wrap:wrap;gap:0 16px}
+@media (min-width:661px){
+ .brief-sheet{min-block-size:calc(100vh - 48px)}
+ html[lang="en"] .question-tabs .question-title{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ html[lang="en"] .flow-role{visibility:hidden}
+ html[lang="en"] .decision-context{display:none}
+ html[lang="en"] .question-tabs label{min-width:44px;justify-content:center}
+ .flow-strip{padding-bottom:10px}
+ .flow-strip::after{bottom:28px}
+ .exec-flow:has(#mode-flow:checked)~.decision-index{position:relative}
+ .exec-flow:has(#mode-flow:checked)~.decision-index::before{content:"";position:absolute;left:-12px;top:-9px;
+ bottom:calc(-6px - var(--hair));width:var(--rail);border-inline:var(--hair) solid var(--wire-front)}
+ .flow-pin::after{height:22px}
+ .flow-strip::before{content:"";display:var(--branch-display,none);position:absolute;
+ left:-12px;bottom:-3px;width:calc(var(--branch-end,calc((var(--branch-stage) - .5) * 100% / var(--stages))) + 12px + var(--rail)/2);
+ height:var(--rail);border-block:var(--hair) solid var(--wire-front);pointer-events:none}
+ .decision-index::before{display:var(--branch-display,none)}
+ .decision-index::after{content:"";display:var(--branch-display,none);position:absolute;
+ bottom:-7px;left:-12px;width:12px;height:var(--rail);border-block:var(--hair) solid var(--wire-front)}
+}
+@media (max-width:660px){
+ :root{--depth:3px;--rail:2px}
+ main{padding:4px 16px 24px}
+ .page-nav-inner{padding-inline:12px;gap:0 3px;font-size:12px}
+ .page-nav a{padding-inline:3px}
+ .intent-comparison{grid-template-columns:1fr}
+ .key-mini{gap:6px}
+ .key-mini svg{width:18px;height:14px}
+ .exec-intro{padding-block:4px 3px}
+ .exec-summary{font-size:14px}
+ .exec-users,.brief-jumps,.brief-warnings{font-size:12px}
+ .brief-warnings{margin-bottom:3px;padding-block:5px}
+ .brief-sheet{min-block-size:calc(100vh - 42px)}
+ .brief-warnings .warning-text,.brief-warnings .brief-risk{display:none}
+ .brief-mobile-risk{display:block}
+ .brief-mobile-risk[open]{flex-basis:100%}
+ .brief-warnings li{display:flex;gap:0 10px;align-items:center;flex-wrap:wrap}
+ .brief-mobile-risk>summary,.brief-warnings label,.brief-warnings li>a{min-height:28px;align-content:center}
+ .exec-flow{margin-block:6px 0}
+ .flow-head{gap:0}
+ .mode-tabs label,.question-tabs label{min-height:44px;font-size:12px}
+ .mode-tabs label{padding-inline:6px}
+ .flow-strip{margin-top:0;padding-bottom:9px}
+ .flow-strip::after{bottom:27px}
+ .flow-step strong{font-size:12px;padding-inline:2px}
+ .flow-role{display:none}
+ .decision-index{display:block;padding-block:4px}
+ .question-tabs{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+ .question-tabs label{max-width:none;min-height:44px;padding:3px 4px}
+ .question-tabs label+label{border-top-color:var(--guide)}
+ .question-tabs .question-title{min-width:0;white-space:normal;overflow-wrap:anywhere}
+ .decision-panels{margin-top:2px}
+ .exec-decision h3{font-size:18px}
+ .decision-context{white-space:normal;overflow-wrap:anywhere}
+ .decision-links{gap:1px 12px}
+ .decision-links a,.decision-links summary,.brief-drawer>summary{min-height:44px}
+ .brief-drawers{margin-block-start:14px}
+}
+@media print{
+ .page-nav{display:none}
+ .exec-decision,.view-panel{display:block!important}
+ .brief-sheet{min-block-size:0}
+}
+
+:root{--control-edge:#91899f}
+@media (prefers-color-scheme:light){:root{--control-edge:#80768f}}
+.js-only,[data-answer]{display:none}
+.answers-enabled .js-only{display:block}
+.answers-enabled [data-answer]{display:initial}
+.option-outcome dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.option-outcome dd{margin:4px 0;overflow-wrap:anywhere}
+.answer-choice{display:block;padding:8px 0;min-height:44px;cursor:pointer}
+.answer-choice input{margin-inline-end:8px;accent-color:var(--accent)}
+.exec-decision .answer-choice{font-size:16px;font-weight:650;color:var(--fg);padding-top:12px;padding-bottom:4px}
+.exec-decision .answer-choice + p.m{margin-top:0}
+.exec-decision .opts > li{font-size:14px}
+.exec-decision .q .m{font-size:13px}
+.exec-decision .opts > li:has(> .answer-choice){border:1px solid var(--control-edge);border-radius:5px;padding:8px 10px}
+.exec-decision .opts > li:has(> .answer-choice input:checked){border-color:var(--accent);
+ border-width:3px;padding:6px 8px;background:var(--selected)}
+.answer-text{display:none;margin-block:12px}
+.answers-enabled .answer-text{display:block}
+.answer-text textarea,#answer-output{display:block;width:100%;box-sizing:border-box;
+ background:var(--bg);color:var(--fg);border:1px solid var(--control-edge);padding:8px;font:inherit}
+.exec-decision .answer-text textarea{font-size:16px}
+.answer-export{border-block:1px solid var(--line);padding:12px 0;margin-block:16px}
+.round-nav{margin-block:12px}
+.answers-enabled .round-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.round-nav button:disabled{color:var(--muted);border-style:dashed;cursor:default}
+.decision-options{flex-basis:100%;min-width:0}
+.exec-decision h3,.answer-choice{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+.question-tabs b{white-space:nowrap;flex-shrink:0}
+.answer-actions{display:flex;flex-wrap:wrap;gap:12px}
+.answer-actions button,.round-nav button{min-height:44px;padding:8px 16px;background:var(--band);
+ color:var(--fg);border:1px solid var(--control-edge);font:inherit;cursor:pointer}
+.answer-actions button:hover,.round-nav button:enabled:hover{background:var(--selected)}
+.answer-actions button:focus-visible,.round-nav button:focus-visible,[data-answer]:focus-visible{
+ outline:2px solid var(--focus);outline-offset:3px}
+
+body:has(.question-opening) main{max-width:1440px;padding:20px 24px 48px;container-type:inline-size;container-name:page}
+body:has(.question-opening) .page-nav{position:static;border:0}
+body:has(.question-opening) .page-nav-inner{max-width:1440px;padding:0;display:flex;justify-content:flex-end;flex-wrap:wrap}
+body:has(.question-opening) .page-nav-title,body:has(.question-opening) .page-nav-status{display:none}
+body:has(.question-opening) .page-nav a{min-height:44px;min-width:44px;box-sizing:border-box}
+body:has(.question-opening) #top h1{font-size:28px;line-height:1.25;font-weight:650;margin:0}
+body:has(.question-opening) .page-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 16px;margin-bottom:16px}
+.question-opening,.question-opening *{box-sizing:border-box;overflow-wrap:anywhere}
+.question-opening{container-type:normal}
+.question-opening p{margin:0}
+.question-opening .decision-panels{margin:0}
+.question-opening .question-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:24px}
+.question-opening .stage-aside{min-width:0}
+.question-opening .stage-aside>*+*{margin-top:12px}
+.question-opening .exec-decision{display:block;min-width:0;border:0;padding:0}
+.question-opening .exec-decision::before{display:none}
+.question-opening .exec-decision>h2{font-size:24px;line-height:1.4;font-weight:650;margin:0 0 16px}
+.question-opening .question-meta{font-size:13px;color:var(--muted);margin-bottom:8px}
+.question-opening .question-meta span{color:var(--warn)}
+.question-opening .exec-decision>.m,.question-opening .opinion-body p{font-size:13px}
+.question-opening .question-context{font-size:14px;line-height:20px;color:var(--warn);margin:-8px 0 12px}
+.question-opening .map-assumption{font-size:14px;line-height:20px;color:var(--muted);margin:0 0 12px}
+.question-opening .flow-task+.flow-task{margin-top:8px}
+.question-opening .flow-task-name{font-size:13px;font-weight:650;line-height:20px;margin-bottom:4px}
+.question-opening .flow-pair{display:flex;align-items:stretch;flex-wrap:wrap;gap:4px 0}
+.question-opening .flow-box{flex:1 1 140px;min-width:0}
+.question-opening .flow-card{height:100%;border:1px solid var(--control-edge);border-radius:5px;padding:4px 8px;background:var(--band)}
+.question-opening .flow-card.current{background:var(--selected)}
+.question-opening .flow-card strong{display:block;font-size:16px;line-height:24px;font-weight:650}
+.question-opening .flow-card.current strong{font-size:20px}
+.question-opening .flow-card small,.question-opening .flow-card p{display:block;font-size:13px;line-height:18px;color:var(--muted)}
+.question-opening .flow-card.waiting{border-style:dashed;background:var(--bg)}
+.question-opening .flow-gap{display:flex;align-items:center;justify-content:center;flex:0 0 24px}
+.question-opening .flow-edge{display:inline-flex;align-items:center;justify-content:center;color:var(--accent);font-size:24px}
+.question-opening .flow-connection{font-size:13px}
+.question-opening .flow-dependency{display:block;border-left:1px dashed var(--control-edge);padding-left:8px;min-height:24px;font-size:13px;line-height:16px;color:var(--muted)}
+.question-opening .flow-box:has(.flow-dependency) .flow-card{height:auto}
+.question-opening .whole-map{position:relative;min-width:0}
+.question-opening .whole-map h2{font-size:16px;line-height:24px;margin:0 0 4px}
+.question-opening .map-heading{position:relative;display:block}
+.question-opening .map-toggle{display:none}
+.question-opening .map-conditions,.question-opening .map-remainder{font-size:13px;line-height:20px;color:var(--muted)}
+.question-opening .map-conditions{margin-bottom:8px}
+.question-opening .map-remainder{margin-top:8px}
+.question-opening .map-key{display:flex;flex-wrap:wrap;gap:4px 12px;list-style:none;padding:0;margin:0 0 8px;font-size:13px;line-height:20px}
+.question-opening .map-key li{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.question-opening .key-symbol{display:inline-block;width:16px;height:16px;flex:none}
+.question-opening .key-symbol.ready,.question-opening .step-cell[data-state="ready"]{background:var(--accent);border:1px solid var(--accent)}
+.question-opening .key-symbol.this,.question-opening .step-cell[data-state="this"]{background:var(--bg);border:3px solid var(--accent)}
+.question-opening .key-symbol.other,.question-opening .step-cell[data-state="other"]{border:1px dashed var(--control-edge);background:repeating-linear-gradient(135deg,var(--bg) 0 4px,var(--control-edge) 4px 5px,var(--bg) 5px 8px)}
+.question-opening .task-bars{display:grid;gap:4px}
+.question-opening .task-row{display:grid;grid-template-columns:128px 56px minmax(0,1fr);gap:4px 8px;align-items:center;min-width:0}
+.question-opening .name-136>.task-row{grid-template-columns:136px 56px minmax(0,1fr)}
+.question-opening .name-144>.task-row{grid-template-columns:144px 56px minmax(0,1fr)}
+.question-opening .name-152>.task-row{grid-template-columns:152px 56px minmax(0,1fr)}
+.question-opening .name-160>.task-row{grid-template-columns:160px 56px minmax(0,1fr)}
+.question-opening .name-168>.task-row{grid-template-columns:168px 56px minmax(0,1fr)}
+.question-opening .name-176>.task-row{grid-template-columns:176px 56px minmax(0,1fr)}
+.question-opening .name-184>.task-row{grid-template-columns:184px 56px minmax(0,1fr)}
+.question-opening .name-192>.task-row{grid-template-columns:192px 56px minmax(0,1fr)}
+.question-opening .name-200>.task-row{grid-template-columns:200px 56px minmax(0,1fr)}
+.question-opening .task-label,.question-opening .task-summary{font-size:13px;line-height:18px}
+.question-opening .task-label{display:flex;align-items:baseline;gap:0 8px}
+.question-opening .task-name{min-width:0;word-break:keep-all}
+.question-opening .is-current>.task-label{font-weight:650;color:var(--accent)}
+.question-opening .current-tag{display:block;white-space:nowrap;flex:none;font-size:13px;color:var(--muted)}
+.question-opening .task-bar{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+.question-opening .step-cell{display:block;flex:0 0 16px;width:16px;min-width:16px;max-width:16px;height:16px}
+.question-opening .current-steps{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 12px;list-style:none;margin:0;padding:0 0 4px;font-size:13px;line-height:18px}
+.question-opening .map-details{margin-top:8px}
+.question-opening .waiting-steps{margin-top:8px}
+.question-opening .waiting-steps[open]>summary{margin-bottom:8px}
+.question-opening .current-step-details{margin-top:4px}
+.question-opening .current-step-details[open]>.current-steps{padding:8px 0}
+.question-opening .other-tasks[open]>.task-bars{padding-top:8px}
+.question-opening summary{min-height:44px;padding:12px;border:1px solid var(--control-edge);border-radius:5px;font-size:14px;line-height:20px}
+.question-opening summary:hover{background:var(--selected)}
+.question-opening .detail-body{padding:16px 4px;font-size:14px}
+.question-opening .detail-body h3{font-size:18px;line-height:24px;margin:16px 0 8px}
+.question-opening .detail-body p+p{margin-top:8px}
+.question-opening .map-details ul{list-style:none;padding:0}
+.question-opening .map-details li{font-size:13px;line-height:20px;margin-top:4px}
+.question-opening .map-details h3{font-size:16px}
+.question-opening .choices{border:0;padding:0;margin:0;min-width:0}
+.question-opening .opts{list-style:none;padding:0;margin:0}
+.question-opening .choice-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.question-opening .exec-decision .opts>li:has(>.answer-choice){padding:0;position:relative;margin:0;min-height:48px}
+.question-opening .exec-decision .opts>li:has(>.answer-choice input:checked){padding:0}
+.question-opening .exec-decision .answer-choice{display:grid;grid-template-columns:20px minmax(0,1fr);gap:0 8px;padding:12px;min-height:46px;position:relative;line-height:24px}
+.question-opening .exec-decision li:has(input:checked)>.answer-choice{padding:10px;min-height:44px}
+.question-opening .answer-choice>input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.question-opening .answer-choice::before{content:"";grid-column:1;grid-row:1;align-self:center;width:20px;height:20px;border:1px solid var(--control-edge);border-radius:50%;background:var(--bg)}
+.question-opening .answer-choice:has(input:checked)::before{background:var(--accent);box-shadow:inset 0 0 0 4px var(--bg)}
+.question-opening .choice-head{grid-column:2;grid-row:1;display:flex;flex-wrap:wrap;gap:8px;font-size:14px;font-weight:400;line-height:20px}
+.question-opening .answer-choice>strong{grid-column:2;font-size:16px;font-weight:650;line-height:24px;margin:4px 0 8px}
+.question-opening .chosen{visibility:hidden;font-size:13px;color:var(--accent);font-weight:650}
+.question-opening .answer-choice:has(input:checked) .chosen{visibility:visible}
+.question-opening .answer-choice:focus-within,.question-opening .opinion-toggle:focus-within{outline:2px solid var(--focus);outline-offset:3px}
+.question-opening .effect-row{grid-column:2;display:grid;grid-template-columns:112px minmax(0,1fr);gap:8px;font-size:14px;font-weight:400;line-height:20px}
+.question-opening .effect-row+.effect-row{margin-top:4px}
+.question-opening .effect-row b{font-size:13px;font-weight:400;color:var(--muted)}
+.question-opening .effect-specific{margin-top:8px;padding-top:4px;border-top:1px solid var(--guide)}
+.question-opening .option-outcome{grid-column:2;font-size:14px;font-weight:400;line-height:20px}
+.question-opening .option-outcome dl{display:block;margin:4px 0 0}
+.question-opening .option-outcome dl>div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:8px;margin-top:4px}
+.question-opening .option-outcome dt{font-size:13px;color:var(--muted)}
+.question-opening .option-outcome dd{margin:0}
+.question-opening .none-options{margin-top:12px}
+.question-opening .shared-impact{font-size:13px;line-height:20px;color:var(--muted);margin-top:8px}
+.question-opening .none-options .answer-choice{display:flex;align-items:center;font-size:14px;font-weight:400}
+.question-opening .opinion{margin-top:12px}
+.question-opening .opinion-toggle{display:flex;gap:8px;align-items:center;position:relative;border:1px solid var(--control-edge);border-radius:5px;padding:12px;min-height:48px;font-size:14px}
+.question-opening .opinion-toggle input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.question-opening .opinion-toggle::before{content:"▸";color:var(--accent)}
+.question-opening .opinion-body{display:none;margin-top:8px;font-size:14px}
+.question-opening .opinion:has(input:checked) .opinion-body,.question-opening article:has(.none-options input:checked) .opinion-body{display:block}
+.question-opening article:has(.none-options input:checked) .opinion-toggle{display:none}
+.question-opening .none-guide{display:none}
+.question-opening article:has(.none-options input:checked) .none-guide{display:block}
+.question-opening .opinion textarea{min-height:112px;resize:vertical;font-size:16px;border-radius:5px}
+.question-opening .supporting{margin-top:16px}
+.question-opening .supporting a{display:inline-flex;align-items:center;min-height:44px}
+.question-opening .round-controls{min-width:0}
+.question-opening .round-nav{margin:16px 0;gap:8px}
+.question-opening .round-nav button,.question-opening .answer-actions button{border-radius:5px;max-width:100%;white-space:normal}
+.question-opening #round-next,.question-opening #round-export{background:var(--selected);color:var(--accent);font-weight:650}
+.question-opening .question-tabs{display:flex;justify-content:flex-start;gap:8px}
+.question-opening .question-tabs label{max-width:none;min-height:44px;min-width:44px;justify-content:center;border:1px solid var(--control-edge);border-radius:5px}
+.question-opening .answer-export{font-size:13px;padding:12px 0;margin:12px 0}
+.question-opening .answer-export p{margin:8px 0}
+.question-opening .answer-export h2{font-size:18px;margin:16px 0 8px}
+.question-opening .answer-actions{gap:8px;margin:12px 0;font-size:14px}
+.question-opening .opening-archive{grid-column:1/-1;margin-top:20px}
+.question-opening .opening-archive .brief-risk,.question-opening .opening-archive .warning-text{display:inline}
+.answers-enabled .question-opening{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.answers-enabled .question-opening>.decision-panels{display:contents}
+.answers-enabled .question-opening .question-layout{display:none}
+@container page (min-width:960px){
+ .answers-enabled .question-opening{grid-template-columns:minmax(0,480px) minmax(0,1fr);column-gap:28px;align-items:start}
+ .question-opening .question-layout{grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:28px}
+ .question-opening .stage-aside{grid-column:1;grid-row:1 / span 2;border-right:1px solid var(--guide);padding-right:16px}
+ .question-opening .exec-decision{grid-column:2;grid-row:1}
+ .question-opening .round-controls{grid-column:2;grid-row:2}
+ .question-opening .task-row{grid-template-columns:128px 56px minmax(0,1fr)}
+}
+@container page (min-width:1160px){
+ .answers-enabled .question-opening,.question-opening .question-layout{grid-template-columns:minmax(0,520px) minmax(0,1fr)}
+}
+.question-opening .task-row.is-stacked{grid-template-columns:minmax(196px,2fr) minmax(0,3fr)}
+.question-opening .is-stacked>.task-label{grid-column:1/-1}
+@container page (max-width:519px){
+ .question-opening .task-bars:not(.name-128)>.task-row{grid-template-columns:minmax(196px,2fr) minmax(0,3fr)}
+ .question-opening .task-bars:not(.name-128)>.task-row>.task-label{grid-column:1/-1}
+}
+@container page (max-width:959px){
+ .question-opening .map-heading{display:flex;gap:8px;align-items:center;min-height:48px;padding:8px;border:1px solid var(--control-edge);border-radius:5px;cursor:pointer}
+ .question-opening .map-heading::before{content:"▸";color:var(--accent)}
+ .question-opening .map-toggle{display:block;position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+ .question-opening .map-heading:focus-within{outline:2px solid var(--focus);outline-offset:3px}
+ .question-opening .map-content{display:none;padding-top:8px}
+ .question-opening .whole-map:has(.map-toggle:checked) .map-content{display:block}
+ .question-opening .flow-card.current strong{font-size:18px}
+ .question-opening .stage-aside{margin-bottom:12px}
+}
+@media(max-width:600px){
+ body:has(.question-opening) main{padding:16px 12px 32px}
+ body:has(.question-opening) #top h1{font-size:24px}
+ .question-opening .exec-decision>h2{font-size:22px}
+ .question-opening .answer-choice>strong,.question-opening .effect-row,.question-opening .option-outcome{grid-column:1/-1}
+ .question-opening .effect-row,.question-opening .option-outcome dl>div{display:block}
+ .question-opening .effect-row b,.question-opening .effect-row .value{display:block}
+ .question-opening .flow-box{flex-basis:110px}
+}
+@media print{
+ .answers-enabled .question-opening{display:block}
+ .answers-enabled .question-opening .question-layout{display:block!important;break-before:auto;margin-bottom:24px}
+ .question-opening .stage-aside{border:0;padding:0}
+ .question-opening .map-content,.question-opening .opinion-body{display:block}
+ .question-opening .round-nav,.question-opening .question-tabs,.question-opening .map-toggle{display:none!important}
+ .question-opening .flow-card,.question-opening .task-row,.question-opening .opts>li{break-inside:avoid}
+}
+.answers-enabled .question-opening:has(#select-q1:checked) #layout-q1{display:contents}.question-opening:has(#select-q1:checked) label[for="select-q1"]{color:var(--accent);font-weight:650;background:var(--selected)}#select-q1:focus-visible ~ .round-controls label[for="select-q1"]{outline:2px solid var(--focus);outline-offset:3px}</style></head><body>
+<main>
+<div class="brief-sheet"><header id="top"><div class="page-head"><h1>반려동물 예방접종 알림</h1><nav class="page-nav" aria-label="이 페이지"><div class="page-nav-inner"><span class="page-nav-title" title="반려동물 예방접종 알림">반려동물 예방접종 알림</span><span class="page-nav-status">착수 4/6</span><a href="#top">요약</a><a href="#brief-decisions">결정</a><a href="#overview">도식</a><a href="#scope">착수</a></div></nav></div><div class="exec question-opening" role="region" aria-labelledby="brief-title"><h2 id="brief-title" class="visually-hidden">지금 정할 것</h2><input type="radio" class="visually-hidden" name="brief-decision" id="select-q1" aria-controls="brief-q1" aria-label="질문 1. 알림 문자를 지운 보호자는 다음 접종일을 어디서 확인합니까?" checked><div class="decision-panels" id="brief-decisions"><div class="question-layout" id="layout-q1"><aside class="stage-aside" data-region="diagram"><section class="focus-map" aria-label="이 질문의 단계와 실제 연결"><div class="flow-task"><p class="flow-task-name">알림을 받고 다음 접종일 확인</p><div class="flow-pair"><div class="flow-box"><div class="flow-card current" data-step="STEP-5"><small>이 질문이 걸린 단계</small><strong>다음 접종일 확인</strong></div></div></div></div><div class="flow-task"><div class="flow-pair"><div class="flow-box"><div class="flow-card direct" data-step="STEP-7"><small>이 답으로 함께 풀리는 단계</small><strong>접종 예약함</strong></div></div></div></div></section><section class="whole-map" data-region="progress-map" aria-labelledby="map-title-1"><h2 id="map-title-1"><label class="map-heading"><input class="map-toggle" type="checkbox" aria-controls="map-content-1"><span>전체 6단계 가운데 4단계를 지금 만들 수 있습니다</span></label></h2><p class="map-conditions">4단계 모두 제안된 기본값으로 시작합니다. 구현 뒤 다시 확인합니다. 서비스 밖 1단계는 세지 않았습니다.</p><div class="map-content" id="map-content-1"><ul class="map-key" aria-label="단계 상태 범례"><li><span class="key-symbol ready" aria-hidden="true"></span>지금 만들 수 있음</li><li><span class="key-symbol this" aria-hidden="true"></span>이 질문에 막힘</li><li><span class="key-symbol other" aria-hidden="true"></span>다른 답을 기다림</li></ul><div class="task-bars name-128"><div class="task-row is-current is-stacked" data-task="unassigned"><p class="task-label"><span class="task-name">다음 접종일 정하기, 알림 문자 보내기, 접종 예약함</span><span class="current-tag">지금 질문</span></p><div class="task-bar" role="group" aria-label="다음 접종일 정하기, 알림 문자 보내기, 접종 예약함의 단계 상태"><span class="step-cell" data-step="STEP-2" data-state="ready" role="img" title="다음 접종일 정하기: 지금 만들 수 있음" aria-label="다음 접종일 정하기: 지금 만들 수 있음"></span><span class="step-cell" data-step="STEP-4" data-state="ready" role="img" title="알림 문자 보내기: 지금 만들 수 있음" aria-label="알림 문자 보내기: 지금 만들 수 있음"></span><span class="step-cell" data-step="STEP-7" data-state="this" role="img" title="접종 예약함: 이 질문에 막힘" aria-label="접종 예약함: 이 질문에 막힘"></span></div><p class="task-summary">3단계 중 2단계 만들 수 있음</p><ul class="current-steps"><li>다음 접종일 정하기: 지금 만들 수 있음</li><li>알림 문자 보내기: 지금 만들 수 있음</li><li>접종 예약함: 이 질문에 막힘</li></ul></div><div class="task-row" data-task="TASK-1"><p class="task-label"><span class="task-name">접종 기록 올리기</span></p><div class="task-bar" role="group" aria-label="접종 기록 올리기의 단계 상태"><span class="step-cell" data-step="STEP-1" data-state="ready" role="img" title="접종 기록 올리기: 지금 만들 수 있음" aria-label="접종 기록 올리기: 지금 만들 수 있음"></span><span class="step-cell" data-step="STEP-3" data-state="ready" role="img" title="기록 저장됨: 지금 만들 수 있음" aria-label="기록 저장됨: 지금 만들 수 있음"></span></div><p class="task-summary">2단계 모두 만들 수 있음</p></div><div class="task-row is-current is-stacked" data-task="TASK-2"><p class="task-label"><span class="task-name">알림을 받고 다음 접종일 확인</span><span class="current-tag">지금 질문</span></p><div class="task-bar" role="group" aria-label="알림을 받고 다음 접종일 확인의 단계 상태"><span class="step-cell" data-step="STEP-5" data-state="this" role="img" title="다음 접종일 확인: 이 질문에 막힘" aria-label="다음 접종일 확인: 이 질문에 막힘"></span></div><p class="task-summary">1단계 모두 이 질문에 막힘</p><ul class="current-steps"><li>다음 접종일 확인: 이 질문에 막힘</li></ul></div></div><details class="map-details"><summary>단계 이름과 막힌 이유, 실제 연결</summary><div class="detail-body"><p>막대의 칸은 단계 수를 나타냅니다. 칸의 나열은 실행 순서가 아닙니다.</p><section><h3>다음 접종일 정하기, 알림 문자 보내기, 접종 예약함</h3><ul><li>다음 접종일 정하기: 지금 만들 수 있음<br>제안된 기본값으로 만듭니다.</li><li>알림 문자 보내기: 지금 만들 수 있음<br>제안된 기본값으로 만듭니다.</li><li>접종 예약함: 이 질문에 막힘<br>질문 5 (그 단계를 기다림)</li></ul></section><section><h3>접종 기록 올리기</h3><ul><li>접종 기록 올리기: 지금 만들 수 있음<br>제안된 기본값으로 만듭니다.</li><li>기록 저장됨: 지금 만들 수 있음<br>제안된 기본값으로 만듭니다.</li></ul></section><section><h3>알림을 받고 다음 접종일 확인</h3><ul><li>다음 접종일 확인: 이 질문에 막힘<br>이 질문 (선택 필요, 착수를 막음); 제안 7 (확인 필요)</li></ul></section><p>서비스 밖, 만들지 않는 단계: 병원에 전화해 예약</p><h3>계약에 있는 단계 사이의 연결</h3><ul class="edge-list"><li>접종 기록 올리기 → 다음 접종일 정하기</li><li>다음 접종일 정하기 → 기록 저장됨</li><li>알림 문자 보내기 → 다음 접종일 확인</li><li>다음 접종일 확인 → 병원에 전화해 예약</li><li>병원에 전화해 예약 → 접종 예약함</li></ul></div></details></div></section></aside><article class="exec-decision" id="brief-q1" data-region="question" aria-labelledby="question-title"><p class="question-meta">이번에 답할 1개 중 1번째 <span>답해야 만들기 시작할 수 있는 질문</span></p><h2 tabindex="-1" id="question-title">알림 문자를 지운 보호자는 다음 접종일을 어디서 확인합니까?</h2><p class="map-assumption">이 질문에 답하면 지금 만들 수 있는 단계가 4개에서 6개로 늘어납니다(다음 접종일 확인, 접종 예약함). 1안과 2안 가운데 무엇을 고르는지는 이 수에 반영되어 있지 않습니다.</p><fieldset class="choices"><legend class="visually-hidden">선택지</legend><ul class="opts choice-grid option-effects"><li><label class="answer-choice"><input type="radio" id="answer-1" data-answer="choice" data-item="1" name="answer-1" value="1"> <span class="choice-head">1안 (추천)<span class="chosen">고른 안</span></span><strong>병원에 전화해 묻는다</strong><span class="effect-row"><b>사용자가 겪는 일</b><span class="value">보호자는 문자를 지우면 병원에 전화해야 날짜를 안다.</span></span><span class="effect-row effect-specific"><b>추천 근거</b><span class="value">새 화면 없이 지금 하는 방식(전화)과 같아서 먼저 권한다.</span></span></label></li><li><label class="answer-choice"><input type="radio" id="answer-2" data-answer="choice" data-item="1" name="answer-1" value="2"> <span class="choice-head">2안<span class="chosen">고른 안</span></span><strong>휴대폰 번호로 다음 접종일을 찾는 화면을 둔다</strong><span class="effect-row"><b>사용자가 겪는 일</b><span class="value">보호자는 번호를 넣는 화면에서 날짜를 다시 본다.</span></span></label></li></ul><p class="shared-impact"><b>착수 영향</b> 둘째 안은 번호로 찾는 화면과 보호자가 들어오는 길을 새로 만든다.</p><ul class="opts none-options"><li><label class="answer-choice"><input type="radio" id="answer-none" data-answer="choice" data-item="1" name="answer-1" value="맞는 안 없음"> <span>맞는 안 없음</span><span class="chosen">고른 안</span></label></li></ul></fieldset><noscript><p>“맞는 안 없음”이라고 적고 의견을 씁니다. 이 답은 결정이 아니며, 항목은 기획이 필요한 질문으로 바뀝니다.</p><p>고른 안과 함께, 또는 고르지 않고 무엇이든 적습니다. 의견은 선택지 가운데 하나로 기록되지 않습니다.</p></noscript><div class="opinion js-only" data-region="opinion"><label class="opinion-toggle"><input type="checkbox" aria-controls="opinion-body-1"><span>의견 쓰기</span></label><div id="opinion-body-1" class="opinion-body"><p class="none-guide">“맞는 안 없음”이라고 적고 의견을 씁니다. 이 답은 결정이 아니며, 항목은 기획이 필요한 질문으로 바뀝니다.</p><label class="answer-text" for="comment-1">남길 내용<textarea id="comment-1" name="comment-1" data-answer="comment" data-item="1" rows="3" aria-describedby="comment-guide-1"></textarea></label><p id="comment-guide-1">고른 안과 함께, 또는 고르지 않고 무엇이든 적습니다. 의견은 선택지 가운데 하나로 기록되지 않습니다.</p></div></div><details class="supporting"><summary>선택 근거와 답안 양식</summary><div class="detail-body"><p class="question-origin">질문 1 / 답안 항목 1</p><p>자리: “다음 접종일 확인” 단계</p><h3>질문을 먼저 묻는 까닭</h3><p>먼저 묻는 까닭: 틀렸을 때의 영향 큼, 기대는 결정 중간, 구현 뒤 변경 난도 큼.</p><section class="evidence-option"><h3>1안 근거</h3><p>병원에 전화해 묻는다</p><p>새 화면 없이 지금 하는 방식(전화)과 같아서 먼저 권한다.</p></section><section class="evidence-option"><h3>2안 근거</h3><p>휴대폰 번호로 다음 접종일을 찾는 화면을 둔다</p></section><h3>착수 영향</h3><p>둘째 안은 번호로 찾는 화면과 보호자가 들어오는 길을 새로 만든다.</p><p><a href="#round-form">답안 양식</a> <a href="#q1">전체 질문과 결정 보기</a></p></div></details></article></div></div><div class="round-controls"><div class="round-nav js-only"><button type="button" id="round-prev">이전</button><span id="round-position" role="status">1/1</span><button type="button" id="round-next">다음</button><button type="button" id="round-export" hidden>답 내보내기</button></div><div id="answer-export" class="answer-export export js-only"><div class="progress" data-region="progress"><p id="answer-count" role="status" tabindex="-1"></p><div class="question-tabs" role="group" aria-label="답한 수와 질문 이동"><label for="select-q1" title="알림 문자를 지운 보호자는 다음 접종일을 어디서 확인합니까?"><span>1</span><span class="visually-hidden">: 알림 문자를 지운 보호자는 다음 접종일을 어디서 확인합니까?</span></label></div></div><h2>답 내보내기</h2><div class="answer-actions"><button type="button" id="answer-copy">복사</button><button type="button" id="answer-save">answers-round-1.txt 내려받기</button></div><p id="answer-storage" role="status"></p><p id="answer-feedback" role="status"></p><details><summary>내보낼 답안</summary><textarea id="answer-output" aria-label="내보낼 답안" readonly rows="8"></textarea></details></div></div><details class="opening-archive"><summary>서비스 요약과 흐름 표시</summary><div class="exec-intro"><h2 id="archive-brief-title" class="visually-hidden">한눈에 보기</h2><p class="exec-summary">병원이 올린 접종 기록으로 다음 접종일을 정하고 보호자에게 알림 문자를 보내는 서비스.</p><p class="exec-users"><b>사용자</b> <a href="#role-UT-1">보호자</a>, <a href="#role-UT-2">병원 직원</a></p><div class="brief-jumps"><a class="brief-ready" href="#scope">착수 가능 <strong>4/6</strong> 단계</a><details class="brief-tasks"><summary>과업별 바로가기</summary><ul><li><a href="#TASK-1">접종 기록 올리기</a></li><li><a href="#TASK-2">알림을 받고 다음 접종일 확인</a></li></ul></details></div></div><div class="exec-flow"><input type="radio" class="visually-hidden" name="brief-mode" id="mode-flow" aria-controls="view-flow" aria-label="흐름 요약" checked><input type="radio" class="visually-hidden" name="brief-mode" id="mode-screens" aria-controls="view-screens" aria-label="화면 모형"><input type="radio" class="visually-hidden" name="brief-mode" id="mode-scenes" aria-controls="view-scenes" aria-label="사용 장면"><div class="flow-head"><h2><a href="#fig-flow">서비스 흐름</a></h2><div class="mode-tabs" role="group" aria-label="흐름 표시 방식"><label for="mode-flow">흐름 요약</label><label for="mode-screens">화면 모형</label><label for="mode-scenes">사용 장면</label></div></div><div id="view-flow" class="view-panel"><ol class="flow-strip" style="--stages:4"><li class="flow-step"><span class="flow-role">병원 직원</span><strong>접종 기록 올리기</strong><div class="flow-point"></div></li><li class="flow-step"><span class="flow-role">서비스</span><strong>다음 접종일 정하기</strong><div class="flow-point"></div></li><li class="flow-step"><span class="flow-role">병원 직원</span><strong>기록 저장됨</strong><div class="flow-point"></div></li><li class="flow-step"><span class="flow-role">보호자</span><strong>다음 접종일 확인</strong><div class="flow-point"><label class="flow-pin" for="select-q1" title="알림 문자를 지운 보호자는 다음 접종일을 어디서 확인합니까?"><span class="visually-hidden">질문 1 </span>Q1</label></div></li></ol></div><div id="view-screens" class="view-panel"><div class="exec-visuals"><article class="exec-model"><div class="exec-panel-title"><h3>병원 직원 / 접종 기록 입력</h3></div><ul class="exec-blocks"><li class="exec-block input"><span>이름, 접종 종류, 접종일, 휴대폰 번호</span><span class="exec-slot" aria-hidden="true"></span></li><li class="exec-block action"><span>저장</span></li><li class="exec-block notice"><span>빈 칸, 중복, 저장 실패 안내<small class="exec-status">제안, 확인 필요</small></span><span class="exec-slot" aria-hidden="true"></span></li></ul></article><article class="exec-model"><div class="exec-panel-title"><h3>보호자 / 다음 접종일</h3><label class="exec-pin" for="select-q1"><span class="visually-hidden">질문 1 </span>Q1</label></div><ul class="exec-blocks"><li class="exec-block status"><span>반려동물 이름과 다음 접종일</span><span class="exec-slot" aria-hidden="true"></span></li><li class="exec-block notice"><span>열지 못할 때 병원 전화번호<small class="exec-status">제안, 확인 필요</small></span><span class="exec-slot" aria-hidden="true"></span></li></ul></article></div></div><div id="view-scenes" class="view-panel"><div class="exec-visuals"><article class="exec-scene"><div class="exec-art"><svg viewBox="0 0 154 84" aria-hidden="true"><g class="exec-ground"><path d="M8 78H146"/><path d="M18 46V19h26v27zM31 19v27M18 32h26"/></g><circle cx="73" cy="32" r="14"/><path d="M48 78v-9a25 25 0 0 1 50 0v9z"/><rect class="exec-prop" x="90" y="48" width="15" height="23" rx="2"/></svg><div class="exec-scene-pins"></div></div><h3>병원 직원</h3><p>접종 기록 올리기 / 서비스: 다음 접종일 정하기</p><small class="exec-status">제안, 확인 필요</small></article><article class="exec-scene"><div class="exec-art"><svg viewBox="0 0 154 84" aria-hidden="true"><g class="exec-ground"><path d="M8 78H146"/><path d="M18 46V19h26v27zM31 19v27M18 32h26"/></g><circle cx="73" cy="32" r="14"/><path d="M48 78v-9a25 25 0 0 1 50 0v9z"/><rect class="exec-prop" x="90" y="48" width="15" height="23" rx="2"/></svg><div class="exec-scene-pins"></div></div><h3>병원 직원</h3><p>기록 저장됨</p></article><article class="exec-scene"><div class="exec-art"><svg viewBox="0 0 154 84" aria-hidden="true"><g class="exec-ground"><path d="M8 78H146"/><path d="M98 78V16h32v62M111 78V29h12v49"/><path d="M14 78h26m-22-7h17m-13-7h8"/></g><circle cx="73" cy="32" r="14"/><path d="M48 78v-9a25 25 0 0 1 50 0v9z"/></svg><div class="exec-scene-pins"><label class="exec-pin" for="select-q1"><span class="visually-hidden">질문 1 </span>Q1</label></div></div><h3>보호자</h3><p>서비스: 알림 문자 보내기 / 다음 접종일 확인 / 병원에 전화해 예약 / 접종 예약함</p><small class="exec-status">제안, 확인 필요</small></article></div></div></div></details></div></header><div class="brief-drawers">
+<details class="brief-drawer"><summary>전체 질문과 결정</summary>
+<section id="questions"><h2>정할 일과 확인할 것</h2>
+<p class="sum">질문 2건(기획 필요 1건, 선택 필요 1건), 확인할 가설 1건, 확인할 제안 7건이 있습니다. 답이 없으면 착수 범위가 막히는 질문: <a href="#q1">질문 1</a>.</p>
+<p><a href="#brief-decisions">지금 정할 것</a></p>
+<ol class="ql" aria-label="한 줄 목록">
+<li><a href="#q1"><span class="tag tago">1 선택 필요</span><span class="qt"><b class="first">먼저 정할 일</b>알림 문자를 지운 보호자는 다음 접종일을 어디서 확인합니까?</span><span class="qw">자리: “다음 접종일 확인” 단계</span></a></li>
+<li><a href="#q2"><span class="tag tagf">2 기획 필요</span><span class="qt">다음 접종일 며칠 전에 알림을 보냅니까?</span><span class="qw">자리: “알림 문자 보내기” 단계</span></a></li>
+<li><a href="#h1"><span class="tag tagd">가설 1, 확인 필요</span><span class="qt">보호자는 대개 알림을 받은 주에 병원을 예약한다.</span><span class="qw">자리: 그림 4에 표시</span></a></li>
+</ol>
+<div class="proposal-groups"><h3>제안 묶음</h3><p class="agg sc-key">원문에 없는 항목의 기본값입니다. 바꿀 제안의 번호와 수정할 내용을 알려 주세요.</p><details class="proposal-group"><summary><b>화면과 안내 (3건)</b><span>동의한 번호만 올림 / 입력 결과 안내 외 1건</span></summary><ul><li><a class="tag tagd" href="#p2">제안 2</a> <b>동의한 번호만 올림</b><p>병원 직원은 보호자가 알림에 동의했을 때만 휴대폰 번호를 넣는다. 동의하지 않으면 번호 칸을 비우고, 그 반려동물에게는 알림을 보내지 않는다.</p><p>제안 근거: 원문은 동의한 번호로만 보낸다고 하지만 동의를 어떻게 받는지 말하지 않는다. 동의 상태를 따로 저장하지 않도록 번호 칸 하나로 처리한다.</p><p>바뀌면 다시 구현할 범위: 입력 화면의 번호 칸 안내와 알림 대상 고르기</p></li><li><a class="tag tagd" href="#p6">제안 6</a> <b>입력 결과 안내</b><p>빈 칸이 있으면 저장하지 않고 그 칸을 알린다. 같은 반려동물의 같은 날, 같은 종류 기록이 이미 있으면 저장하지 않고 알린다. 저장에 실패하면 넣은 값을 둔 채 다시 저장하게 한다. 저장하면 화면에 저장했다는 말과 다음 접종일을 보여 준다.</p><p>제안 근거: 원문에 입력 오류, 중복, 저장 실패, 저장 뒤 안내가 없다. 흔한 입력 화면 방식을 제안한다.</p><p>바뀌면 다시 구현할 범위: 입력 화면의 오류 안내와 저장 결과 안내</p></li><li><a class="tag tagd" href="#p7">제안 7</a> <b>화면을 열지 못할 때</b><p>다음 접종일 화면을 불러오지 못하면 다시 열어 보라는 말과 병원 전화번호를 보여 준다.</p><p>제안 근거: 원문에 링크 화면이 열리지 않을 때가 없다. 예약이 전화로 이루어지므로 병원 번호를 안내한다.</p><p>바뀌면 다시 구현할 범위: 다음 접종일 화면의 실패 안내</p></li></ul></details><details class="proposal-group"><summary><b>표시 규칙 (1건)</b><span>기본 표시 규칙</span></summary><ul><li><a class="tag tagd" href="#p1">제안 1</a> <b>기본 표시 규칙</b><p>디자인 스튜디오가 정하기 전까지 기본 표시 규칙(글자 크기, 색)을 쓴다.</p><p>제안 근거: 원문에 디자인 자산이 없어 기본 규칙을 제안한다.</p><p>바뀌면 다시 구현할 범위: 두 화면의 글자 크기와 색</p></li></ul></details><details class="proposal-group"><summary><b>저장 구조 (1건)</b><span>간격 표</span></summary><ul><li><a class="tag tagd" href="#p3">제안 3</a> <b>간격 표</b><p>접종 종류별 간격 표는 구현 때 병원이 준 표로 넣고, 서비스 화면에서는 고치지 않는다.</p><p>제안 근거: 원문은 간격으로 정한다고만 하고 간격을 누가 넣는지 말하지 않는다. 화면을 늘리지 않는 쪽을 제안한다.</p><p>바뀌면 다시 구현할 범위: 다음 접종일 계산에 쓰는 표</p></li></ul></details><details class="proposal-group"><summary><b>서비스 처리 (2건)</b><span>알림 시점 / 기록 보관</span></summary><ul><li><a class="tag tagd" href="#p4">제안 4</a> <b>알림 시점</b><p>알림 문자는 다음 접종일 일주일 전에 한 번 보낸다.</p><p>제안 근거: 원문은 다가오면 보낸다고만 한다. 예약 전화를 할 여유가 있도록 일주일 전을 제안한다.</p><p>바뀌면 다시 구현할 범위: 알림을 보내는 날을 고르는 규칙</p></li><li><a class="tag tagd" href="#p5">제안 5</a> <b>기록 보관</b><p>접종 기록은 병원 직원이 지울 때까지 보관한다.</p><p>제안 근거: 원문에 보관 기간이 없다. 종이 수첩을 대신하므로 병원이 지울 때까지 두는 쪽을 제안한다.</p><p>바뀌면 다시 구현할 범위: 접종 기록 저장소의 삭제 규칙</p></li></ul></details></div>
+<details class="cards"><summary>카드마다 자세히 (10건)</summary><div class="qs">
+<h3 class="sub">질문</h3>
+<div class="q" id="q1"><h3>1. 알림 문자를 지운 보호자는 다음 접종일을 어디서 확인합니까?</h3>
+<p><span class="tag tago">선택 필요</span> 먼저 정할 일. 자리: “다음 접종일 확인” 단계</p>
+<p><b>선택지와 사용자가 겪는 차이</b></p><ul class="opts">
+<li><b>선택지 1</b>: 병원에 전화해 묻는다<br>보호자는 문자를 지우면 병원에 전화해야 날짜를 안다.</li>
+<li><b>선택지 2</b>: 휴대폰 번호로 다음 접종일을 찾는 화면을 둔다<br>보호자는 번호를 넣는 화면에서 날짜를 다시 본다.</li>
+</ul>
+<details class="more"><summary>자세히</summary><p class="m">둘째 안은 번호로 찾는 화면과 보호자가 들어오는 길을 새로 만든다.</p></details>
+<p><a href="#fig-flow">흐름으로 돌아가기</a></p></div>
+<div class="q" id="q2"><h3>2. 다음 접종일 며칠 전에 알림을 보냅니까?</h3>
+<p><span class="tag tagf">기획 필요</span> 자리: “알림 문자 보내기” 단계</p>
+<details class="more"><summary>자세히</summary><p class="m">이미 있는 알림의 보내는 날 값만 바뀐다. 화면과 저장 구조는 그대로다.</p><p><b>빠진 것</b>: 원문은 다음 접종일이 다가오면 보낸다고만 합니다. 알림을 보내는 날이 정해지지 않았습니다. 지금은 일주일 전에 한 번 보내는 제안을 기본값으로 씁니다.</p></details>
+<p><a href="#fig-flow">흐름으로 돌아가기</a></p></div>
+<h3 class="sub">확인할 가설</h3>
+<div class="q" id="h1"><h3>가설 1. 보호자는 대개 알림을 받은 주에 병원을 예약한다.</h3>
+<p><span class="tag tagd">확인 필요</span></p>
+<details class="more"><summary>자세히</summary><p><b>확인되지 않은 까닭</b>: PRD 참고의 '대개'가 붙은 문장으로, 확인된 규칙이 아니다.</p></details>
+<p><a href="#fig-intent">그림 4로 돌아가기</a></p></div>
+<h3 class="sub">확인할 제안</h3>
+<div class="q" id="p1"><h3>제안 1. 기본 표시 규칙</h3>
+<p><span class="tag tagd">확인 필요</span> 만들기 전에 그대로 둘지 고칠지 정해 주십시오.</p>
+<p><b>제안 내용</b>: 디자인 스튜디오가 정하기 전까지 기본 표시 규칙(글자 크기, 색)을 쓴다.</p>
+<details class="more"><summary>자세히</summary><p><b>제안인 까닭</b>: 원문에 디자인 자산이 없어 기본 규칙을 제안한다.</p><p><b>바뀌면 다시 구현할 범위</b>: 두 화면의 글자 크기와 색</p><p class="m">원문에 이 내용이 없습니다.</p></details>
+<p><a href="#fig-flow">흐름으로 돌아가기</a></p></div>
+<div class="q" id="p2"><h3>제안 2. 동의한 번호만 올림</h3>
+<p><span class="tag tagd">확인 필요</span> 만들기 전에 그대로 둘지 고칠지 정해 주십시오.</p>
+<p><b>제안 내용</b>: 병원 직원은 보호자가 알림에 동의했을 때만 휴대폰 번호를 넣는다. 동의하지 않으면 번호 칸을 비우고, 그 반려동물에게는 알림을 보내지 않는다.</p>
+<details class="more"><summary>자세히</summary><p><b>제안인 까닭</b>: 원문은 동의한 번호로만 보낸다고 하지만 동의를 어떻게 받는지 말하지 않는다. 동의 상태를 따로 저장하지 않도록 번호 칸 하나로 처리한다.</p><p><b>바뀌면 다시 구현할 범위</b>: 입력 화면의 번호 칸 안내와 알림 대상 고르기</p><p><b>기대는 원문</b>:</p><blockquote>알림은 보호자가 동의한 번호로만 보낸다.</blockquote></details>
+<p><a href="#fig-flow">흐름으로 돌아가기</a></p></div>
+<div class="q" id="p3"><h3>제안 3. 간격 표</h3>
+<p><span class="tag tagd">확인 필요</span> 만들기 전에 그대로 둘지 고칠지 정해 주십시오.</p>
+<p><b>제안 내용</b>: 접종 종류별 간격 표는 구현 때 병원이 준 표로 넣고, 서비스 화면에서는 고치지 않는다.</p>
+<details class="more"><summary>자세히</summary><p><b>제안인 까닭</b>: 원문은 간격으로 정한다고만 하고 간격을 누가 넣는지 말하지 않는다. 화면을 늘리지 않는 쪽을 제안한다.</p><p><b>바뀌면 다시 구현할 범위</b>: 다음 접종일 계산에 쓰는 표</p><p><b>기대는 원문</b>:</p><blockquote>서비스는 접종 종류별 간격으로 다음 접종일을 정한다.</blockquote></details>
+<p><a href="#fig-flow">흐름으로 돌아가기</a></p></div>
+<div class="q" id="p4"><h3>제안 4. 알림 시점</h3>
+<p><span class="tag tagd">확인 필요</span> 만들기 전에 그대로 둘지 고칠지 정해 주십시오.</p>
+<p><b>제안 내용</b>: 알림 문자는 다음 접종일 일주일 전에 한 번 보낸다.</p>
+<details class="more"><summary>자세히</summary><p><b>제안인 까닭</b>: 원문은 다가오면 보낸다고만 한다. 예약 전화를 할 여유가 있도록 일주일 전을 제안한다.</p><p><b>바뀌면 다시 구현할 범위</b>: 알림을 보내는 날을 고르는 규칙</p><p><b>기대는 원문</b>:</p><blockquote>다음 접종일이 다가오면 서비스가 보호자에게 알림 문자를 보낸다.</blockquote></details>
+<p><a href="#fig-flow">흐름으로 돌아가기</a></p></div>
+<div class="q" id="p5"><h3>제안 5. 기록 보관</h3>
+<p><span class="tag tagd">확인 필요</span> 만들기 전에 그대로 둘지 고칠지 정해 주십시오.</p>
+<p><b>제안 내용</b>: 접종 기록은 병원 직원이 지울 때까지 보관한다.</p>
+<details class="more"><summary>자세히</summary><p><b>제안인 까닭</b>: 원문에 보관 기간이 없다. 종이 수첩을 대신하므로 병원이 지울 때까지 두는 쪽을 제안한다.</p><p><b>바뀌면 다시 구현할 범위</b>: 접종 기록 저장소의 삭제 규칙</p><p class="m">원문에 이 내용이 없습니다.</p></details>
+<p><a href="#fig-flow">흐름으로 돌아가기</a></p></div>
+<div class="q" id="p6"><h3>제안 6. 입력 결과 안내</h3>
+<p><span class="tag tagd">확인 필요</span> 만들기 전에 그대로 둘지 고칠지 정해 주십시오.</p>
+<p><b>제안 내용</b>: 빈 칸이 있으면 저장하지 않고 그 칸을 알린다. 같은 반려동물의 같은 날, 같은 종류 기록이 이미 있으면 저장하지 않고 알린다. 저장에 실패하면 넣은 값을 둔 채 다시 저장하게 한다. 저장하면 화면에 저장했다는 말과 다음 접종일을 보여 준다.</p>
+<details class="more"><summary>자세히</summary><p><b>제안인 까닭</b>: 원문에 입력 오류, 중복, 저장 실패, 저장 뒤 안내가 없다. 흔한 입력 화면 방식을 제안한다.</p><p><b>바뀌면 다시 구현할 범위</b>: 입력 화면의 오류 안내와 저장 결과 안내</p><p class="m">원문에 이 내용이 없습니다.</p></details>
+<p><a href="#fig-flow">흐름으로 돌아가기</a></p></div>
+<div class="q" id="p7"><h3>제안 7. 화면을 열지 못할 때</h3>
+<p><span class="tag tagd">확인 필요</span> 만들기 전에 그대로 둘지 고칠지 정해 주십시오.</p>
+<p><b>제안 내용</b>: 다음 접종일 화면을 불러오지 못하면 다시 열어 보라는 말과 병원 전화번호를 보여 준다.</p>
+<details class="more"><summary>자세히</summary><p><b>제안인 까닭</b>: 원문에 링크 화면이 열리지 않을 때가 없다. 예약이 전화로 이루어지므로 병원 번호를 안내한다.</p><p><b>바뀌면 다시 구현할 범위</b>: 다음 접종일 화면의 실패 안내</p><p class="m">원문에 이 내용이 없습니다.</p></details>
+<p><a href="#fig-flow">흐름으로 돌아가기</a></p></div>
+</div></details></section>
+</details>
+<details class="brief-drawer"><summary>서비스 개요</summary>
+<section id="overview"><h2>상세 목차</h2><div class="leadrow">
+<ul class="facts"><li>예약은 병원에 전화</li><li>동의한 번호로만 알림</li></ul>
+</div>
+<nav class="ov" aria-label="상세 목차"><ol>
+<li><a href="#fig-flow"><span class="ovn">그림 1. 서비스 흐름</span><span class="ovs">병원 직원이 기록을 올리면 서비스가 다음 접종일을 정한다.</span><span class="ovc">정할 일 2건</span></a></li>
+<li><a href="#tasks"><span class="ovn">하는 일마다 자세히</span><span class="ovs"></span><span class="ovc">정할 일 없음</span></a></li>
+<li><a href="#round"><span class="ovn">이번에 답할 것</span><span class="ovs">열린 핵심 질문 1건 가운데 이번에 답할 질문은 1건입니다.</span><span class="ovc">정할 일 1건</span></a></li>
+<li><a href="#questions"><span class="ovn">정할 일과 확인할 것</span><span class="ovs">질문 2건(기획 필요 1건, 선택 필요 1건), 확인할 가설 1건, 확인할 제안 7건이 있습니다.</span><span class="ovc">정할 일 2건, 확인할 것 8건</span></a></li>
+<li><a href="#fig-structure"><span class="ovn">그림 2. 구성품</span><span class="ovs">입력 화면, 날짜 화면, 접종 기록, 알림 문자로 이루어진다.</span><span class="ovc">정할 일 1건, 확인할 것 2건</span></a></li>
+<li><a href="#fig-data"><span class="ovn">그림 3. 정보 이동</span><span class="ovs">기록은 저장소로 가고 문자와 날짜 화면이 그것을 읽는다.</span><span class="ovc">정할 일 0건, 확인할 것 1건</span></a></li>
+<li><a href="#fig-intent"><span class="ovn">그림 4. 의도와 경험</span><span class="ovs">문자를 지운 보호자가 날짜를 다시 볼 길은 정해지지 않았다.</span><span class="ovc">정할 일 1건, 확인할 것 4건</span></a></li>
+<li><a href="#scope"><span class="ovn">착수 범위</span><span class="ovs">6단계 가운데 지금 착수할 수 있는 단계는 4개입니다.</span><span class="ovc">보류 2단계</span></a></li>
+</ol></nav></section>
+</details>
+<details class="brief-drawer"><summary>그림 1: 서비스 흐름</summary>
+<section class="figsec" id="fig-flow"><h2>그림 1. 서비스 전체 흐름</h2>
+<p class="sum">병원 직원이 기록을 올리면 서비스가 다음 접종일을 정한다. 날이 다가오면 문자가 가고 보호자가 날짜를 확인한다.</p>
+<p class="agg"><b>단계 6개, 서비스 밖 단계 1개, 분기 0곳, 정할 일 2건</b><span class="note iw">일이 일어나는 순서대로 왼쪽에서 오른쪽으로 읽습니다. 띠 하나가 역할 하나입니다.</span><span class="note in">일이 일어나는 순서대로 위에서 아래로 읽습니다. 단계마다 왼쪽에 그 일을 하는 역할을 적었습니다.</span></p>
+<p class="chain only-narrow"><b>정상 경로 (병원 직원)</b>: <span class="nb">1</span>접종 기록 올리기 → <span class="nb">2</span>다음 접종일 정하기 → <span class="nb">3</span>기록 저장됨</p>
+<p class="chain only-narrow"><b>정상 경로 (보호자)</b>: <span class="nb">4</span>알림 문자 보내기 → <span class="nb">5</span>다음 접종일 확인 → <span class="nb">6</span>병원에 전화해 예약 → <span class="nb">7</span>접종 예약함</p>
+<svg class="fig flow1 narrow" role="group" aria-label="그림 1. 서비스 전체 흐름" viewBox="0 0 356 570.8" width="356" height="570.8"><text class="m" x="0" y="30.65" font-weight="600">병원 직원</text><g class="flow-step" data-step="STEP-1" data-kind="start"><a href="#TASK-1"><rect class="bx" x="96" y="10" width="260" height="50.4" rx="16"/><text class="t" x="102" y="39.75">접종 기록 올리기</text></a></g><circle class="num" cx="97" cy="11" r="8"/><text class="nt" x="97" y="15.55" font-weight="600" text-anchor="middle">1</text><g data-edge="FLOW-1"><path class="ln main" d="M114 60.4 L114 80.4"/><path class="ah" d="M109 70.4 L114 80.4 L119 70.4 Z"/></g><text class="m" x="0" y="101.05" font-weight="600">서비스</text><g class="flow-step" data-step="STEP-2" data-kind="action"><a href="#TASK-1"><rect class="bx" x="96" y="80.4" width="260" height="50.4" rx="2"/><text class="t" x="102" y="110.15">다음 접종일 정하기</text></a></g><circle class="num" cx="97" cy="81.4" r="8"/><text class="nt" x="97" y="85.95" font-weight="600" text-anchor="middle">2</text><g data-edge="FLOW-2"><path class="ln main" d="M114 130.8 L114 150.8"/><path class="ah" d="M109 140.8 L114 150.8 L119 140.8 Z"/></g><text class="m" x="0" y="171.45" font-weight="600">병원 직원</text><g class="flow-step" data-step="STEP-3" data-kind="end"><a href="#TASK-1"><rect class="bx" x="96" y="150.8" width="260" height="50.4" rx="16"/><text class="t" x="102" y="180.55">기록 저장됨</text></a></g><circle class="num" cx="97" cy="151.8" r="8"/><text class="nt" x="97" y="156.35" font-weight="600" text-anchor="middle">3</text><text class="m" x="0" y="261.85" font-weight="600">서비스</text><g class="flow-step" data-step="STEP-4" data-kind="start"><a href="#TASK-2"><rect class="bx" x="96" y="241.2" width="260" height="50.4" rx="16"/><text class="t" x="102" y="270.95">알림 문자 보내기</text></a></g><rect class="bx mark fill" x="124" y="295.6" width="49.7" height="18" rx="2"/><a href="#q2"><text class="wf" x="130" y="309.15">2</text></a><a href="#q2"><text class="wf" x="141.7" y="309.15">기획</text></a><path class="ln" d="M114 291.6 L114 313.6"/><circle class="num" cx="97" cy="242.2" r="8"/><text class="nt" x="97" y="246.75" font-weight="600" text-anchor="middle">4</text><g data-edge="FLOW-3"><path class="ln main" d="M114 313.6 L114 333.6"/><path class="ah" d="M109 323.6 L114 333.6 L119 323.6 Z"/></g><text class="m" x="0" y="354.25" font-weight="600">보호자</text><g class="flow-step" data-step="STEP-5" data-kind="action"><a href="#TASK-2"><rect class="bx" x="96" y="333.6" width="260" height="50.4" rx="2"/><text class="t" x="102" y="363.35">다음 접종일 확인</text></a></g><rect class="bx mark" x="124" y="388" width="49.7" height="18" rx="2"/><a href="#q1"><text class="w" x="130" y="401.55">1</text></a><a href="#q1"><text class="w" x="141.7" y="401.55">선택</text></a><path class="ln" d="M114 384 L114 406"/><circle class="num" cx="97" cy="334.6" r="8"/><text class="nt" x="97" y="339.15" font-weight="600" text-anchor="middle">5</text><g data-edge="FLOW-4"><path class="ln main" d="M114 406 L114 426"/><path class="ah" d="M109 416 L114 426 L119 416 Z"/></g><text class="m" x="0" y="446.65" font-weight="600">보호자</text><g class="flow-step" data-step="STEP-6" data-kind="outside"><a href="#TASK-2"><rect class="bx out" x="96" y="426" width="260" height="50.4" rx="2"/><text class="t" x="102" y="455.75">병원에 전화해 예약</text></a></g><text class="m" x="124" y="492.95">서비스 밖</text><path class="ln" d="M114 476.4 L114 498.4"/><circle class="num" cx="97" cy="427" r="8"/><text class="nt" x="97" y="431.55" font-weight="600" text-anchor="middle">6</text><g data-edge="FLOW-5"><path class="ln main" d="M114 498.4 L114 518.4"/><path class="ah" d="M109 508.4 L114 518.4 L119 508.4 Z"/></g><text class="m" x="0" y="539.05" font-weight="600">보호자</text><g class="flow-step" data-step="STEP-7" data-kind="end"><a href="#TASK-2"><rect class="bx" x="96" y="518.4" width="260" height="50.4" rx="16"/><text class="t" x="102" y="548.15">접종 예약함</text></a></g><circle class="num" cx="97" cy="519.4" r="8"/><text class="nt" x="97" y="523.95" font-weight="600" text-anchor="middle">7</text></svg>
+<svg class="fig flow1 wide" role="group" aria-label="그림 1. 서비스 전체 흐름" viewBox="0 0 805 233.2" width="805" height="233.2"><rect class="band" x="0" y="0" width="805" height="60.4"/><text class="t" x="8" y="34.75" font-weight="600">병원 직원</text><text class="t" x="8" y="105.15" font-weight="600">서비스</text><rect class="band" x="0" y="140.8" width="805" height="86.4"/><text class="t" x="8" y="188.55" font-weight="600">보호자</text><g class="flow-step" data-step="STEP-1" data-kind="start"><a href="#TASK-1"><rect class="bx" x="89" y="10" width="150" height="50.4" rx="16"/><text class="t" x="95" y="39.75">접종 기록 올리기</text></a></g><g class="flow-step" data-step="STEP-2" data-kind="action"><a href="#TASK-1"><rect class="bx" x="287" y="70.4" width="150" height="50.4" rx="2"/><text class="t" x="293" y="100.15">다음 접종일 정하기</text></a></g><g class="flow-step" data-step="STEP-3" data-kind="end"><a href="#TASK-1"><rect class="bx" x="469" y="10" width="150" height="50.4" rx="16"/><text class="t" x="475" y="39.75">기록 저장됨</text></a></g><g class="flow-step" data-step="STEP-4" data-kind="start"><a href="#TASK-2"><rect class="bx" x="89" y="70.4" width="150" height="50.4" rx="16"/><text class="t" x="95" y="100.15">알림 문자 보내기</text></a></g><rect class="bx mark fill" x="89" y="122.8" width="49.7" height="18" rx="2"/><a href="#q2"><text class="wf" x="95" y="136.35">2</text></a><a href="#q2"><text class="wf" x="106.7" y="136.35">기획</text></a><g class="flow-step" data-step="STEP-5" data-kind="action"><a href="#TASK-2"><rect class="bx" x="287" y="150.8" width="150" height="50.4" rx="2"/><text class="t" x="293" y="180.55">다음 접종일 확인</text></a></g><rect class="bx mark" x="287" y="203.2" width="49.7" height="18" rx="2"/><a href="#q1"><text class="w" x="293" y="216.75">1</text></a><a href="#q1"><text class="w" x="304.7" y="216.75">선택</text></a><g class="flow-step" data-step="STEP-6" data-kind="outside"><a href="#TASK-2"><rect class="bx out" x="469" y="150.8" width="150" height="50.4" rx="2"/><text class="t" x="475" y="180.55">병원에 전화해 예약</text></a></g><text class="m" x="469" y="215.75">서비스 밖</text><g class="flow-step" data-step="STEP-7" data-kind="end"><a href="#TASK-2"><rect class="bx" x="647" y="150.8" width="150" height="50.4" rx="16"/><text class="t" x="653" y="180.55">접종 예약함</text></a></g><circle class="num" cx="90" cy="11" r="8"/><text class="nt" x="90" y="15.55" font-weight="600" text-anchor="middle">1</text><circle class="num" cx="288" cy="71.4" r="8"/><text class="nt" x="288" y="75.95" font-weight="600" text-anchor="middle">2</text><circle class="num" cx="470" cy="11" r="8"/><text class="nt" x="470" y="15.55" font-weight="600" text-anchor="middle">3</text><circle class="num" cx="90" cy="71.4" r="8"/><text class="nt" x="90" y="75.95" font-weight="600" text-anchor="middle">4</text><circle class="num" cx="288" cy="151.8" r="8"/><text class="nt" x="288" y="156.35" font-weight="600" text-anchor="middle">5</text><circle class="num" cx="470" cy="151.8" r="8"/><text class="nt" x="470" y="156.35" font-weight="600" text-anchor="middle">6</text><circle class="num" cx="648" cy="151.8" r="8"/><text class="nt" x="648" y="156.35" font-weight="600" text-anchor="middle">7</text><g data-edge="FLOW-1"><path class="ln main" d="M239 51.2 L271 51.2 L271 95.6 L287 95.6"/><path class="ah" d="M277 90.6 L287 95.6 L277 100.6 Z"/></g><g data-edge="FLOW-2"><path class="ln main" d="M437 79.6 L453 79.6 L453 35.2 L469 35.2"/><path class="ah" d="M459 30.2 L469 35.2 L459 40.2 Z"/></g><g data-edge="FLOW-3"><path class="ln main" d="M239 111.6 L255 111.6 L255 176 L287 176"/><path class="ah" d="M277 171 L287 176 L277 181 Z"/></g><g data-edge="FLOW-4"><path class="ln main" d="M437 176 L469 176"/><path class="ah" d="M459 171 L469 176 L459 181 Z"/></g><g data-edge="FLOW-5"><path class="ln main" d="M619 176 L647 176"/><path class="ah" d="M637 171 L647 176 L637 181 Z"/></g></svg>
+<ul class="key-mini" aria-label="그림 읽는 법">
+<li title="기획 필요: 빈칸을 채움 (채운 주황 표지)"><svg class="kg" width="32" height="20" viewBox="0 0 32 20" aria-hidden="true"><rect class="bx mark fill" x="1" y="3" width="30" height="14" rx="2"/></svg><span>기획 필요</span></li>
+<li title="선택 필요: 선택지에서 고름 (주황 테두리 표지)"><svg class="kg" width="32" height="20" viewBox="0 0 32 20" aria-hidden="true"><rect class="bx mark" x="1" y="3" width="30" height="14" rx="2"/></svg><span>선택 필요</span></li>
+</ul>
+<details class="key-details"><summary>그림 읽는 법</summary>
+<ul class="key" aria-label="그림 읽는 법">
+<li><svg class="kg" width="32" height="20" viewBox="0 0 32 20" aria-hidden="true"><rect class="bx" x="1" y="3" width="30" height="14" rx="7"/></svg><span>시작과 끝</span></li>
+<li><svg class="kg" width="32" height="20" viewBox="0 0 32 20" aria-hidden="true"><rect class="bx" x="1" y="3" width="30" height="14" rx="1"/></svg><span>단계, 구성품 항목</span></li>
+<li><svg class="kg" width="32" height="20" viewBox="0 0 32 20" aria-hidden="true"><path class="ln main" d="M1 10 L31 10"/></svg><span>정상 경로</span></li>
+<li><svg class="kg" width="32" height="20" viewBox="0 0 32 20" aria-hidden="true"><circle class="num" cx="16" cy="10" r="8"/><text class="nt" x="16" y="14.5" text-anchor="middle" font-weight="600">1</text></svg><span>정상 경로의 순서</span></li>
+<li><svg class="kg" width="32" height="20" viewBox="0 0 32 20" aria-hidden="true"><path class="ln" d="M1 10 L31 10"/></svg><span>그 밖의 확정된 연결</span></li>
+<li><svg class="kg" width="32" height="20" viewBox="0 0 32 20" aria-hidden="true"><rect class="bx out" x="1" y="3" width="30" height="14" rx="1"/></svg><span>서비스 밖 단계</span></li>
+<li><svg class="kg" width="32" height="20" viewBox="0 0 32 20" aria-hidden="true"><rect class="bx mark fill" x="1" y="3" width="30" height="14" rx="2"/></svg><span>기획 필요: 빈칸을 채움 (채운 주황 표지)</span></li>
+<li><svg class="kg" width="32" height="20" viewBox="0 0 32 20" aria-hidden="true"><rect class="bx mark" x="1" y="3" width="30" height="14" rx="2"/></svg><span>선택 필요: 선택지에서 고름 (주황 테두리 표지)</span></li>
+</ul></details>
+</section>
+<div id="tasks"><h2>하는 일마다 자세히</h2><p class="note">하는 일마다 짧은 순서도를 두고, 그 아래에 단계마다 설명을 적었습니다.</p>
+<div class="role-index">
+<div id="role-UT-1"><h3>보호자</h3><ul><li><a href="#TASK-2">알림을 받고 다음 접종일 확인</a></li></ul></div>
+<div id="role-UT-2"><h3>병원 직원</h3><ul><li><a href="#TASK-1">접종 기록 올리기</a></li></ul></div>
+</div>
+<section class="flow-detail core-readiness" id="TASK-1"><h3>접종 기록 올리기 | 3단계, 열린 질문 0건, 제안대로 구현</h3>
+<table class="sc"><thead><tr><th>단계</th><th>화면</th><th>규칙</th><th>저장과 처리</th><th>이 단계의 정할 일</th><th>착수</th></tr></thead><tbody><tr data-step="STEP-1"><td class="st"><span class="nb">1</span>접종 기록 올리기<small>병원 직원</small></td><td data-h="화면"><ul><li class="d"><a href="#SCR-1">접종 기록 입력</a></li></ul></td><td data-h="규칙"><ul><li class="d">접종 기록 입력</li></ul></td><td data-h="저장과 처리"><ul><li class="d">접종 기록</li><li class="">접종 기록</li></ul></td><td data-h="이 단계의 정할 일"><span class="sc-one">확인할 제안 2건</span><details><summary>이유 보기</summary><h4>이 단계 자체의 이유</h4><ul><li><a class="tag tagd" href="#p2">제안 2, 확인 필요</a> 동의한 번호만 올림</li><li><a class="tag tagd" href="#p6">제안 6, 확인 필요</a> 입력 결과 안내</li></ul></details></td><td data-h="착수"><span class="v proposed">제안대로 구현</span></td></tr><tr data-step="STEP-2"><td class="st"><span class="nb">2</span>다음 접종일 정하기<small>서비스</small></td><td data-h="화면"><span class="none">없음</span></td><td data-h="규칙"><ul><li class="d">다음 접종일 계산</li></ul></td><td data-h="저장과 처리"><ul><li class="d">다음 접종일 계산</li></ul></td><td data-h="이 단계의 정할 일"><span class="sc-one">확인할 제안 1건</span><details><summary>이유 보기</summary><h4>이 단계 자체의 이유</h4><ul><li><a class="tag tagd" href="#p3">제안 3, 확인 필요</a> 간격 표</li></ul></details></td><td data-h="착수"><span class="v proposed">제안대로 구현</span></td></tr><tr data-step="STEP-3"><td class="st"><span class="nb">3</span>기록 저장됨<small>병원 직원</small></td><td data-h="화면"><ul><li class="d"><a href="#SCR-1">접종 기록 입력</a></li></ul></td><td data-h="규칙"><ul><li class="d">접종 기록 입력</li></ul></td><td data-h="저장과 처리"><ul><li class="">접종 기록</li></ul></td><td data-h="이 단계의 정할 일"><span class="sc-one">확인할 제안 1건</span><details><summary>이유 보기</summary><h4>이 단계 자체의 이유</h4><ul><li><a class="tag tagd" href="#p6">제안 6, 확인 필요</a> 입력 결과 안내</li></ul></details></td><td data-h="착수"><span class="v proposed">제안대로 구현</span></td></tr></tbody></table>
+<details><summary>과업 순서도와 전이 상세</summary>
+<p><b>목표</b>: 병원 직원이 접종 기록을 저장하고 다음 접종일을 본다.</p>
+<p><b>끝나는 때</b>: 기록이 저장됨</p>
+<svg class="fig task narrow" role="img" aria-label="접종 기록 올리기 순서도" viewBox="0 0 334 286" width="334" height="286"><rect class="bx" x="0" y="2" width="334" height="50.4" rx="16"/><text class="t" x="6" y="31.75">접종을 마침</text><path class="ln" d="M18 52.4 L18 67.4 L35 67.4"/><text class="t" x="45" y="96.05">서비스: 저장에 실패한다</text><path class="ln" d="M35 67.4 L35 129.8 L46 129.8"/><path class="ah" d="M38 125.8 L46 129.8 L38 133.8 Z"/><rect class="bx" x="46" y="104.6" width="288" height="50.4" rx="2"/><text class="t" x="52" y="134.35">실패: 저장 실패</text><text class="t" x="74" y="174.65">병원 직원: 넣은 값 그대로 다시 저장한다</text><path class="ln" d="M64 155 L64 188.3 L72 188.3"/><path class="ah" d="M64 184.3 L72 188.3 L64 192.3 Z"/><text class="t" x="76" y="192.85">↓ “기록이 저장됨”(으)로 이어짐</text><text class="t" x="26" y="221.05">병원 직원: 기록을 넣고 저장한다</text><path class="ln main" d="M18 67.4 L18 233.6"/><path class="ah" d="M13 223.6 L18 233.6 L23 223.6 Z"/><rect class="bx" x="0" y="233.6" width="334" height="50.4" rx="16"/><text class="t" x="6" y="263.35">기록이 저장됨</text></svg>
+<svg class="fig task wide" role="img" aria-label="접종 기록 올리기 순서도" viewBox="0 0 640 286" width="640" height="286"><rect class="bx" x="0" y="2" width="640" height="50.4" rx="16"/><text class="t" x="6" y="31.75">접종을 마침</text><path class="ln" d="M18 52.4 L18 67.4 L35 67.4"/><text class="t" x="45" y="96.05">서비스: 저장에 실패한다</text><path class="ln" d="M35 67.4 L35 129.8 L46 129.8"/><path class="ah" d="M38 125.8 L46 129.8 L38 133.8 Z"/><rect class="bx" x="46" y="104.6" width="594" height="50.4" rx="2"/><text class="t" x="52" y="134.35">실패: 저장 실패</text><text class="t" x="74" y="174.65">병원 직원: 넣은 값 그대로 다시 저장한다</text><path class="ln" d="M64 155 L64 188.3 L72 188.3"/><path class="ah" d="M64 184.3 L72 188.3 L64 192.3 Z"/><text class="t" x="76" y="192.85">↓ “기록이 저장됨”(으)로 이어짐</text><text class="t" x="26" y="221.05">병원 직원: 기록을 넣고 저장한다</text><path class="ln main" d="M18 67.4 L18 233.6"/><path class="ah" d="M13 223.6 L18 233.6 L23 223.6 Z"/><rect class="bx" x="0" y="233.6" width="640" height="50.4" rx="16"/><text class="t" x="6" y="263.35">기록이 저장됨</text></svg>
+<details><summary>단계 상세</summary><ol>
+<li id="TR-1"><b>병원 직원</b>: 기록을 넣고 저장한다<br>다음: 기록이 저장됨<br>화면: 접종 기록 입력<br>사용자가 겪는 일: 병원 직원이 기록을 넣고 저장하면 화면에 다음 접종일이 나온다.</li>
+<li id="TR-2"><b>서비스</b>: 저장에 실패한다<br>다음: 저장 실패<br>화면: 접종 기록 입력<br>잘못되면: 넣은 값을 둔 채 다시 저장 (다시 시도)</li>
+<li id="TR-3"><b>병원 직원</b>: 넣은 값 그대로 다시 저장한다<br>다음: 기록이 저장됨<br>화면: 접종 기록 입력<br>잘못되면: 넣은 값을 둔 채 다시 저장 (다시 시도)<br>사용자가 겪는 일: 저장에 실패하면 넣은 값이 남아 있고 다시 저장할 수 있다.</li>
+</ol></details></details>
+<details><summary>화면 컨셉</summary><p class="note">화면마다 담을 것을 블록으로 적었습니다. 시각 디자인은 디자인 스튜디오에서 합니다.</p>
+<div class="card" id="SCR-1"><h3>접종 기록 입력</h3>
+<p class="m">흐름 단계: <a href="#fig-flow">접종 기록 올리기</a></p>
+<ul class="blocks">
+<li><span class="kind">입력</span> 이름, 접종 종류, 접종일, 휴대폰 번호</li>
+<li><span class="kind">버튼</span> 저장</li>
+<li><span class="kind">안내</span> 빈 칸, 중복, 저장 실패 안내 <a class="tag" href="#p6">제안 6, 확인 필요</a></li>
+</ul>
+<p>디자인 스튜디오가 맡음: 두 화면의 글자 크기와 색</p>
+</div>
+</details>
+</section>
+<section class="flow-detail core-readiness" id="TASK-2"><h3>알림을 받고 다음 접종일 확인 | 4단계, 열린 질문 2건, 답을 받아야 착수</h3>
+<table class="sc"><thead><tr><th>단계</th><th>화면</th><th>규칙</th><th>저장과 처리</th><th>이 단계의 정할 일</th><th>착수</th></tr></thead><tbody><tr data-step="STEP-4"><td class="st"><span class="nb">4</span>알림 문자 보내기<small>서비스</small></td><td data-h="화면"><span class="none">없음</span></td><td data-h="규칙"><ul><li class="d">알림 문자</li><li class="d">다음 접종일 화면</li></ul></td><td data-h="저장과 처리"><ul><li class="d">알림 문자 보내기</li><li class="">다음 접종일과 번호</li><li class="">알림 문자와 링크</li><li class="">알림 문자</li></ul></td><td data-h="이 단계의 정할 일"><span class="sc-one">질문 1건, 확인할 제안 2건</span><details><summary>이유 보기</summary><h4>이 단계 자체의 이유</h4><ul><li><a class="tag tagd" href="#p2">제안 2, 확인 필요</a> 동의한 번호만 올림</li><li><a class="tag tagd" href="#p4">제안 4, 확인 필요</a> 알림 시점</li><li><a class="tag tagf" href="#q2">질문 2, 기획 필요</a> 다음 접종일 며칠 전에 알림을 보냅니까? (기본값: 제안 4 적용 중)</li></ul></details></td><td data-h="착수"><span class="v proposed">제안대로 구현</span></td></tr><tr data-step="STEP-5"><td class="st"><span class="nb">5</span>다음 접종일 확인<small>보호자</small></td><td data-h="화면"><ul><li class="d"><a href="#SCR-2">다음 접종일</a></li></ul></td><td data-h="규칙"><ul><li class="d">다음 접종일 화면</li></ul></td><td data-h="저장과 처리"><ul><li class="d">접종 기록</li><li class="">알림 문자와 링크</li><li class="">다음 접종일</li></ul></td><td data-h="이 단계의 정할 일"><span class="sc-one">질문 1건, 확인할 제안 1건</span><details><summary>이유 보기</summary><h4>이 단계 자체의 이유</h4><ul><li><a class="tag tago" href="#q1">질문 1, 선택 필요</a> 알림 문자를 지운 보호자는 다음 접종일을 어디서 확인합니까?</li><li><a class="tag tagd" href="#p7">제안 7, 확인 필요</a> 화면을 열지 못할 때</li></ul></details></td><td data-h="착수"><span class="v answer">답을 받아야 착수</span></td></tr><tr data-step="STEP-6" class="outside"><td class="st"><span class="nb">6</span>병원에 전화해 예약<small>서비스 밖, 만들지 않음</small></td><td data-h="화면"><span class="none">없음</span></td><td data-h="규칙"><span class="none">없음</span></td><td data-h="저장과 처리"><span class="none">없음</span></td><td data-h="이 단계의 정할 일"><span class="none">없음</span></td><td data-h="착수"><span class="v out">판정 안 함</span></td></tr><tr data-step="STEP-7"><td class="st"><span class="nb">7</span>접종 예약함<small>보호자</small></td><td data-h="화면"><span class="none">없음</span></td><td data-h="규칙"><ul><li class="d">예약은 전화로</li></ul></td><td data-h="저장과 처리"><span class="none">없음</span></td><td data-h="이 단계의 정할 일"><span class="sc-one">기다리는 앞 단계 1개</span><details><summary>이유 보기</summary><h4>앞 단계 때문에 기다리는 이유</h4><ul><li><span class="tag tags">앞 단계 "다음 접종일 확인", 그 단계를 기다림</span> 그 단계는 답을 받아야 착수</li></ul></details></td><td data-h="착수"><span class="v after">앞 단계가 풀리면 착수</span></td></tr></tbody></table>
+<p>이 흐름의 열린 질문 <a class="tag tago" href="#q1">1 선택 필요</a> <a class="tag tagf" href="#q2">2 기획 필요</a></p>
+<details><summary>과업 순서도와 전이 상세</summary>
+<p><b>목표</b>: 보호자가 알림 문자의 링크로 다음 접종일을 본다.</p>
+<p><b>끝나는 때</b>: 다음 접종일을 봄</p>
+<svg class="fig task narrow" role="img" aria-label="알림을 받고 다음 접종일 확인 순서도" viewBox="0 0 334 239.6" width="334" height="239.6"><rect class="bx" x="0" y="2" width="334" height="50.4" rx="16"/><text class="t" x="6" y="31.75">알림 문자를 받음</text><path class="ln" d="M18 52.4 L18 67.4 L35 67.4"/><text class="t" x="45" y="96.05">서비스: 화면을 불러오지 못한다</text><path class="ln" d="M35 67.4 L35 129.8 L46 129.8"/><path class="ah" d="M38 125.8 L46 129.8 L38 133.8 Z"/><rect class="bx" x="46" y="104.6" width="288" height="50.4" rx="16"/><text class="t" x="52" y="134.35">실패: 화면을 열지 못함</text><text class="t" x="26" y="174.65">보호자: 링크를 눌러 다음 접종일을 본다</text><path class="ln main" d="M18 67.4 L18 187.2"/><path class="ah" d="M13 177.2 L18 187.2 L23 177.2 Z"/><rect class="bx" x="0" y="187.2" width="334" height="50.4" rx="16"/><text class="t" x="6" y="216.95">다음 접종일을 봄</text></svg>
+<svg class="fig task wide" role="img" aria-label="알림을 받고 다음 접종일 확인 순서도" viewBox="0 0 640 239.6" width="640" height="239.6"><rect class="bx" x="0" y="2" width="640" height="50.4" rx="16"/><text class="t" x="6" y="31.75">알림 문자를 받음</text><path class="ln" d="M18 52.4 L18 67.4 L35 67.4"/><text class="t" x="45" y="96.05">서비스: 화면을 불러오지 못한다</text><path class="ln" d="M35 67.4 L35 129.8 L46 129.8"/><path class="ah" d="M38 125.8 L46 129.8 L38 133.8 Z"/><rect class="bx" x="46" y="104.6" width="594" height="50.4" rx="16"/><text class="t" x="52" y="134.35">실패: 화면을 열지 못함</text><text class="t" x="26" y="174.65">보호자: 링크를 눌러 다음 접종일을 본다</text><path class="ln main" d="M18 67.4 L18 187.2"/><path class="ah" d="M13 177.2 L18 187.2 L23 177.2 Z"/><rect class="bx" x="0" y="187.2" width="640" height="50.4" rx="16"/><text class="t" x="6" y="216.95">다음 접종일을 봄</text></svg>
+<details><summary>단계 상세</summary><ol>
+<li id="TR-4"><b>보호자</b>: 링크를 눌러 다음 접종일을 본다<br>다음: 다음 접종일을 봄<br>화면: 다음 접종일<br>사용자가 겪는 일: 보호자가 알림 문자의 링크를 누르면 다음 접종일 화면이 열린다.</li>
+<li id="TR-5"><b>서비스</b>: 화면을 불러오지 못한다<br>다음: 화면을 열지 못함<br>화면: 다음 접종일<br>잘못되면: 병원에 전화 (사람에게 연락)<br>사용자가 겪는 일: 화면을 열지 못하면 다시 열어 보라는 말과 병원 전화번호가 나온다.</li>
+</ol></details></details>
+<details><summary>화면 컨셉</summary><p class="note">화면마다 담을 것을 블록으로 적었습니다. 시각 디자인은 디자인 스튜디오에서 합니다.</p>
+<div class="card" id="SCR-2"><h3>다음 접종일</h3>
+<p class="m">흐름 단계: <a href="#fig-flow">다음 접종일 확인</a></p>
+<ul class="blocks">
+<li><span class="kind">상태</span> 반려동물 이름과 다음 접종일</li>
+<li><span class="kind">안내</span> 열지 못할 때 병원 전화번호 <a class="tag" href="#p7">제안 7, 확인 필요</a></li>
+</ul>
+<p>디자인 스튜디오가 맡음: 두 화면의 글자 크기와 색</p>
+</div>
+</details>
+</section>
+</div>
+</details>
+<details class="brief-drawer"><summary>그림 2: 서비스 구조</summary>
+<section class="figsec" id="fig-structure"><h2>그림 2. 무엇으로 만들어지는가</h2>
+<p class="sum">입력 화면, 날짜 화면, 접종 기록, 알림 문자로 이루어진다. 간격 표와 기록 보관은 제안이다.</p>
+<p class="agg"><b>항목 8개: 확정 5개, 제안 2개, 정해지지 않음 1개</b><span class="note">네 구성품과 구성품 사이의 관계입니다.</span></p>
+<div class="structure-views">
+<input type="radio" class="visually-hidden" name="structure-view" id="show-backend" aria-controls="structure-backend" aria-label="백엔드 구조도" checked>
+<input type="radio" class="visually-hidden" name="structure-view" id="show-components" aria-controls="structure-components" aria-label="네 구성품">
+<input type="radio" class="visually-hidden" name="structure-view" id="show-relations" aria-controls="structure-relations" aria-label="구성품 사이 관계">
+<div class="mode-tabs structure-tabs" role="group" aria-label="구조도 보기">
+<label for="show-backend">백엔드 구조도</label><label for="show-components">네 구성품</label><label for="show-relations">구성품 사이 관계</label>
+</div><div class="view-panel" id="structure-backend">
+<figure class="arch" id="backend-map" aria-labelledby="backend-title"><figcaption><h3 id="backend-title">백엔드 구조도</h3><p class="arch-summary">역할마다 정상 경로가 따로 있습니다: 접종 기록 올리기 &#8594; 다음 접종일 정하기 &#8594; 기록 저장됨 / 알림 문자 보내기 &#8594; 다음 접종일 확인 &#8594; 병원에 전화해 예약 &#8594; 접종 예약함.</p><p class="arch-key">원 안의 숫자는 정상 경로 순서입니다. 같은 # 번호는 이어지는 연결입니다. 주황 점선은 확인 필요입니다.</p></figcaption><div class="arch-flow" style="--arch-cols:1"><div class="arch-columns"><span>온라인, 오프라인 구분 미기록<small class="arch-mode-meaning">원문에서 온라인 또는 오프라인을 확인할 수 없습니다.</small></span></div><div class="arch-chain"><div class="arch-row" style="--arch-col:1"><article class="arch-node arch-unknown arch-decided"><p class="arch-node-type">화면 / 병원 직원</p><div class="arch-node-main"><span class="arch-step">1</span><strong>접종 기록 입력</strong><span class="arch-status">정해짐</span></div><p class="arch-mode-note">온라인, 오프라인 구분 미기록</p><ul class="arch-ports"><li class="arch-port arch-confirmed arch-outgoing" data-link="1"><svg width="28" height="14" viewBox="0 0 28 14" aria-hidden="true"><path class="arch-wire" d="M1 7H26"/><path class="arch-tip" d="m21 2 5 5-5 5"/></svg><span>#1 접종 기록</span></li></ul></article></div><div class="arch-connection arch-check" data-end="unknown" data-end-side="left" style="--arch-x:50.000000%" data-link="5"><svg class="arch-wire-wide" viewBox="0 0 300 44" preserveAspectRatio="none" aria-hidden="true"><path class="arch-wire" d="M150.0 0V20H150.0V44"/></svg><svg class="arch-wire-narrow" viewBox="0 0 300 44" preserveAspectRatio="none" aria-hidden="true"><path class="arch-wire" d="M150 0V44"/></svg><i class="arch-head" aria-hidden="true"></i><span class="arch-wire-label" title="다음 접종일 정하기">#5 확인 필요</span></div><div class="arch-row" style="--arch-col:1"><article class="arch-node arch-unknown arch-proposed"><p class="arch-node-type">처리 / 서비스</p><div class="arch-node-main"><span class="arch-step">2</span><strong>다음 접종일 정하기</strong><span class="arch-status"><a href="#p3">제안</a></span></div><p class="arch-mode-note">온라인, 오프라인 구분 미기록</p></article></div><div class="arch-connection arch-check" data-end="unknown" data-end-side="left" style="--arch-x:50.000000%" data-link="6"><svg class="arch-wire-wide" viewBox="0 0 300 44" preserveAspectRatio="none" aria-hidden="true"><path class="arch-wire" d="M150.0 0V20H150.0V44"/></svg><svg class="arch-wire-narrow" viewBox="0 0 300 44" preserveAspectRatio="none" aria-hidden="true"><path class="arch-wire" d="M150 0V44"/></svg><i class="arch-head" aria-hidden="true"></i><span class="arch-wire-label" title="기록 저장됨">#6 확인 필요</span></div><div class="arch-row" style="--arch-col:1"><article class="arch-node arch-unknown arch-decided"><p class="arch-node-type">사람이 하는 일과 장소 / 병원 직원</p><div class="arch-node-main"><span class="arch-step">3</span><strong>기록 저장됨</strong><span class="arch-status">정해짐</span></div><p class="arch-mode-note">온라인, 오프라인 구분 미기록</p></article></div><p class="arch-key">보호자의 정상 경로</p><div class="arch-row" style="--arch-col:1"><article class="arch-node arch-unknown arch-proposed"><p class="arch-node-type">처리 / 서비스</p><div class="arch-node-main"><span class="arch-step">4</span><strong>알림 문자 보내기</strong><span class="arch-status"><a href="#p2">제안</a></span></div><p class="arch-mode-note">온라인, 오프라인 구분 미기록</p></article></div><div class="arch-connection arch-check" data-end="unknown" data-end-side="left" style="--arch-x:50.000000%" data-link="7"><svg class="arch-wire-wide" viewBox="0 0 300 44" preserveAspectRatio="none" aria-hidden="true"><path class="arch-wire" d="M150.0 0V20H150.0V44"/></svg><svg class="arch-wire-narrow" viewBox="0 0 300 44" preserveAspectRatio="none" aria-hidden="true"><path class="arch-wire" d="M150 0V44"/></svg><i class="arch-head" aria-hidden="true"></i><span class="arch-wire-label" title="다음 접종일">#7 확인 필요</span></div><div class="arch-row" style="--arch-col:1"><article class="arch-node arch-unknown arch-decided"><p class="arch-node-type">화면 / 보호자</p><div class="arch-node-main"><span class="arch-step">5</span><strong>다음 접종일</strong><span class="arch-status">정해짐</span></div><p class="arch-mode-note">온라인, 오프라인 구분 미기록</p><ul class="arch-ports"><li class="arch-port arch-confirmed arch-incoming" data-link="4"><svg width="28" height="14" viewBox="0 0 28 14" aria-hidden="true"><path class="arch-wire" d="M1 7H26"/><path class="arch-tip" d="m21 2 5 5-5 5"/></svg><span>#4 접종 기록</span></li></ul></article></div><div class="arch-connection arch-check" data-end="unknown" data-end-side="left" style="--arch-x:50.000000%" data-link="8"><svg class="arch-wire-wide" viewBox="0 0 300 44" preserveAspectRatio="none" aria-hidden="true"><path class="arch-wire" d="M150.0 0V20H150.0V44"/></svg><svg class="arch-wire-narrow" viewBox="0 0 300 44" preserveAspectRatio="none" aria-hidden="true"><path class="arch-wire" d="M150 0V44"/></svg><i class="arch-head" aria-hidden="true"></i><span class="arch-wire-label" title="병원에 전화해 예약">#8 확인 필요</span></div><div class="arch-row" style="--arch-col:1"><article class="arch-node arch-unknown arch-decided"><p class="arch-node-type">사람이 하는 일과 장소 / 보호자</p><div class="arch-node-main"><span class="arch-step">6</span><strong>병원에 전화해 예약</strong><span class="arch-status">정해짐</span></div><p class="arch-mode-note">온라인, 오프라인 구분 미기록</p></article></div><div class="arch-connection arch-confirmed" data-end="unknown" data-end-side="left" style="--arch-x:50.000000%" data-link="9"><svg class="arch-wire-wide" viewBox="0 0 300 44" preserveAspectRatio="none" aria-hidden="true"><path class="arch-wire" d="M150.0 0V20H150.0V44"/></svg><svg class="arch-wire-narrow" viewBox="0 0 300 44" preserveAspectRatio="none" aria-hidden="true"><path class="arch-wire" d="M150 0V44"/></svg><i class="arch-head" aria-hidden="true"></i><span class="arch-wire-label" title="접종 예약함">#9</span></div><div class="arch-row" style="--arch-col:1"><article class="arch-node arch-unknown arch-decided"><p class="arch-node-type">사람이 하는 일과 장소 / 보호자</p><div class="arch-node-main"><span class="arch-step">7</span><strong>접종 예약함</strong><span class="arch-status">정해짐</span></div><p class="arch-mode-note">온라인, 오프라인 구분 미기록</p></article></div></div></div><details class="arch-surroundings"><summary>경로 주변 구성</summary><div class="arch-extras" style="--arch-cols:1"><div class="arch-band arch-col-unknown"><h5>온라인, 오프라인 구분 미기록<small class="arch-mode-meaning">원문에서 온라인 또는 오프라인을 확인할 수 없습니다.</small></h5><article class="arch-node arch-unknown arch-decided"><p class="arch-node-type">저장</p><div class="arch-node-main"><strong>접종 기록</strong><span class="arch-status">정해짐</span></div><p class="arch-mode-note">온라인, 오프라인 구분 미기록</p><ul class="arch-ports"><li class="arch-port arch-confirmed arch-incoming" data-link="1"><svg width="28" height="14" viewBox="0 0 28 14" aria-hidden="true"><path class="arch-wire" d="M1 7H26"/><path class="arch-tip" d="m21 2 5 5-5 5"/></svg><span>#1 접종 기록 입력</span></li><li class="arch-port arch-check arch-outgoing" data-link="2"><svg width="28" height="14" viewBox="0 0 28 14" aria-hidden="true"><path class="arch-wire" d="M1 7H26"/><path class="arch-tip" d="m21 2 5 5-5 5"/></svg><span>#2 다음 접종일과 번호 / 확인 필요</span></li><li class="arch-port arch-confirmed arch-outgoing" data-link="4"><svg width="28" height="14" viewBox="0 0 28 14" aria-hidden="true"><path class="arch-wire" d="M1 7H26"/><path class="arch-tip" d="m21 2 5 5-5 5"/></svg><span>#4 다음 접종일</span></li></ul></article><article class="arch-node arch-unknown arch-decided"><p class="arch-node-type">처리</p><div class="arch-node-main"><strong>알림 문자 보내기</strong><span class="arch-status">정해짐</span></div><p class="arch-mode-note">온라인, 오프라인 구분 미기록</p><ul class="arch-ports"><li class="arch-port arch-check arch-incoming" data-link="2"><svg width="28" height="14" viewBox="0 0 28 14" aria-hidden="true"><path class="arch-wire" d="M1 7H26"/><path class="arch-tip" d="m21 2 5 5-5 5"/></svg><span>#2 접종 기록 / 확인 필요</span></li><li class="arch-port arch-confirmed arch-outgoing" data-link="3"><svg width="28" height="14" viewBox="0 0 28 14" aria-hidden="true"><path class="arch-wire" d="M1 7H26"/><path class="arch-tip" d="m21 2 5 5-5 5"/></svg><span>#3 알림 문자와 링크</span></li></ul></article><article class="arch-node arch-unknown arch-decided"><p class="arch-node-type">처리</p><div class="arch-node-main"><strong>다음 접종일 계산</strong><span class="arch-status">정해짐</span></div><p class="arch-mode-note">온라인, 오프라인 구분 미기록</p></article><article class="arch-node arch-unknown arch-decided"><p class="arch-node-type">외부 통로</p><div class="arch-node-main"><strong>알림 문자</strong><span class="arch-status">정해짐</span></div><p class="arch-mode-note">온라인, 오프라인 구분 미기록</p><ul class="arch-ports"><li class="arch-port arch-confirmed arch-incoming" data-link="3"><svg width="28" height="14" viewBox="0 0 28 14" aria-hidden="true"><path class="arch-wire" d="M1 7H26"/><path class="arch-tip" d="m21 2 5 5-5 5"/></svg><span>#3 알림 문자 보내기</span></li></ul></article></div></div></details><p class="arch-counts">정보 이동 표시 4건, 연결 확인 필요 1건.</p><h4 class="arch-unresolved-title">연결 확인 필요</h4><ul class="arch-unresolved"><li>알림 문자 &#8594; 보호자 (알림 문자)</li></ul><details class="arch-routes"><summary>연결 상세</summary><ol><li value="1">접종 기록 입력 &#8594; 접종 기록 (접종 기록)</li><li value="2">접종 기록 &#8594; 알림 문자 보내기 (다음 접종일과 번호) / 연결 확인 필요</li><li value="3">알림 문자 보내기 &#8594; 알림 문자 (알림 문자와 링크)</li><li value="4">접종 기록 &#8594; 다음 접종일 (다음 접종일)</li><li value="5">접종 기록 입력 &#8594; 다음 접종일 정하기 / 연결 확인 필요</li><li value="6">다음 접종일 정하기 &#8594; 기록 저장됨 / 연결 확인 필요</li><li value="7">알림 문자 보내기 &#8594; 다음 접종일 / 연결 확인 필요</li><li value="8">다음 접종일 &#8594; 병원에 전화해 예약 / 연결 확인 필요</li><li value="9">병원에 전화해 예약 &#8594; 접종 예약함</li></ol></details><p class="arch-foot"><a href="#fig-data">정보 이동과 보존 기간 보기</a></p></figure>
+</div><div class="view-panel" id="structure-components">
+<svg class="fig struct narrow" role="img" aria-label="네 구성품" viewBox="0 0 356 646" width="356" height="646"><rect class="band" x="0.5" y="0.5" width="355" height="191.2"/><text class="t" x="10" y="21.65" font-weight="600">UI</text><text class="m" x="10" y="39.85">사용자가 보는 화면</text><rect class="bx" x="10" y="50.4" width="336" height="32.2" rx="2"/><text class="t" x="18" y="71.05">접종 기록 입력 화면</text><rect class="bx" x="10" y="90.6" width="336" height="32.2" rx="2"/><text class="t" x="18" y="111.25">다음 접종일 화면</text><rect class="bx warn" x="10" y="130.8" width="336" height="50.4" rx="2"/><text class="t" x="18" y="151.45">문자를 지운 뒤 확인하는 길</text><a href="#q1"><text class="w" x="18" y="169.65">질문 1, 선택 필요</text></a><rect class="band" x="0.5" y="203.7" width="355" height="135"/><text class="t" x="10" y="224.85" font-weight="600">디자인</text><text class="m" x="10" y="243.05">보이는 모습</text><text class="t" x="10" y="269.25" font-weight="600">디자인 스튜디오가 맡는 범위</text><rect class="bx warn" x="10" y="277.8" width="336" height="50.4" rx="2"/><text class="t" x="18" y="298.45">기본 표시 규칙</text><a href="#p1"><text class="w" x="18" y="316.65">제안 1, 확인 필요</text></a><rect class="band" x="0.5" y="350.7" width="355" height="110.8"/><text class="t" x="10" y="371.85" font-weight="600">구조</text><text class="m" x="10" y="390.05">순서와 규칙</text><rect class="bx warn" x="10" y="400.6" width="336" height="50.4" rx="2"/><text class="t" x="18" y="421.25">접종 종류별 간격 표</text><a href="#p3"><text class="w" x="18" y="439.45">제안 3, 확인 필요</text></a><rect class="band" x="0.5" y="473.5" width="355" height="181"/><text class="t" x="10" y="494.65" font-weight="600">백엔드</text><text class="m" x="10" y="512.85">저장과 처리</text><path class="bx" d="M10 528.4 A168 5 0 0 1 346 528.4 L346 558.6 A168 5 0 0 1 10 558.6 Z"/><path class="bx nofill" d="M10 528.4 A168 5 0 0 0 346 528.4"/><text class="t" x="18" y="552.05">접종 기록</text><rect class="bx" x="10" y="571.6" width="336" height="32.2" rx="2"/><text class="t" x="18" y="592.25">알림 문자 보내기</text><rect class="bx" x="10" y="611.8" width="336" height="32.2" rx="2"/><text class="t" x="18" y="632.45">다음 접종일 계산</text></svg>
+<svg class="fig struct wide" role="img" aria-label="네 구성품" viewBox="0 0 1240 193.2" width="1240" height="193.2"><rect class="band" x="0.5" y="0.5" width="294" height="191.2"/><text class="t" x="10" y="21.65" font-weight="600">UI</text><text class="m" x="10" y="39.85">사용자가 보는 화면</text><rect class="bx" x="10" y="50.4" width="275" height="32.2" rx="2"/><text class="t" x="18" y="71.05">접종 기록 입력 화면</text><rect class="bx" x="10" y="90.6" width="275" height="32.2" rx="2"/><text class="t" x="18" y="111.25">다음 접종일 화면</text><rect class="bx warn" x="10" y="130.8" width="275" height="50.4" rx="2"/><text class="t" x="18" y="151.45">문자를 지운 뒤 확인하는 길</text><a href="#q1"><text class="w" x="18" y="169.65">질문 1, 선택 필요</text></a><rect class="band" x="315.5" y="0.5" width="294" height="191.2"/><text class="t" x="325" y="21.65" font-weight="600">디자인</text><text class="m" x="325" y="39.85">보이는 모습</text><text class="t" x="325" y="66.05" font-weight="600">디자인 스튜디오가 맡는 범위</text><rect class="bx warn" x="325" y="74.6" width="275" height="50.4" rx="2"/><text class="t" x="333" y="95.25">기본 표시 규칙</text><a href="#p1"><text class="w" x="333" y="113.45">제안 1, 확인 필요</text></a><rect class="band" x="630.5" y="0.5" width="294" height="191.2"/><text class="t" x="640" y="21.65" font-weight="600">구조</text><text class="m" x="640" y="39.85">순서와 규칙</text><rect class="bx warn" x="640" y="50.4" width="275" height="50.4" rx="2"/><text class="t" x="648" y="71.05">접종 종류별 간격 표</text><a href="#p3"><text class="w" x="648" y="89.25">제안 3, 확인 필요</text></a><rect class="band" x="945.5" y="0.5" width="294" height="191.2"/><text class="t" x="955" y="21.65" font-weight="600">백엔드</text><text class="m" x="955" y="39.85">저장과 처리</text><path class="bx" d="M955 55.4 A137.5 5 0 0 1 1230 55.4 L1230 85.6 A137.5 5 0 0 1 955 85.6 Z"/><path class="bx nofill" d="M955 55.4 A137.5 5 0 0 0 1230 55.4"/><text class="t" x="963" y="79.05">접종 기록</text><rect class="bx" x="955" y="98.6" width="275" height="32.2" rx="2"/><text class="t" x="963" y="119.25">알림 문자 보내기</text><rect class="bx" x="955" y="138.8" width="275" height="32.2" rx="2"/><text class="t" x="963" y="159.45">다음 접종일 계산</text></svg>
+</div><div class="view-panel" id="structure-relations">
+<svg class="fig struct narrow" role="img" aria-label="구성품 사이의 관계" viewBox="0 0 356 219.8" width="356" height="219.8"><text class="t" x="10" y="21.65" font-weight="600">구성품 사이의 관계</text><text class="t" x="10" y="45.85" font-weight="600">UI</text><text class="t" x="346" y="45.85" font-weight="600" text-anchor="end">백엔드</text><path class="ln" d="M37.292 41.3 L296.66 41.3"/><path class="ah" d="M288.66 37.3 L296.66 41.3 L288.66 45.3 Z"/><text class="m" x="10" y="64.05">기록을 저장</text><text class="t" x="10" y="92.25" font-weight="600">백엔드</text><text class="t" x="346" y="92.25" font-weight="600" text-anchor="end">UI</text><path class="ln" d="M59.34 87.7 L318.708 87.7"/><path class="ah" d="M310.708 83.7 L318.708 87.7 L310.708 91.7 Z"/><text class="m" x="10" y="110.45">다음 접종일을 보여 줌</text><text class="t" x="10" y="138.65" font-weight="600">디자인</text><text class="t" x="346" y="138.65" font-weight="600" text-anchor="end">UI</text><path class="ln" d="M59.34 134.1 L318.708 134.1"/><path class="ah" d="M310.708 130.1 L318.708 134.1 L310.708 138.1 Z"/><text class="m" x="10" y="156.85">표시 규칙</text><text class="t" x="10" y="185.05" font-weight="600">구조</text><text class="t" x="346" y="185.05" font-weight="600" text-anchor="end">백엔드</text><path class="ln" d="M45.56 180.5 L296.66 180.5"/><path class="ah" d="M288.66 176.5 L296.66 180.5 L288.66 184.5 Z"/><text class="m" x="10" y="203.25">간격 표</text><rect class="band structure-relations" x="0.5" y="0.5" width="355" height="217.8"/></svg>
+<svg class="fig struct wide" role="img" aria-label="구성품 사이의 관계" viewBox="0 0 1240 201.2" width="1240" height="201.2"><text class="t" x="10" y="21.65" font-weight="600">구성품 사이의 관계</text><text class="m" x="147.5" y="45.85" text-anchor="middle">UI</text><text class="m" x="462.5" y="45.85" text-anchor="middle">디자인</text><text class="m" x="777.5" y="45.85" text-anchor="middle">구조</text><text class="m" x="1092.5" y="45.85" text-anchor="middle">백엔드</text><text class="t" x="620" y="68.05" text-anchor="middle">기록을 저장</text><path class="ln" d="M147.5 78.6 L1092.5 78.6"/><path class="ah" d="M1084.5 74.6 L1092.5 78.6 L1084.5 82.6 Z"/><text class="t" x="620" y="104.25" text-anchor="middle">다음 접종일을 보여 줌</text><path class="ln" d="M1092.5 114.8 L147.5 114.8"/><path class="ah" d="M155.5 110.8 L147.5 114.8 L155.5 118.8 Z"/><text class="t" x="305" y="140.45" text-anchor="middle">표시 규칙</text><path class="ln" d="M462.5 151 L147.5 151"/><path class="ah" d="M155.5 147 L147.5 151 L155.5 155 Z"/><text class="t" x="935" y="176.65" text-anchor="middle">간격 표</text><path class="ln" d="M777.5 187.2 L1092.5 187.2"/><path class="ah" d="M1084.5 183.2 L1092.5 187.2 L1084.5 191.2 Z"/><rect class="band structure-relations" x="0.5" y="0.5" width="1239" height="199.2"/></svg>
+</div></div></section>
+</details>
+<details class="brief-drawer"><summary>그림 3: 데이터 이동</summary>
+<section class="figsec" id="fig-data"><h2>그림 3. 정보는 어디로 가는가</h2>
+<p class="sum">기록은 저장소로 가고 문자와 날짜 화면이 그것을 읽는다.</p>
+<details class="data-sequence"><summary>정보 이동 순서도</summary>
+<p class="agg"><b>정보 이동 5개, 저장 자리 1곳, 보존 기간 정해지지 않음 0곳</b><span class="note">화살표마다 전달하는 정보를 적었습니다. 저장되는 곳마다 아래에 보존 기간을 적었습니다.</span></p>
+<svg class="fig data narrow" role="img" aria-label="그림 3. 정보는 어디로 가는가" viewBox="0 0 356 539.4" width="356" height="539.4"><text class="t" x="0" y="13.65" font-weight="600">병원 직원</text><text class="t" x="24" y="37.85">접종 기록</text><path class="ln" d="M10 20.2 L10 46.4"/><path class="ah" d="M6 38.4 L10 46.4 L14 38.4 Z"/><path class="bx" d="M0 53.4 A106.8 5 0 0 1 213.6 53.4 L213.6 83.6 A106.8 5 0 0 1 0 83.6 Z"/><path class="bx nofill" d="M0 53.4 A106.8 5 0 0 0 213.6 53.4"/><text class="t" x="8" y="77.05">접종 기록</text><text class="m" x="0" y="104.25">보존: 병원 직원이 지울 때까지 (제안)</text><path class="bx" d="M0 131.8 A106.8 5 0 0 1 213.6 131.8 L213.6 162 A106.8 5 0 0 1 0 162 Z"/><path class="bx nofill" d="M0 131.8 A106.8 5 0 0 0 213.6 131.8"/><text class="t" x="8" y="155.45">접종 기록</text><text class="t" x="24" y="186.65">다음 접종일과 번호</text><a href="#p4"><text class="w" x="24" y="204.85">제안 4, 확인 필요</text></a><path class="ln dash" d="M10 169 L10 213.4"/><path class="ah" d="M6 205.4 L10 213.4 L14 205.4 Z"/><rect class="bx" x="0" y="215.4" width="213.6" height="32.2" rx="2"/><text class="t" x="8" y="236.05">알림 문자 보내기</text><rect class="bx" x="0" y="265.6" width="213.6" height="32.2" rx="2"/><text class="t" x="8" y="286.25">알림 문자 보내기</text><text class="t" x="24" y="317.45">알림 문자와 링크</text><path class="ln" d="M10 299.8 L10 326"/><path class="ah" d="M6 318 L10 326 L14 318 Z"/><text class="t" x="0" y="341.65">서비스 밖 채널: 알림 문자</text><text class="t" x="0" y="377.85">서비스 밖 채널: 알림 문자</text><text class="t" x="24" y="402.05">알림 문자</text><path class="ln" d="M10 384.4 L10 410.6"/><path class="ah" d="M6 402.6 L10 410.6 L14 402.6 Z"/><text class="t" x="0" y="426.25" font-weight="600">보호자</text><path class="bx" d="M0 453.8 A106.8 5 0 0 1 213.6 453.8 L213.6 484 A106.8 5 0 0 1 0 484 Z"/><path class="bx nofill" d="M0 453.8 A106.8 5 0 0 0 213.6 453.8"/><text class="t" x="8" y="477.45">접종 기록</text><text class="t" x="24" y="508.65">다음 접종일</text><path class="ln" d="M10 491 L10 517.2"/><path class="ah" d="M6 509.2 L10 517.2 L14 509.2 Z"/><text class="t" x="0" y="532.85" font-weight="600">보호자</text></svg>
+<svg class="fig data wide" role="img" aria-label="그림 3. 정보는 어디로 가는가" viewBox="0 0 1240 299.6" width="1240" height="299.6"><text class="t" x="124" y="20.65" font-weight="600" text-anchor="middle">병원 직원</text><path class="bx" d="M254 5 A118 5 0 0 1 490 5 L490 35.2 A118 5 0 0 1 254 35.2 Z"/><path class="bx nofill" d="M254 5 A118 5 0 0 0 490 5"/><text class="t" x="372" y="28.65" text-anchor="middle">접종 기록</text><text class="m" x="372" y="55.85" text-anchor="middle">보존: 병원 직원이 지울 때까지 (제안)</text><rect class="bx" x="502" y="0" width="236" height="32.2" rx="2"/><text class="t" x="620" y="20.65" text-anchor="middle">알림 문자 보내기</text><text class="m" x="868" y="13.65" text-anchor="middle">서비스 밖 채널</text><text class="t" x="868" y="31.85" font-weight="600" text-anchor="middle">알림 문자</text><text class="t" x="1116" y="20.65" font-weight="600" text-anchor="middle">보호자</text><text class="t" x="248" y="88.05" text-anchor="middle">접종 기록</text><path class="ln" d="M124 98.6 L372 98.6"/><path class="ah" d="M364 94.6 L372 98.6 L364 102.6 Z"/><text class="t" x="496" y="130.25" text-anchor="middle">다음 접종일과 번호</text><path class="ln dash" d="M372 140.8 L620 140.8"/><path class="ah" d="M612 136.8 L620 140.8 L612 144.8 Z"/><a href="#p4"><text class="w" x="496" y="160.45" text-anchor="middle">제안 4, 확인 필요</text></a><text class="t" x="744" y="190.65" text-anchor="middle">알림 문자와 링크</text><path class="ln" d="M620 201.2 L868 201.2"/><path class="ah" d="M860 197.2 L868 201.2 L860 205.2 Z"/><text class="t" x="992" y="232.85" text-anchor="middle">알림 문자</text><path class="ln" d="M868 243.4 L1116 243.4"/><path class="ah" d="M1108 239.4 L1116 243.4 L1108 247.4 Z"/><text class="t" x="744" y="275.05" text-anchor="middle">다음 접종일</text><path class="ln" d="M372 285.6 L1116 285.6"/><path class="ah" d="M1108 281.6 L1116 285.6 L1108 289.6 Z"/><path class="gd" d="M124 64.4 L124 297.6"/><path class="gd" d="M372 64.4 L372 297.6"/><path class="gd" d="M620 64.4 L620 297.6"/><path class="gd" d="M868 64.4 L868 297.6"/><path class="gd" d="M1116 64.4 L1116 297.6"/></svg>
+</details></section>
+</details>
+<details class="brief-drawer"><summary>그림 4: 의도와 경험</summary>
+<section class="figsec" id="fig-intent"><h2>그림 4. 의도대로 겪게 되는가</h2>
+<svg class="fig bar narrow" role="img" aria-label="그림 4. 의도대로 겪게 되는가" viewBox="0 0 356 58.4" width="356" height="58.4"><rect class="seg warn" x="0" y="0" width="354" height="12"/><rect class="seg risk" x="0" y="21" width="12" height="12"/><path class="tri" d="M18 32 L24 21 L30 32 Z"/><text class="r" x="34" y="31.65" font-weight="600">의도와 다름 0줄</text><rect class="seg warn" x="151.216" y="21" width="12" height="12"/><text class="t" x="169.216" y="31.65" font-weight="600">정해지지 않음 4줄</text><rect class="seg ok" x="0" y="41.2" width="12" height="12"/><text class="t" x="18" y="51.85" font-weight="600">일치 0줄</text></svg>
+<svg class="fig bar wide" role="img" aria-label="그림 4. 의도대로 겪게 되는가" viewBox="0 0 1240 38.2" width="1240" height="38.2"><rect class="seg warn" x="0" y="0" width="1238" height="12"/><rect class="seg risk" x="0" y="21" width="12" height="12"/><path class="tri" d="M18 32 L24 21 L30 32 Z"/><text class="r" x="34" y="31.65" font-weight="600">의도와 다름 0줄</text><rect class="seg warn" x="151.216" y="21" width="12" height="12"/><text class="t" x="169.216" y="31.65" font-weight="600">정해지지 않음 4줄</text><rect class="seg ok" x="300.212" y="21" width="12" height="12"/><text class="t" x="318.212" y="31.65" font-weight="600">일치 0줄</text></svg>
+
+<details class="intent-details"><summary>대조 상세</summary>
+<p class="sum">문자를 지운 보호자가 날짜를 다시 볼 길은 정해지지 않았다. 알림 시점은 제안이고, 예약 시기는 확인되지 않은 짐작이다.</p>
+<p class="agg"><b>일치 0줄, 의도와 다름 0줄, 정해지지 않음 4줄</b><span class="note">원하는 것, 서비스가 따르는 규칙, 사용자가 겪는 일을 나란히 놓았습니다.</span></p>
+<article class="intent-row" data-alignment="unverified"><p class="intent-marks"><a class="intent-status" href="#p6">정해지지 않음</a> <a class="intent-reference" href="#p6">제안 6, 확인 필요</a></p><dl class="intent-comparison"><div><dt>원하는 것</dt><dd>병원이 기록을 올린다</dd></div><div><dt>서비스 규칙</dt><dd>한 화면에서 네 칸을 올린다</dd></div><div><dt>사용자가 겪는 일</dt><dd>저장하면 다음 접종일이 나온다</dd></div></dl><p class="intent-note">저장 뒤 안내는 제안이다.</p></article><article class="intent-row" data-alignment="blank"><p class="intent-marks"><a class="intent-status" href="#q1">정해지지 않음</a> <a class="intent-reference" href="#q1">질문 1, 선택 필요</a></p><dl class="intent-comparison"><div><dt>원하는 것</dt><dd>보호자가 다음 접종일을 확인한다</dd></div><div><dt>서비스 규칙</dt><dd>링크로 여는 화면, 지운 뒤의 길은 미정</dd></div><div><dt>사용자가 겪는 일</dt><dd>링크를 누르면 날짜가 보인다</dd></div></dl><p class="intent-note">문자를 지운 보호자가 날짜를 다시 볼 길이 없다.</p></article><article class="intent-row" data-alignment="unverified"><p class="intent-marks"><a class="intent-status" href="#p2">정해지지 않음</a> <a class="intent-reference" href="#p2">제안 2, 확인 필요</a> <a class="intent-reference" href="#p4">제안 4, 확인 필요</a></p><dl class="intent-comparison"><div><dt>원하는 것</dt><dd>날이 다가오면 알린다</dd></div><div><dt>서비스 규칙</dt><dd>동의한 번호로 일주일 전 (제안)</dd></div><div><dt>사용자가 겪는 일</dt><dd>문자를 받고 링크를 누른다</dd></div></dl><p class="intent-note">알림 시점과 동의 받는 방식은 제안이다.</p></article><article class="intent-row" data-alignment="unverified"><p class="intent-marks"><a class="intent-status" href="#h1">정해지지 않음</a> <a class="intent-reference" href="#h1">가설 1, 확인 필요</a></p><dl class="intent-comparison"><div><dt>원하는 것</dt><dd>보호자가 전화로 예약한다</dd></div><div><dt>서비스 규칙</dt><dd>알림을 받은 주에 예약한다는 짐작</dd></div><div><dt>사용자가 겪는 일</dt><dd>날짜를 본 뒤 병원에 전화한다</dd></div></dl><p class="intent-note">예약 시기는 확인되지 않은 짐작이다.</p></article>
+
+</details>
+</section>
+</details>
+<details class="brief-drawer"><summary>화면 상세</summary>
+<section id="screens"><details class="sec"><summary>화면 컨셉</summary><p class="note">화면마다 담을 것을 블록으로 적었습니다. 시각 디자인은 디자인 스튜디오에서 합니다.</p>
+<p>표시 규칙: 표시 규칙(색, 글자 크기)을 정한 자료가 없습니다. 디자인 스튜디오가 정할 때까지 기본값을 씁니다.</p>
+<p>디자인 스튜디오가 맡음:</p><ul><li>두 화면의 글자 크기와 색</li></ul>
+</details></section>
+</details>
+<details class="brief-drawer"><summary>회차 기록</summary>
+<section id="round"><h2>이번에 답할 것 (1회차)</h2>
+<p class="sum">열린 핵심 질문 1건 가운데 이번에 답할 질문은 1건입니다. 착수 범위를 막는 질문 1건 가운데 1건이 이번 회차에 있습니다.</p>
+<p><a href="#brief-decisions">지금 정할 것</a></p>
+<details><summary>답안 양식</summary><p class="note">아래 글자를 복사해 채운 뒤 에이전트에게 줍니다. 에이전트는 답을 글자 그대로 새 원문 파일로 저장합니다.</p><pre class="form" id="round-form">Uigwe 답안
+서비스: 반려동물 예방접종 알림
+계약 버전: 1
+회차: 1
+쓰는 법: 고른 안 줄에는 안 번호 하나나 "맞는 안 없음"을 적습니다. 의견 줄에는 무엇이든 적습니다. 비워 둔 줄은 답하지 않은 것으로 남습니다. 줄 이름과 [답할 것 N] 줄은 고치지 않습니다.
+
+[답할 것 1] 알림 문자를 지운 보호자는 다음 접종일을 어디서 확인합니까? (페이지의 질문 1)
+1안 (추천): 병원에 전화해 묻는다
+2안: 휴대폰 번호로 다음 접종일을 찾는 화면을 둔다
+고른 안:
+의견:
+</pre></details></section>
+</details>
+<details class="brief-drawer"><summary>원문 근거</summary>
+<section id="evidence"><details class="sec"><summary>근거</summary><p class="note">그림이 기대는 사용자 원문과 계약 기록입니다. 내부 id 는 여기에만 둡니다.</p>
+<p class="exec-format">블록이 기록된 화면 2개가 있어 화면 모형으로 설명합니다.</p>
+<h3>요구</h3>
+<div class="card" id="REQ-1"><p><b>REQ-1</b> 필수, 유효</p><p>병원 직원은 접종을 마친 반려동물의 이름, 접종 종류, 접종일, 보호자 휴대폰 번호를 올린다.</p><p class="m">접종이 끝난 뒤 병원 직원이 한 반려동물의 기록 한 건을 입력한다.</p><p>근거: <a href="#EX-4">EX-4</a></p></div>
+<div class="card" id="REQ-2"><p><b>REQ-2</b> 필수, 유효</p><p>서비스는 접종 종류별 간격으로 다음 접종일을 정한다.</p><p class="m">다음 접종일은 사람이 넣지 않고 서비스가 접종 종류와 접종일로 계산한다.</p><p>근거: <a href="#EX-5">EX-5</a></p></div>
+<div class="card" id="REQ-3"><p><b>REQ-3</b> 필수, 유효</p><p>다음 접종일이 다가오면 서비스가 보호자에게 알림 문자를 보낸다.</p><p class="m">알림은 서비스가 스스로 보낸다. 며칠 전에 보내는지는 원문에 없다.</p><p>근거: <a href="#EX-6">EX-6</a></p></div>
+<div class="card" id="REQ-4"><p><b>REQ-4</b> 필수, 유효</p><p>알림은 보호자가 동의한 번호로만 보낸다.</p><p class="m">동의하지 않은 보호자의 번호로는 알림을 보내지 않는다.</p><p>근거: <a href="#EX-7">EX-7</a></p></div>
+<div class="card" id="REQ-5"><p><b>REQ-5</b> 필수, 유효</p><p>보호자는 알림 문자의 링크를 눌러 다음 접종일을 확인한다.</p><p class="m">알림 문자에 다음 접종일 화면으로 가는 링크가 있다.</p><p>근거: <a href="#EX-8">EX-8</a></p></div>
+<div class="card" id="REQ-6"><p><b>REQ-6</b> 필수, 유효</p><p>보호자는 병원에 전화해 접종을 예약한다.</p><p class="m">예약은 서비스 밖에서 전화로 한다.</p><p>근거: <a href="#EX-9">EX-9</a></p></div>
+<h3>결정</h3>
+<div class="card" id="DEC-1"><p><b>DEC-1</b> 접종 기록 입력 (확정)</p><p>병원 직원이 접종을 마친 반려동물의 이름, 접종 종류, 접종일, 보호자 휴대폰 번호를 한 화면에서 올린다.</p>
+<blockquote><a href="#EX-4">EX-4</a> 병원 직원은 접종을 마친 반려동물의 이름, 접종 종류, 접종일, 보호자 휴대폰 번호를 올린다.</blockquote>
+<p>요구: <a href="#REQ-1">REQ-1</a></p></div>
+<div class="card" id="DEC-2"><p><b>DEC-2</b> 다음 접종일 계산 (확정)</p><p>서비스가 접종 종류별 간격으로 다음 접종일을 정한다.</p>
+<blockquote><a href="#EX-5">EX-5</a> 서비스는 접종 종류별 간격으로 다음 접종일을 정한다.</blockquote>
+<p>요구: <a href="#REQ-2">REQ-2</a></p></div>
+<div class="card" id="DEC-3"><p><b>DEC-3</b> 알림 문자 (확정)</p><p>다음 접종일이 다가오면 서비스가 보호자가 동의한 번호로만 알림 문자를 보낸다.</p>
+<blockquote><a href="#EX-6">EX-6</a> 다음 접종일이 다가오면 서비스가 보호자에게 알림 문자를 보낸다.</blockquote>
+<blockquote><a href="#EX-7">EX-7</a> 알림은 보호자가 동의한 번호로만 보낸다.</blockquote>
+<p>요구: <a href="#REQ-3">REQ-3</a>, <a href="#REQ-4">REQ-4</a></p></div>
+<div class="card" id="DEC-4"><p><b>DEC-4</b> 다음 접종일 화면 (확정)</p><p>알림 문자의 링크를 누르면 다음 접종일을 보여 주는 화면이 열린다.</p>
+<blockquote><a href="#EX-8">EX-8</a> 보호자는 알림 문자의 링크를 눌러 다음 접종일을 확인한다.</blockquote>
+<p>요구: <a href="#REQ-5">REQ-5</a></p></div>
+<div class="card" id="DEC-5"><p><b>DEC-5</b> 예약은 전화로 (확정)</p><p>보호자는 병원에 전화해 접종을 예약한다. 예약은 서비스 밖에서 한다.</p>
+<blockquote><a href="#EX-9">EX-9</a> 보호자는 병원에 전화해 접종을 예약한다.</blockquote>
+<p>요구: <a href="#REQ-6">REQ-6</a></p></div>
+<div class="card" id="DEC-6"><p><b>DEC-6</b> 기본 표시 규칙 (제안, 확인 필요)</p><p>디자인 스튜디오가 정하기 전까지 기본 표시 규칙(글자 크기, 색)을 쓴다.</p>
+<p>요구: <a href="#REQ-1">REQ-1</a>, <a href="#REQ-5">REQ-5</a></p></div>
+<div class="card" id="DEC-7"><p><b>DEC-7</b> 동의한 번호만 올림 (제안, 확인 필요)</p><p>병원 직원은 보호자가 알림에 동의했을 때만 휴대폰 번호를 넣는다. 동의하지 않으면 번호 칸을 비우고, 그 반려동물에게는 알림을 보내지 않는다.</p>
+<blockquote><a href="#EX-7">EX-7</a> 알림은 보호자가 동의한 번호로만 보낸다.</blockquote>
+<p>요구: <a href="#REQ-4">REQ-4</a></p></div>
+<div class="card" id="DEC-8"><p><b>DEC-8</b> 간격 표 (제안, 확인 필요)</p><p>접종 종류별 간격 표는 구현 때 병원이 준 표로 넣고, 서비스 화면에서는 고치지 않는다.</p>
+<blockquote><a href="#EX-5">EX-5</a> 서비스는 접종 종류별 간격으로 다음 접종일을 정한다.</blockquote>
+<p>요구: <a href="#REQ-2">REQ-2</a></p></div>
+<div class="card" id="DEC-9"><p><b>DEC-9</b> 알림 시점 (제안, 확인 필요)</p><p>알림 문자는 다음 접종일 일주일 전에 한 번 보낸다.</p>
+<blockquote><a href="#EX-6">EX-6</a> 다음 접종일이 다가오면 서비스가 보호자에게 알림 문자를 보낸다.</blockquote>
+<p>요구: <a href="#REQ-3">REQ-3</a></p></div>
+<div class="card" id="DEC-10"><p><b>DEC-10</b> 기록 보관 (제안, 확인 필요)</p><p>접종 기록은 병원 직원이 지울 때까지 보관한다.</p>
+<p>요구: <a href="#REQ-1">REQ-1</a></p></div>
+<div class="card" id="DEC-11"><p><b>DEC-11</b> 입력 결과 안내 (제안, 확인 필요)</p><p>빈 칸이 있으면 저장하지 않고 그 칸을 알린다. 같은 반려동물의 같은 날, 같은 종류 기록이 이미 있으면 저장하지 않고 알린다. 저장에 실패하면 넣은 값을 둔 채 다시 저장하게 한다. 저장하면 화면에 저장했다는 말과 다음 접종일을 보여 준다.</p>
+<p>요구: <a href="#REQ-1">REQ-1</a></p></div>
+<div class="card" id="DEC-12"><p><b>DEC-12</b> 화면을 열지 못할 때 (제안, 확인 필요)</p><p>다음 접종일 화면을 불러오지 못하면 다시 열어 보라는 말과 병원 전화번호를 보여 준다.</p>
+<p>요구: <a href="#REQ-5">REQ-5</a></p></div>
+<h3>가설</h3>
+<div class="card" id="HYP-1"><p><b>HYP-1</b> 경미, 확인 안 함</p><p>보호자는 대개 알림을 받은 주에 병원을 예약한다.</p><p class="m">PRD 참고의 '대개'가 붙은 문장으로, 확인된 규칙이 아니다.</p></div>
+<h3>사용자 유형</h3>
+<div class="card" id="UT-1"><p><b>UT-1</b> 보호자</p><p>반려동물을 데리고 병원에 오고 알림 문자를 받는 사람.</p><p>근거: <a href="#EX-2">EX-2</a></p></div>
+<div class="card" id="UT-2"><p><b>UT-2</b> 병원 직원</p><p>접종을 마친 뒤 기록을 올리는 사람.</p><p>근거: <a href="#EX-3">EX-3</a></p></div>
+<h3>사용자 조건</h3>
+<div class="card" id="UC-1"><p><b>UC-1</b> <a href="#UT-2">UT-2</a></p><p>접종을 마친 반려동물과 보호자를 앞에 두고 기록을 올린다.</p></div>
+<div class="card" id="UC-2"><p><b>UC-2</b> <a href="#UT-1">UT-1</a></p><p>다음 접종일이 다가와 알림 문자를 받는다.</p></div>
+<h3>사용자 원문</h3><p class="m">모든 인용은 출처에서 글자 그대로 옮겼습니다. 위치는 줄과 칸입니다.</p>
+<div class="card" id="EX-1"><p><b>EX-1</b> prd.md:5:1</p><blockquote>동물병원은 접종을 마친 반려동물의 다음 접종일을 보호자에게 미리 알려 주고 싶다.</blockquote><p>인용한 곳: -</p></div>
+<div class="card" id="EX-2"><p><b>EX-2</b> prd.md:10:3</p><blockquote>보호자: 반려동물을 데리고 병원에 오는 사람</blockquote><p>인용한 곳: <a href="#UT-1">UT-1</a></p></div>
+<div class="card" id="EX-3"><p><b>EX-3</b> prd.md:11:3</p><blockquote>병원 직원: 접종을 마친 뒤 기록을 올리는 사람</blockquote><p>인용한 곳: <a href="#UT-2">UT-2</a></p></div>
+<div class="card" id="EX-4"><p><b>EX-4</b> prd.md:15:4</p><blockquote>병원 직원은 접종을 마친 반려동물의 이름, 접종 종류, 접종일, 보호자 휴대폰 번호를 올린다.</blockquote><p>인용한 곳: <a href="#REQ-1">REQ-1</a>, <a href="#DEC-1">DEC-1</a></p></div>
+<div class="card" id="EX-5"><p><b>EX-5</b> prd.md:16:4</p><blockquote>서비스는 접종 종류별 간격으로 다음 접종일을 정한다.</blockquote><p>인용한 곳: <a href="#REQ-2">REQ-2</a>, <a href="#DEC-2">DEC-2</a>, <a href="#DEC-8">DEC-8</a></p></div>
+<div class="card" id="EX-6"><p><b>EX-6</b> prd.md:17:4</p><blockquote>다음 접종일이 다가오면 서비스가 보호자에게 알림 문자를 보낸다.</blockquote><p>인용한 곳: <a href="#REQ-3">REQ-3</a>, <a href="#DEC-3">DEC-3</a>, <a href="#DEC-9">DEC-9</a></p></div>
+<div class="card" id="EX-7"><p><b>EX-7</b> prd.md:18:4</p><blockquote>알림은 보호자가 동의한 번호로만 보낸다.</blockquote><p>인용한 곳: <a href="#REQ-4">REQ-4</a>, <a href="#DEC-3">DEC-3</a>, <a href="#DEC-7">DEC-7</a></p></div>
+<div class="card" id="EX-8"><p><b>EX-8</b> prd.md:19:4</p><blockquote>보호자는 알림 문자의 링크를 눌러 다음 접종일을 확인한다.</blockquote><p>인용한 곳: <a href="#REQ-5">REQ-5</a>, <a href="#DEC-4">DEC-4</a></p></div>
+<div class="card" id="EX-9"><p><b>EX-9</b> prd.md:20:4</p><blockquote>보호자는 병원에 전화해 접종을 예약한다.</blockquote><p>인용한 곳: <a href="#REQ-6">REQ-6</a>, <a href="#DEC-5">DEC-5</a></p></div>
+<div class="card" id="EX-10"><p><b>EX-10</b> prd.md:24:1</p><blockquote>보호자는 대개 알림을 받은 주에 병원을 예약한다.</blockquote><p>인용한 곳: -</p></div>
+<h3 id="checker">검사 결과</h3>
+<p>통과: 기록이 서로 맞고 모든 인용이 원문과 같습니다.</p>
+<h3 id="ids">이 계약에 쓴 id</h3><div class="tbl"><table><tr><th>id</th><th>항목</th></tr>
+<tr id="CH-1"><td>CH-1</td><td>채널: 알림 문자</td></tr>
+<tr id="DATA-1"><td>DATA-1</td><td>데이터: 접종 기록</td></tr>
+<tr id="DATA-2"><td>DATA-2</td><td>데이터: 알림 문자</td></tr>
+<tr><td>DEC-1</td><td>결정: 접종 기록 입력</td></tr>
+<tr><td>DEC-2</td><td>결정: 다음 접종일 계산</td></tr>
+<tr><td>DEC-3</td><td>결정: 알림 문자</td></tr>
+<tr><td>DEC-4</td><td>결정: 다음 접종일 화면</td></tr>
+<tr><td>DEC-5</td><td>결정: 예약은 전화로</td></tr>
+<tr><td>DEC-6</td><td>결정: 기본 표시 규칙</td></tr>
+<tr><td>DEC-7</td><td>결정: 동의한 번호만 올림</td></tr>
+<tr><td>DEC-8</td><td>결정: 간격 표</td></tr>
+<tr><td>DEC-9</td><td>결정: 알림 시점</td></tr>
+<tr><td>DEC-10</td><td>결정: 기록 보관</td></tr>
+<tr><td>DEC-11</td><td>결정: 입력 결과 안내</td></tr>
+<tr><td>DEC-12</td><td>결정: 화면을 열지 못할 때</td></tr>
+<tr><td>EX-1</td><td>원문 발췌: 동물병원은 접종을 마친 반려동물의 다음 접종일을 보호자에게 미리 알려 주고 싶다.</td></tr>
+<tr><td>EX-2</td><td>원문 발췌: 보호자: 반려동물을 데리고 병원에 오는 사람</td></tr>
+<tr><td>EX-3</td><td>원문 발췌: 병원 직원: 접종을 마친 뒤 기록을 올리는 사람</td></tr>
+<tr><td>EX-4</td><td>원문 발췌: 병원 직원은 접종을 마친 반려동물의 이름, 접종 종류, 접종일, 보호자 휴대폰 번호를 올린다.</td></tr>
+<tr><td>EX-5</td><td>원문 발췌: 서비스는 접종 종류별 간격으로 다음 접종일을 정한다.</td></tr>
+<tr><td>EX-6</td><td>원문 발췌: 다음 접종일이 다가오면 서비스가 보호자에게 알림 문자를 보낸다.</td></tr>
+<tr><td>EX-7</td><td>원문 발췌: 알림은 보호자가 동의한 번호로만 보낸다.</td></tr>
+<tr><td>EX-8</td><td>원문 발췌: 보호자는 알림 문자의 링크를 눌러 다음 접종일을 확인한다.</td></tr>
+<tr><td>EX-9</td><td>원문 발췌: 보호자는 병원에 전화해 접종을 예약한다.</td></tr>
+<tr><td>EX-10</td><td>원문 발췌: 보호자는 대개 알림을 받은 주에 병원을 예약한다.</td></tr>
+<tr id="FLOW-1"><td>FLOW-1</td><td>흐름 선: 접종 기록 올리기 → 다음 접종일 정하기</td></tr>
+<tr id="FLOW-2"><td>FLOW-2</td><td>흐름 선: 다음 접종일 정하기 → 기록 저장됨</td></tr>
+<tr id="FLOW-3"><td>FLOW-3</td><td>흐름 선: 알림 문자 보내기 → 다음 접종일 확인</td></tr>
+<tr id="FLOW-4"><td>FLOW-4</td><td>흐름 선: 다음 접종일 확인 → 병원에 전화해 예약</td></tr>
+<tr id="FLOW-5"><td>FLOW-5</td><td>흐름 선: 병원에 전화해 예약 → 접종 예약함</td></tr>
+<tr id="HAND-1"><td>HAND-1</td><td>디자인 인계: 두 화면의 글자 크기와 색</td></tr>
+<tr><td>HYP-1</td><td>가설: 보호자는 대개 알림을 받은 주에 병원을 예약한다.</td></tr>
+<tr id="LANE-1"><td>LANE-1</td><td>역할 레인: 병원 직원</td></tr>
+<tr id="LANE-2"><td>LANE-2</td><td>역할 레인: 서비스</td></tr>
+<tr id="LANE-3"><td>LANE-3</td><td>역할 레인: 보호자</td></tr>
+<tr id="LINE-1"><td>LINE-1</td><td>의도 줄: 저장 뒤 안내는 제안이다.</td></tr>
+<tr id="LINE-2"><td>LINE-2</td><td>의도 줄: 문자를 지운 보호자가 날짜를 다시 볼 길이 없다.</td></tr>
+<tr id="LINE-3"><td>LINE-3</td><td>의도 줄: 알림 시점과 동의 받는 방식은 제안이다.</td></tr>
+<tr id="LINE-4"><td>LINE-4</td><td>의도 줄: 예약 시기는 확인되지 않은 짐작이다.</td></tr>
+<tr id="MOVE-1"><td>MOVE-1</td><td>정보 이동: 접종 기록</td></tr>
+<tr id="MOVE-2"><td>MOVE-2</td><td>정보 이동: 다음 접종일과 번호</td></tr>
+<tr id="MOVE-3"><td>MOVE-3</td><td>정보 이동: 알림 문자와 링크</td></tr>
+<tr id="MOVE-4"><td>MOVE-4</td><td>정보 이동: 알림 문자</td></tr>
+<tr id="MOVE-5"><td>MOVE-5</td><td>정보 이동: 다음 접종일</td></tr>
+<tr id="OP-1"><td>OP-1</td><td>동작: 접종 기록 올리기</td></tr>
+<tr id="OP-2"><td>OP-2</td><td>동작: 다음 접종일 보기</td></tr>
+<tr id="OPEN-1"><td>OPEN-1</td><td>미결 질문: 알림 문자를 지운 보호자는 다음 접종일을 어디서 확인합니까?</td></tr>
+<tr id="OPEN-2"><td>OPEN-2</td><td>미결 질문: 다음 접종일 며칠 전에 알림을 보냅니까?</td></tr>
+<tr id="PART-1"><td>PART-1</td><td>구성품 항목: 접종 기록 입력 화면</td></tr>
+<tr id="PART-2"><td>PART-2</td><td>구성품 항목: 다음 접종일 화면</td></tr>
+<tr id="PART-3"><td>PART-3</td><td>구성품 항목: 문자를 지운 뒤 확인하는 길</td></tr>
+<tr id="PART-4"><td>PART-4</td><td>구성품 항목: 기본 표시 규칙</td></tr>
+<tr id="PART-5"><td>PART-5</td><td>구성품 항목: 접종 종류별 간격 표</td></tr>
+<tr id="PART-6"><td>PART-6</td><td>구성품 항목: 접종 기록</td></tr>
+<tr id="PART-7"><td>PART-7</td><td>구성품 항목: 알림 문자 보내기</td></tr>
+<tr id="PART-8"><td>PART-8</td><td>구성품 항목: 다음 접종일 계산</td></tr>
+<tr id="PERM-1"><td>PERM-1</td><td>권한: 접종 기록 올리기</td></tr>
+<tr id="PERM-2"><td>PERM-2</td><td>권한: 링크로 다음 접종일 보기</td></tr>
+<tr id="REC-1"><td>REC-1</td><td>복구: 넣은 값을 둔 채 다시 저장</td></tr>
+<tr id="REC-2"><td>REC-2</td><td>복구: 병원에 전화</td></tr>
+<tr><td>REQ-1</td><td>요구: 병원 직원은 접종을 마친 반려동물의 이름, 접종 종류, 접종일, 보호자 휴대폰 번호를 올린다.</td></tr>
+<tr><td>REQ-2</td><td>요구: 서비스는 접종 종류별 간격으로 다음 접종일을 정한다.</td></tr>
+<tr><td>REQ-3</td><td>요구: 다음 접종일이 다가오면 서비스가 보호자에게 알림 문자를 보낸다.</td></tr>
+<tr><td>REQ-4</td><td>요구: 알림은 보호자가 동의한 번호로만 보낸다.</td></tr>
+<tr><td>REQ-5</td><td>요구: 보호자는 알림 문자의 링크를 눌러 다음 접종일을 확인한다.</td></tr>
+<tr><td>REQ-6</td><td>요구: 보호자는 병원에 전화해 접종을 예약한다.</td></tr>
+<tr><td>SCR-1</td><td>화면: 접종 기록 입력</td></tr>
+<tr><td>SCR-2</td><td>화면: 다음 접종일</td></tr>
+<tr id="SRC-1"><td>SRC-1</td><td>출처 파일: prd.md</td></tr>
+<tr id="ST-1"><td>ST-1</td><td>상태: 접종을 마침</td></tr>
+<tr id="ST-2"><td>ST-2</td><td>상태: 기록이 저장됨</td></tr>
+<tr id="ST-3"><td>ST-3</td><td>상태: 저장 실패</td></tr>
+<tr id="ST-4"><td>ST-4</td><td>상태: 알림 문자를 받음</td></tr>
+<tr id="ST-5"><td>ST-5</td><td>상태: 다음 접종일을 봄</td></tr>
+<tr id="ST-6"><td>ST-6</td><td>상태: 화면을 열지 못함</td></tr>
+<tr id="STEP-1"><td>STEP-1</td><td>흐름 단계: 접종 기록 올리기</td></tr>
+<tr id="STEP-2"><td>STEP-2</td><td>흐름 단계: 다음 접종일 정하기</td></tr>
+<tr id="STEP-3"><td>STEP-3</td><td>흐름 단계: 기록 저장됨</td></tr>
+<tr id="STEP-4"><td>STEP-4</td><td>흐름 단계: 알림 문자 보내기</td></tr>
+<tr id="STEP-5"><td>STEP-5</td><td>흐름 단계: 다음 접종일 확인</td></tr>
+<tr id="STEP-6"><td>STEP-6</td><td>흐름 단계: 병원에 전화해 예약</td></tr>
+<tr id="STEP-7"><td>STEP-7</td><td>흐름 단계: 접종 예약함</td></tr>
+<tr><td>TASK-1</td><td>과업: 접종 기록 올리기</td></tr>
+<tr><td>TASK-2</td><td>과업: 알림을 받고 다음 접종일 확인</td></tr>
+<tr id="TIME-1"><td>TIME-1</td><td>시간: 바로</td></tr>
+<tr><td>TR-1</td><td>단계: 기록을 넣고 저장한다</td></tr>
+<tr><td>TR-2</td><td>단계: 저장에 실패한다</td></tr>
+<tr><td>TR-3</td><td>단계: 넣은 값 그대로 다시 저장한다</td></tr>
+<tr><td>TR-4</td><td>단계: 링크를 눌러 다음 접종일을 본다</td></tr>
+<tr><td>TR-5</td><td>단계: 화면을 불러오지 못한다</td></tr>
+<tr><td>UC-1</td><td>사용자 조건: 접종을 마친 반려동물과 보호자를 앞에 두고 기록을 올린다.</td></tr>
+<tr><td>UC-2</td><td>사용자 조건: 다음 접종일이 다가와 알림 문자를 받는다.</td></tr>
+<tr><td>UT-1</td><td>사용자 유형: 보호자</td></tr>
+<tr><td>UT-2</td><td>사용자 유형: 병원 직원</td></tr>
+<tr id="XP-1"><td>XP-1</td><td>경험 예측: 병원 직원이 기록을 넣고 저장하면 화면에 다음 접종일이 나온다.</td></tr>
+<tr id="XP-2"><td>XP-2</td><td>경험 예측: 저장에 실패하면 넣은 값이 남아 있고 다시 저장할 수 있다.</td></tr>
+<tr id="XP-3"><td>XP-3</td><td>경험 예측: 보호자가 알림 문자의 링크를 누르면 다음 접종일 화면이 열린다.</td></tr>
+<tr id="XP-4"><td>XP-4</td><td>경험 예측: 화면을 열지 못하면 다시 열어 보라는 말과 병원 전화번호가 나온다.</td></tr>
+</table></div>
+<p id="version">계약 버전 1. 계약 해시: <span class="code">sha256:20d70baaa80290e7255397bff893a3a5613a93475d09ac265d8738b8e9bb53c5</span></p>
+</details></section>
+</details></div></div>
+<section class="figsec core-readiness" id="scope"><h2>착수 범위</h2>
+<p class="sum">6단계 가운데 지금 착수할 수 있는 단계는 4개입니다.</p>
+<div class="qs-sum"><h3>어느 질문부터 답하면 되는가</h3><ol><li><span class="qt"><a href="#q1" title="알림 문자를 지운 보호자는 다음 접종일을 어디서 확인합니까?">질문 1</a></span><span class="qb"><span class="bar choice" style="width:18.3%"></span><span class="qn">연결된 단계 2개, 답하면 2단계 더 착수</span></span></li></ol><p class="agg sc-key">질문 해결 가정: 더 착수할 단계 수, 연결 단계 수 순입니다. 이번 회차는 중요도 순입니다. 찬 막대는 기획 필요, 빈 막대는 선택 필요입니다.</p><details><summary>막대 읽는 법</summary><p class="agg sc-key">막대 길이는 그 질문에 연결된 단계 수입니다(앞 단계를 기다리는 단계 포함). 질문 하나만 해결한다고 가정한 수치이며 안별 결과는 질문 카드에서 확인합니다.</p></details></div>
+<details class="scope-details"><summary>6단계 상세 판정표</summary>
+<p class="m">서비스 밖 1단계는 별도 표시하며 착수 단계 수에서 제외합니다.</p>
+<p class="sc-tally"><span><span class="v answer">답을 받아야 착수</span>1단계</span><span><span class="v after">앞 단계가 풀리면 착수</span>1단계</span><span><span class="v proposed">제안대로 구현</span>4단계</span></p>
+<p class="sc-unlock">질문 1에 답하면 2단계를 더 시작할 수 있습니다. 이 질문에 연결된 단계는 2개입니다.</p>
+<p class="agg sc-key">보류된 과업이 없습니다.</p>
+<h3>판정 기준</h3><ul class="sc-keys"><li>바로 착수할 수 있음은 착수를 보류하는 항목이 없는 단계입니다.</li><li>제안대로 구현은 표시된 기본값으로 착수하며, 구현 뒤 다시 확인합니다.</li><li>답을 받아야 착수는 핵심 질문의 답이 필요하거나 등록되지 않은 빈칸이 있는 단계입니다.</li><li>앞 단계가 풀리면 착수는 보류된 앞 단계의 산출물이 필요한 단계입니다.</li></ul>서비스 밖 단계는 판정하지 않고 만들지 않습니다.
+<table class="sc"><thead><tr><th>단계</th><th>화면</th><th>규칙</th><th>저장과 처리</th><th>이 단계의 정할 일</th><th>착수</th></tr></thead><tbody><tr data-step="STEP-1"><td class="st"><span class="nb">1</span>접종 기록 올리기<small>병원 직원</small></td><td data-h="화면"><ul><li class="d"><a href="#SCR-1">접종 기록 입력</a></li></ul></td><td data-h="규칙"><ul><li class="d">접종 기록 입력</li></ul></td><td data-h="저장과 처리"><ul><li class="d">접종 기록</li><li class="">접종 기록</li></ul></td><td data-h="이 단계의 정할 일"><span class="sc-one">확인할 제안 2건</span><details><summary>이유 보기</summary><h4>이 단계 자체의 이유</h4><ul><li><a class="tag tagd" href="#p2">제안 2, 확인 필요</a> 동의한 번호만 올림</li><li><a class="tag tagd" href="#p6">제안 6, 확인 필요</a> 입력 결과 안내</li></ul></details></td><td data-h="착수"><span class="v proposed">제안대로 구현</span></td></tr><tr data-step="STEP-2"><td class="st"><span class="nb">2</span>다음 접종일 정하기<small>서비스</small></td><td data-h="화면"><span class="none">없음</span></td><td data-h="규칙"><ul><li class="d">다음 접종일 계산</li></ul></td><td data-h="저장과 처리"><ul><li class="d">다음 접종일 계산</li></ul></td><td data-h="이 단계의 정할 일"><span class="sc-one">확인할 제안 1건</span><details><summary>이유 보기</summary><h4>이 단계 자체의 이유</h4><ul><li><a class="tag tagd" href="#p3">제안 3, 확인 필요</a> 간격 표</li></ul></details></td><td data-h="착수"><span class="v proposed">제안대로 구현</span></td></tr><tr data-step="STEP-3"><td class="st"><span class="nb">3</span>기록 저장됨<small>병원 직원</small></td><td data-h="화면"><ul><li class="d"><a href="#SCR-1">접종 기록 입력</a></li></ul></td><td data-h="규칙"><ul><li class="d">접종 기록 입력</li></ul></td><td data-h="저장과 처리"><ul><li class="">접종 기록</li></ul></td><td data-h="이 단계의 정할 일"><span class="sc-one">확인할 제안 1건</span><details><summary>이유 보기</summary><h4>이 단계 자체의 이유</h4><ul><li><a class="tag tagd" href="#p6">제안 6, 확인 필요</a> 입력 결과 안내</li></ul></details></td><td data-h="착수"><span class="v proposed">제안대로 구현</span></td></tr><tr data-step="STEP-4"><td class="st"><span class="nb">4</span>알림 문자 보내기<small>서비스</small></td><td data-h="화면"><span class="none">없음</span></td><td data-h="규칙"><ul><li class="d">알림 문자</li><li class="d">다음 접종일 화면</li></ul></td><td data-h="저장과 처리"><ul><li class="d">알림 문자 보내기</li><li class="">다음 접종일과 번호</li><li class="">알림 문자와 링크</li><li class="">알림 문자</li></ul></td><td data-h="이 단계의 정할 일"><span class="sc-one">질문 1건, 확인할 제안 2건</span><details><summary>이유 보기</summary><h4>이 단계 자체의 이유</h4><ul><li><a class="tag tagd" href="#p2">제안 2, 확인 필요</a> 동의한 번호만 올림</li><li><a class="tag tagd" href="#p4">제안 4, 확인 필요</a> 알림 시점</li><li><a class="tag tagf" href="#q2">질문 2, 기획 필요</a> 다음 접종일 며칠 전에 알림을 보냅니까? (기본값: 제안 4 적용 중)</li></ul></details></td><td data-h="착수"><span class="v proposed">제안대로 구현</span></td></tr><tr data-step="STEP-5"><td class="st"><span class="nb">5</span>다음 접종일 확인<small>보호자</small></td><td data-h="화면"><ul><li class="d"><a href="#SCR-2">다음 접종일</a></li></ul></td><td data-h="규칙"><ul><li class="d">다음 접종일 화면</li></ul></td><td data-h="저장과 처리"><ul><li class="d">접종 기록</li><li class="">알림 문자와 링크</li><li class="">다음 접종일</li></ul></td><td data-h="이 단계의 정할 일"><span class="sc-one">질문 1건, 확인할 제안 1건</span><details><summary>이유 보기</summary><h4>이 단계 자체의 이유</h4><ul><li><a class="tag tago" href="#q1">질문 1, 선택 필요</a> 알림 문자를 지운 보호자는 다음 접종일을 어디서 확인합니까?</li><li><a class="tag tagd" href="#p7">제안 7, 확인 필요</a> 화면을 열지 못할 때</li></ul></details></td><td data-h="착수"><span class="v answer">답을 받아야 착수</span></td></tr><tr data-step="STEP-6" class="outside"><td class="st"><span class="nb">6</span>병원에 전화해 예약<small>서비스 밖, 만들지 않음</small></td><td data-h="화면"><span class="none">없음</span></td><td data-h="규칙"><span class="none">없음</span></td><td data-h="저장과 처리"><span class="none">없음</span></td><td data-h="이 단계의 정할 일"><span class="none">없음</span></td><td data-h="착수"><span class="v out">판정 안 함</span></td></tr><tr data-step="STEP-7"><td class="st"><span class="nb">7</span>접종 예약함<small>보호자</small></td><td data-h="화면"><span class="none">없음</span></td><td data-h="규칙"><ul><li class="d">예약은 전화로</li></ul></td><td data-h="저장과 처리"><span class="none">없음</span></td><td data-h="이 단계의 정할 일"><span class="sc-one">기다리는 앞 단계 1개</span><details><summary>이유 보기</summary><h4>앞 단계 때문에 기다리는 이유</h4><ul><li><span class="tag tags">앞 단계 "다음 접종일 확인", 그 단계를 기다림</span> 그 단계는 답을 받아야 착수</li></ul></details></td><td data-h="착수"><span class="v after">앞 단계가 풀리면 착수</span></td></tr></tbody></table>
+<div class="proposal-groups" id="scope-proposals"><h3>제안 묶음</h3><p class="agg sc-key">원문에 없는 항목의 기본값입니다. 바꿀 제안의 번호와 수정할 내용을 알려 주세요.</p><details class="proposal-group"><summary><b>화면과 안내 (3건)</b><span>동의한 번호만 올림 / 입력 결과 안내 외 1건</span></summary><ul><li><a class="tag tagd" href="#p2">제안 2</a> <b>동의한 번호만 올림</b><p>병원 직원은 보호자가 알림에 동의했을 때만 휴대폰 번호를 넣는다. 동의하지 않으면 번호 칸을 비우고, 그 반려동물에게는 알림을 보내지 않는다.</p><p>제안 근거: 원문은 동의한 번호로만 보낸다고 하지만 동의를 어떻게 받는지 말하지 않는다. 동의 상태를 따로 저장하지 않도록 번호 칸 하나로 처리한다.</p><p>바뀌면 다시 구현할 범위: 입력 화면의 번호 칸 안내와 알림 대상 고르기</p></li><li><a class="tag tagd" href="#p6">제안 6</a> <b>입력 결과 안내</b><p>빈 칸이 있으면 저장하지 않고 그 칸을 알린다. 같은 반려동물의 같은 날, 같은 종류 기록이 이미 있으면 저장하지 않고 알린다. 저장에 실패하면 넣은 값을 둔 채 다시 저장하게 한다. 저장하면 화면에 저장했다는 말과 다음 접종일을 보여 준다.</p><p>제안 근거: 원문에 입력 오류, 중복, 저장 실패, 저장 뒤 안내가 없다. 흔한 입력 화면 방식을 제안한다.</p><p>바뀌면 다시 구현할 범위: 입력 화면의 오류 안내와 저장 결과 안내</p></li><li><a class="tag tagd" href="#p7">제안 7</a> <b>화면을 열지 못할 때</b><p>다음 접종일 화면을 불러오지 못하면 다시 열어 보라는 말과 병원 전화번호를 보여 준다.</p><p>제안 근거: 원문에 링크 화면이 열리지 않을 때가 없다. 예약이 전화로 이루어지므로 병원 번호를 안내한다.</p><p>바뀌면 다시 구현할 범위: 다음 접종일 화면의 실패 안내</p></li></ul></details><details class="proposal-group"><summary><b>표시 규칙 (1건)</b><span>기본 표시 규칙</span></summary><ul><li><a class="tag tagd" href="#p1">제안 1</a> <b>기본 표시 규칙</b><p>디자인 스튜디오가 정하기 전까지 기본 표시 규칙(글자 크기, 색)을 쓴다.</p><p>제안 근거: 원문에 디자인 자산이 없어 기본 규칙을 제안한다.</p><p>바뀌면 다시 구현할 범위: 두 화면의 글자 크기와 색</p></li></ul></details><details class="proposal-group"><summary><b>저장 구조 (1건)</b><span>간격 표</span></summary><ul><li><a class="tag tagd" href="#p3">제안 3</a> <b>간격 표</b><p>접종 종류별 간격 표는 구현 때 병원이 준 표로 넣고, 서비스 화면에서는 고치지 않는다.</p><p>제안 근거: 원문은 간격으로 정한다고만 하고 간격을 누가 넣는지 말하지 않는다. 화면을 늘리지 않는 쪽을 제안한다.</p><p>바뀌면 다시 구현할 범위: 다음 접종일 계산에 쓰는 표</p></li></ul></details><details class="proposal-group"><summary><b>서비스 처리 (2건)</b><span>알림 시점 / 기록 보관</span></summary><ul><li><a class="tag tagd" href="#p4">제안 4</a> <b>알림 시점</b><p>알림 문자는 다음 접종일 일주일 전에 한 번 보낸다.</p><p>제안 근거: 원문은 다가오면 보낸다고만 한다. 예약 전화를 할 여유가 있도록 일주일 전을 제안한다.</p><p>바뀌면 다시 구현할 범위: 알림을 보내는 날을 고르는 규칙</p></li><li><a class="tag tagd" href="#p5">제안 5</a> <b>기록 보관</b><p>접종 기록은 병원 직원이 지울 때까지 보관한다.</p><p>제안 근거: 원문에 보관 기간이 없다. 종이 수첩을 대신하므로 병원이 지울 때까지 두는 쪽을 제안한다.</p><p>바뀌면 다시 구현할 범위: 접종 기록 저장소의 삭제 규칙</p></li></ul></details></div>
+</details></section>
+<footer><a href="#top">맨 위로</a></footer>
+</main><script>
+(() => {
+  "use strict";
+  const data = {"fields": [{"item": 1, "line": 10, "name": "choice"}, {"item": 1, "line": 11, "name": "comment"}], "filename": "answers-round-1.txt", "items": [1], "key": "uigwe:sha256:20d70baaa80290e7255397bff893a3a5613a93475d09ac265d8738b8e9bb53c5:1", "template": "Uigwe \ub2f5\uc548\n\uc11c\ube44\uc2a4: \ubc18\ub824\ub3d9\ubb3c \uc608\ubc29\uc811\uc885 \uc54c\ub9bc\n\uacc4\uc57d \ubc84\uc804: 1\n\ud68c\ucc28: 1\n\uc4f0\ub294 \ubc95: \uace0\ub978 \uc548 \uc904\uc5d0\ub294 \uc548 \ubc88\ud638 \ud558\ub098\ub098 \"\ub9de\ub294 \uc548 \uc5c6\uc74c\"\uc744 \uc801\uc2b5\ub2c8\ub2e4. \uc758\uacac \uc904\uc5d0\ub294 \ubb34\uc5c7\uc774\ub4e0 \uc801\uc2b5\ub2c8\ub2e4. \ube44\uc6cc \ub454 \uc904\uc740 \ub2f5\ud558\uc9c0 \uc54a\uc740 \uac83\uc73c\ub85c \ub0a8\uc2b5\ub2c8\ub2e4. \uc904 \uc774\ub984\uacfc [\ub2f5\ud560 \uac83 N] \uc904\uc740 \uace0\uce58\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4.\n\n[\ub2f5\ud560 \uac83 1] \uc54c\ub9bc \ubb38\uc790\ub97c \uc9c0\uc6b4 \ubcf4\ud638\uc790\ub294 \ub2e4\uc74c \uc811\uc885\uc77c\uc744 \uc5b4\ub514\uc11c \ud655\uc778\ud569\ub2c8\uae4c? (\ud398\uc774\uc9c0\uc758 \uc9c8\ubb38 1)\n1\uc548 (\ucd94\ucc9c): \ubcd1\uc6d0\uc5d0 \uc804\ud654\ud574 \ubb3b\ub294\ub2e4\n2\uc548: \ud734\ub300\ud3f0 \ubc88\ud638\ub85c \ub2e4\uc74c \uc811\uc885\uc77c\uc744 \ucc3e\ub294 \ud654\uba74\uc744 \ub454\ub2e4\n\uace0\ub978 \uc548:\n\uc758\uacac:\n", "words": {"copied": "\ub2f5\uc548 \ubcf5\uc0ac\ud568", "copy": "\ubcf5\uc0ac", "copy_failed": "\ubcf5\uc0ac\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4. \uc544\ub798 \ub2f5\uc548\uc744 \uc9c1\uc811 \ubcf5\uc0ac\ud558\uc2ed\uc2dc\uc624.", "count": "\ub2f5 {n}/{total} \uace0\ub984", "export": "\ub2f5 \ub0b4\ubcf4\ub0b4\uae30", "output": "\ub0b4\ubcf4\ub0bc \ub2f5\uc548", "save": "answers-round-{n}.txt \ub0b4\ub824\ubc1b\uae30", "saved": "\ub2f5 \ud30c\uc77c\ub85c \uc800\uc7a5\ud568", "stored": "\uace0\ub978 \ub2f5\uc740 \uc774 \ube0c\ub77c\uc6b0\uc800\uc5d0\ub9cc \ub0a8\uc2b5\ub2c8\ub2e4. \ubcf5\uc0ac\ud558\uac70\ub098 \ub0b4\ub824\ubc1b\uc544 \uc804\ub2ec\ud558\uc2ed\uc2dc\uc624.", "unavailable": "\ube0c\ub77c\uc6b0\uc800\uc5d0 \ubcf4\uad00\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4. \ub2f5 \ud30c\uc77c\ub85c \uc800\uc7a5\ud558\uc2ed\uc2dc\uc624."}};
+  const strip = document.querySelector('.flow-strip');
+  function connectPin() {
+    const selected = document.querySelector('input[name="brief-decision"]:checked');
+    const pin = strip && selected && strip.querySelector('label[for="' + selected.id + '"]');
+    if (!pin) return;
+    const bounds = pin.getBoundingClientRect();
+    strip.style.setProperty('--branch-end', (bounds.left + bounds.width / 2 -
+      strip.getBoundingClientRect().left) + 'px');
+  }
+  if (strip) {
+    document.addEventListener('change', connectPin);
+    window.addEventListener('resize', connectPin);
+    const observer = new ResizeObserver(connectPin);
+    observer.observe(strip);
+    strip.querySelectorAll('.flow-pin').forEach(pin => observer.observe(pin));
+    connectPin();
+  }
+  const controls = Array.from(document.querySelectorAll('[data-answer]'));
+  const output = document.getElementById('answer-output');
+  if (!output) return;
+  document.documentElement.classList.add('answers-enabled');
+  const storage = document.getElementById('answer-storage');
+  const feedback = document.getElementById('answer-feedback');
+  const key = data.key;
+  let storageOK = true;
+  function unavailable() { storageOK = false; storage.textContent = data.words.unavailable; }
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) || '{}');
+    controls.forEach(control => {
+      const value = saved[control.dataset.item + ':' + control.dataset.answer];
+      if (typeof value !== 'string') return;
+      if (control.type === 'radio') control.checked = control.value === value;
+      else control.value = value;
+    });
+    localStorage.setItem(key, JSON.stringify(saved));
+    storage.textContent = data.words.stored;
+  } catch (error) { unavailable(); }
+  function update() {
+    const state = {};
+    controls.forEach(control => {
+      if (control.type !== 'radio' || control.checked)
+        state[control.dataset.item + ':' + control.dataset.answer] = control.value;
+    });
+    const lines = data.template.split('\n');
+    data.fields.forEach(field => {
+      const value = state[field.item + ':' + field.name] || '';
+      const encoded = value.split('\n').map((line, i) => i ? '  ' + line : line).join('\n');
+      lines[field.line - 1] += value ? ' ' + encoded : '';
+    });
+    output.value = lines.join('\n');
+    const answered = data.items.filter(n => ['choice', 'answer', 'comment'].some(
+      field => (state[n + ':' + field] || '').trim())).length;
+    document.getElementById('answer-count').textContent = data.words.count
+      .replace('{n}', answered).replace('{total}', data.items.length);
+    feedback.textContent = '';
+    if (storageOK) {
+      try { localStorage.setItem(key, JSON.stringify(state)); }
+      catch (error) { unavailable(); }
+    }
+  }
+  controls.forEach(control => control.addEventListener('input', update));
+  document.getElementById('answer-copy').addEventListener('click', async () => {
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(output.value);
+      copied = true;
+    } catch (error) {
+      const active = document.activeElement;
+      const temporary = document.createElement('textarea');
+      temporary.value = output.value;
+      temporary.setAttribute('readonly', '');
+      temporary.style.position = 'fixed';
+      temporary.style.opacity = '0';
+      document.body.appendChild(temporary);
+      try {
+        temporary.select();
+        copied = document.execCommand('copy');
+      } catch (fallbackError) { copied = false; }
+      finally {
+        temporary.remove();
+        if (active) active.focus({preventScroll: true});
+      }
+    }
+    if (copied) feedback.textContent = data.words.copied;
+    else {
+      output.closest('details').open = true;
+      output.focus(); output.select();
+      feedback.textContent = data.words.copy_failed;
+    }
+  });
+  document.getElementById('answer-save').addEventListener('click', () => {
+    const url = URL.createObjectURL(new Blob([output.value], {type: 'text/plain;charset=utf-8'}));
+    const link = document.createElement('a');
+    link.href = url; link.download = data.filename;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    feedback.textContent = data.words.saved;
+  });
+  const navigation = Array.from(document.querySelectorAll('input[name="brief-decision"]'));
+  const previous = document.getElementById('round-prev');
+  const next = document.getElementById('round-next');
+  const exportAnswers = document.getElementById('round-export');
+  try {
+    const savedPosition = localStorage.getItem(key + ':position');
+    if (savedPosition && /^\d+$/.test(savedPosition) && navigation[Number(savedPosition)])
+      navigation[Number(savedPosition)].checked = true;
+  } catch (error) { unavailable(); }
+  function position() {
+    const index = navigation.findIndex(input => input.checked);
+    document.getElementById('round-position').textContent = (index + 1) + '/' + navigation.length;
+    connectPin();
+    if (storageOK) {
+      try { localStorage.setItem(key + ':position', String(index)); }
+      catch (error) { unavailable(); }
+    }
+    previous.disabled = index <= 0;
+    const last = index === navigation.length - 1;
+    next.hidden = last;
+    exportAnswers.hidden = !last;
+  }
+  function move(offset) {
+    const index = navigation.findIndex(input => input.checked) + offset;
+    if (!navigation[index]) return;
+    navigation[index].checked = true;
+    position();
+    document.querySelector('#' + navigation[index].getAttribute('aria-controls') + ' h2').focus();
+  }
+  if (previous && next && exportAnswers) {
+    navigation.forEach(input => input.addEventListener('change', position));
+    previous.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    exportAnswers.addEventListener('click', () => {
+      document.getElementById('answer-export').scrollIntoView({block: 'start'});
+      document.getElementById('answer-count').focus({preventScroll: true});
+    });
+    position();
+  }
+  update();
+})();
+</script></body></html>

@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; script-src 'sha256-JFrvQ4sueEw+sogFtFMn0m8UJck5R8vgl+xN4802GQA='">
+<title>Handwritten recipe converter</title><style>:root{--bg:#ffffff;--fg:#1f2937;--muted:#4b5563;--line:#1f2937;--band:#f2f3f5;--out:#f7f7f8;--guide:#d6d9de;
+--warn:#c2410c;--risk:#b91c1c;color-scheme:light dark}
+@media (prefers-color-scheme: dark){:root{--bg:#121417;--fg:#e5e7eb;--muted:#a7adb7;--line:#c9ced6;--band:#1c1f24;
+--out:#181b1f;--guide:#3a3f47;--warn:#fb923c;--risk:#f87171}}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--fg)}
+body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+ background:var(--bg);color:var(--fg);overflow-wrap:anywhere}
+html[lang="ko"] body{word-break:keep-all}
+main{max-width:1280px;margin:0 auto;padding:8px 20px 24px}
+@media (max-width:600px){main{padding:12px 16px 24px}}
+h1{font-size:22px;margin:0 0 2px}
+h2{font-size:18px;margin:26px 0 4px;padding-top:10px;border-top:1px solid var(--line)}
+h3{font-size:16px;margin:16px 0 4px}
+p{margin:4px 0}
+a{color:var(--fg)}
+.m{color:var(--muted)}
+.w{color:var(--warn)}
+.leadrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:0 0 4px}
+.lead{margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.facts li{border:1px solid var(--line);border-radius:3px;padding:0 8px;font-size:14px}
+.counts{font-size:14px;margin:2px 0}
+nav.ov ol{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--guide)}
+nav.ov li a{display:grid;grid-template-columns:15.5em 1fr auto;gap:12px;align-items:baseline;padding:1px 0;
+ text-decoration:none;border-bottom:1px solid var(--guide)}
+nav.ov li a:hover .ovs,nav.ov li a:focus .ovs{text-decoration:underline}
+.ovn{font-weight:600;font-size:15px;line-height:1.35}.ovs{font-size:16px;line-height:1.35}.ovc{font-size:14px;color:var(--muted)}
+nav.ov li.alert a{display:block;color:var(--risk);font-size:16px;line-height:1.35}
+@media (max-width:600px){nav.ov li a{grid-template-columns:1fr;gap:0;padding:3px 0}}
+.tri,svg .tri{fill:var(--risk)}
+.sum{font-size:16px;line-height:1.4;margin:2px 0}
+.agg{font-size:14px;margin:0 0 4px}
+.agg .note{margin:0 0 0 12px;color:var(--muted)}
+.iw{display:none}
+@media (min-width:900px){.iw{display:inline}.in{display:none}}
+.nb{display:inline-block;min-width:20px;height:20px;line-height:20px;border-radius:10px;background:var(--line);
+ color:var(--bg);text-align:center;font-size:14px;font-weight:600;margin-right:4px}
+.figsec h2{margin-top:8px;padding-top:4px}
+.flow-detail{margin:14px 0 20px;padding:0 10px 8px;border:1px solid var(--guide);border-radius:3px}
+.flow-detail>h3{margin-top:8px}
+.flow-detail .tag{white-space:normal}
+.note{font-size:14px;color:var(--muted);margin:0 0 6px}
+.fig{display:block;max-width:100%;height:auto;margin:6px 0}
+.fig.wide{display:none}.only-wide{display:none}
+@media (min-width:900px){.fig.wide{display:block}.fig.narrow{display:none}.only-wide{display:block}.only-narrow{display:none}}
+.chain{font-size:14px;margin:4px 0 6px}
+svg text{font-size:13px;font-family:system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+svg .t{fill:var(--fg)}svg .m{fill:var(--muted)}svg .w{fill:var(--warn)}
+svg .band{fill:var(--band);stroke:none}
+svg .bx{fill:var(--bg);stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
+svg .bx.out{fill:var(--out);stroke:var(--muted)}
+svg .bx.warn,svg .bx.mark{stroke:var(--warn)}
+svg .bx.mark.fill{fill:var(--warn)}svg .wf{fill:var(--bg)}svg .bx.mark.dash{stroke-dasharray:3 2}
+svg circle.num{fill:var(--line);stroke:none}svg .nt{fill:var(--bg)}
+svg .bx.risk{stroke:var(--risk);stroke-width:2}svg .r{fill:var(--risk)}
+svg .ln.risk{stroke:var(--risk)}svg .ah.risk{fill:var(--risk)}
+svg .seg.risk{fill:var(--risk)}svg .seg.warn{fill:var(--warn)}svg .seg.ok{fill:var(--guide)}
+.qs h3.sub{grid-column:1/-1;margin:4px 0 0}
+svg .bx.nofill{fill:none}
+svg .ln{fill:none;stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
+svg .ln.main{stroke-width:2.5}
+svg .ln.dash{stroke-dasharray:5 4}
+svg .ln.warn{stroke:var(--warn)}
+svg .ah{fill:var(--line);stroke:none}svg .ah.warn{fill:var(--warn)}
+svg .gd{fill:none;stroke:var(--guide);stroke-width:1;vector-effect:non-scaling-stroke}
+svg a:hover .bx,svg a:focus .bx{stroke-width:2}
+svg a:hover text,svg a:focus text{text-decoration:underline}
+.key{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px;margin:2px 0 0;padding:0;list-style:none}
+.key li{display:flex;align-items:center;gap:6px}
+.key svg{flex:none}
+.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr));gap:10px;margin:8px 0}
+.q{border:1px solid var(--warn);border-radius:3px;padding:8px 12px}
+.q h3{margin:0 0 4px;font-size:15px}
+.tag{color:var(--warn);font-weight:600;border:1px solid var(--warn);border-radius:2px;padding:0 5px;margin-right:6px;
+ white-space:nowrap;text-decoration:none}
+.tagf{background:var(--warn);color:var(--bg)}.tagd{border-style:dashed}
+.ql{list-style:none;margin:6px 0;padding:0;border-top:1px solid var(--guide)}
+.ql li a{display:grid;grid-template-columns:10.5em 1fr minmax(0,17em);gap:10px;padding:2px 0;align-items:baseline;
+ border-bottom:1px solid var(--guide);text-decoration:none}
+.ql li a:hover .qt,.ql li a:focus .qt{text-decoration:underline}
+.ql .tag{justify-self:start;max-width:100%;white-space:normal}.ql .qw{color:var(--muted);font-size:14px}
+.first{color:var(--warn);font-size:14px;margin-right:6px}
+@media (max-width:600px){.ql li a{grid-template-columns:1fr;gap:2px;padding:4px 0}}
+details.cards>summary{font-size:16px}
+details.more>summary{font-weight:400;font-size:14px;color:var(--muted)}
+.q.r{border-color:var(--line)}
+.tagn{color:var(--fg);border-color:var(--line)}
+.nl{margin:4px 0;padding:0;list-style:none}.nl li{border-top:1px solid var(--guide);padding:4px 0}
+pre.form{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;border:1px solid var(--line);
+ border-radius:3px;padding:8px 10px;margin:6px 0;background:var(--out);color:var(--fg)}
+.opts{margin:4px 0;padding:0;list-style:none}
+.opts li{border-top:1px solid var(--guide);padding:4px 0}
+.opts b{font-weight:600}
+details{margin:6px 0}
+summary{cursor:pointer;font-weight:600}
+details.sec>summary{font-size:18px}
+.card{border:1px solid var(--guide);border-radius:3px;padding:6px 10px;margin:6px 0}
+.blocks{margin:4px 0;padding-left:0;list-style:none}
+.blocks li{padding:2px 0}
+.kind{display:inline-block;min-width:3.5em;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}
+th,td{border:1px solid var(--guide);padding:3px 6px;text-align:left;vertical-align:top}
+.tbl{overflow-x:auto;max-width:100%}
+blockquote{margin:4px 0;padding:2px 10px;border-left:1px solid var(--line)}
+.code{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
+:target{outline:1px solid var(--warn);outline-offset:2px}
+footer{margin-top:24px;font-size:14px;color:var(--muted)}
+@media print{details::details-content{content-visibility:visible;display:contents}.fig.wide{display:block!important}
+ .fig.narrow{display:none!important}}
+
+.arch{margin:12px 0 20px;padding:16px;border-block:var(--hair) solid var(--wire-front);
+ font-size:14px;line-height:1.4}
+.arch h3{margin:0 0 6px;font-size:18px}
+.arch h4{margin:18px 0 6px;font-size:15px}
+.arch h5,.arch-key,.arch-node-type,.arch-mode-note,.arch-status,.arch-port,.arch-wire-label{font-size:13px}
+.arch h5{margin:0 0 8px}
+.arch-key,.arch-node-type,.arch-mode-note{color:var(--muted)}
+.arch-key{margin:4px 0 12px}
+.arch-summary,.arch-counts{font-weight:600}
+.arch-flow{position:relative;isolation:isolate}
+.arch-columns,.arch-row,.arch-extras{display:grid;grid-template-columns:repeat(var(--arch-cols),minmax(0,1fr))}
+.arch-columns>span{padding:6px 12px;border-block:1px solid var(--guide);font-weight:650}
+ .arch-mode-meaning{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.arch-chain{position:relative;padding-block:10px}
+.arch-col-unknown,.arch-mode-note,.arch-unresolved-title{color:var(--warn)}
+.arch-row>.arch-node{grid-column:var(--arch-col);margin-inline:10px}
+.arch-row+.arch-row{margin-top:10px}
+.arch-node{min-width:0;padding:8px 10px;border:var(--hair) solid var(--wire-front);color:var(--fg)}
+.arch-node.arch-proposed{border-style:dashed}
+.arch-node.arch-open{border-color:var(--warn)}
+.arch-node.arch-not_specified{border-style:dotted}
+.arch-node-type,.arch-mode-note{margin:0}
+.arch-node-main{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}
+.arch-node-main strong{font-size:15px}
+.arch-status{margin-inline-start:auto;color:var(--muted)}
+.arch-node:not(.arch-decided) .arch-status{color:var(--warn)}
+.arch-status a{color:inherit}
+.arch-step{display:inline-grid;place-items:center;min-width:20px;min-height:20px;padding-inline:3px;
+ border:var(--hair) solid var(--wire-front);border-radius:100px;font-size:13px;font-weight:650}
+.arch-band{padding:8px 10px;border-top:1px solid var(--guide);min-width:0}
+.arch-band .arch-node+.arch-node{margin-top:8px}
+.arch-connection{position:relative;height:44px;color:var(--line)}
+.arch-check{color:var(--warn)}
+.arch-connection svg{display:block;width:100%;height:44px;overflow:visible}
+.arch-connection .arch-wire-narrow{display:none}
+.arch-wire,.arch-tip{fill:none;stroke:currentColor;stroke-width:var(--hair);vector-effect:non-scaling-stroke}
+.arch-check .arch-wire{stroke-dasharray:2 3}
+.arch-head{position:absolute;top:34px;left:calc(var(--arch-x) - 4px);width:8px;height:8px;
+ border:solid currentColor;border-width:0 var(--hair) var(--hair) 0;transform:rotate(45deg)}
+.arch-wire-label{position:absolute;top:22px;left:calc(var(--arch-x) + 13px);right:0;font-weight:650}
+.arch-connection[data-end-side="right"] .arch-wire-label{left:0;right:calc(100% - var(--arch-x) + 13px);text-align:right}
+.arch-ports{list-style:none;margin:6px 0 0;padding:4px 0 0;border-top:1px solid var(--guide);
+ display:grid;gap:3px}
+.arch-port{display:flex;align-items:baseline;gap:6px}
+.arch-port svg{overflow:visible;flex:none;align-self:center;margin-inline-start:-11px}
+.arch-outgoing svg{transform:scaleX(-1)}
+.arch-counts{margin:12px 0 0}
+.arch-unresolved{margin:0;padding-inline-start:22px}
+.arch-surroundings summary,.arch-routes summary,.arch-foot a{min-height:26px;padding:4px 0}
+.arch-routes summary{cursor:pointer;width:max-content;max-width:100%}
+.arch-routes ol{margin:0;padding-inline-start:28px}
+.arch-foot{margin:0}
+.arch-foot a{display:inline-block}
+@media (max-width:650px){
+ .arch{padding:12px}
+ .arch-columns>span{padding-inline:5px}
+ .arch-row,.arch-extras{grid-template-columns:minmax(0,1fr)}
+ .arch-row>.arch-node,.arch-extras>.arch-band{grid-column:1}
+ .arch-row>.arch-node{margin-inline:8px}
+ .arch-connection{--arch-x:50%!important}
+ .arch-connection .arch-wire-wide{display:none}
+ .arch-connection .arch-wire-narrow{display:block}
+ .arch-connection[data-end-side="right"] .arch-wire-label{left:calc(var(--arch-x) + 13px);right:0;text-align:start}
+}
+
+.sc-tally{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0;font-size:15px}
+.sc-key{color:var(--muted)}
+.sc-keys{margin:2px 0 4px;padding-left:1.4em}
+.sc-keys li{margin:0 0 2px}
+.sc-tally span{display:inline-flex;align-items:center;gap:6px}
+.v{display:inline-block;font-size:14px;font-weight:600;padding:0 7px;border-radius:2px;border:1px solid;white-space:nowrap}
+.v.ready{color:var(--fg);border-color:var(--line)}
+.v.confirm{color:var(--warn);border-color:var(--warn);border-style:dashed}
+.v.choose{color:var(--warn);border-color:var(--warn)}
+.v.answer{color:var(--bg);background:var(--warn);border-color:var(--warn)}
+.v.after{color:var(--warn);border-color:var(--warn);border-style:dotted}
+.sc-unlock{font-weight:600}
+.qs-sum{margin:8px 0 10px}
+.qs-sum h3{font-size:15px;margin:0 0 2px}
+.qs-sum ol{list-style:none;margin:4px 0;padding:0}
+.qs-sum li{display:grid;grid-template-columns:minmax(0,26em) minmax(0,1fr);gap:2px 10px;align-items:center;margin:0 0 4px;font-size:14px}
+.qs-sum .qt{overflow-wrap:anywhere}
+.qs-sum .qb{display:flex;align-items:center;gap:8px;min-width:0}
+.qs-sum .bar{display:inline-block;height:10px;background:var(--warn);flex:none}
+.qs-sum .bar.choice{background:none;border:1px solid var(--warn);height:8px}
+.qs-sum .qn{color:var(--muted);flex:1 1 7em;min-width:0;overflow-wrap:anywhere}
+.sc-one{font-weight:600}
+table.sc details{margin:3px 0 0}
+table.sc details summary{font-size:13px;color:var(--muted)}
+table.sc h4{font-size:13px;margin:4px 0 2px;color:var(--muted)}
+@media (max-width:800px){.qs-sum li{grid-template-columns:1fr}}
+.tag.tagb{border:1px solid var(--warn);color:var(--warn);background:none}
+.tag.tags{border:1px dotted var(--warn);color:var(--warn);background:none}
+.v.out{color:var(--muted);border-color:var(--guide)}
+table.sc{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0;table-layout:fixed}
+table.sc th,table.sc td{border-bottom:1px solid var(--guide);padding:5px 6px;text-align:left;vertical-align:top}
+table.sc th{color:var(--muted);font-weight:600;border-bottom:1px solid var(--line)}
+table.sc th:nth-child(1){width:14%}table.sc th:nth-child(5){width:26%}table.sc th:nth-child(6){width:15%}
+table.sc td .v{white-space:normal}
+table.sc td .tag{white-space:normal;overflow-wrap:anywhere}
+table.sc td.st{font-weight:600;font-size:15px}
+table.sc td.st small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+table.sc ul{margin:0;padding:0;list-style:none}
+table.sc li{margin:0 0 3px}
+table.sc li.d::before,table.sc li.p::before,table.sc li.o::before{content:"";display:inline-block;width:8px;
+ height:8px;margin-right:6px}
+table.sc li.d::before{background:var(--line)}
+table.sc li.p::before{border:1px dashed var(--warn)}
+table.sc li.o::before{border:1px solid var(--warn)}
+table.sc .none{color:var(--muted)}
+table.sc tr.outside td{color:var(--muted)}
+@media (max-width:800px){table.sc,table.sc thead,table.sc tbody,table.sc tr,table.sc td{display:block;width:100%}
+ table.sc thead{display:none}table.sc tr{border:1px solid var(--guide);border-radius:3px;padding:6px 8px;margin:0 0 8px}
+ table.sc td{border:0;padding:2px 0}
+ table.sc td[data-h]::before{content:attr(data-h);display:block;font-size:13px;color:var(--muted);font-weight:600}}
+
+:root{color-scheme:dark;--bg:#000000;--fg:#f7f6fb;--muted:#bcb8ce;--line:#77718d;
+ --guide:#575268;--band:#12101a;--out:#0c0a12;--accent:#cdbbff;--focus:#decfff;
+ --warn:#dec18e;--risk:#f4aaa6;--selected:#211a34;--hair:1px;--depth:6px;--rail:4px;
+ --wire-front:var(--line);--wire-back:var(--guide)}
+@media (prefers-color-scheme:light){:root{color-scheme:light;--bg:#f8f7fc;--fg:#252338;
+ --muted:#5b576e;--line:#c7c2d7;--guide:#d4cfe1;--band:#eeebf5;--out:#f1eef7;
+ --accent:#574187;--focus:#574187;--warn:#774c13;--risk:#973d3b;--selected:#ebe5f5;
+ --wire-front:#8c849f;--wire-back:#a49bb6}}
+@media (min-resolution:2dppx){:root{--hair:.5px}}
+html{scroll-padding-block-start:40px}
+main{max-width:1392px;padding:6px clamp(18px,5.6vw,90px) 24px}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:var(--hair)}
+a:focus-visible,summary:focus-visible{outline:1px solid var(--focus);outline-offset:3px}
+label,summary{cursor:pointer}
+.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;
+ overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.page-nav{position:sticky;inset-block-start:0;z-index:3;background:var(--bg);border-block-end:var(--hair) solid var(--guide)}
+.page-nav-inner{display:grid;grid-template-columns:minmax(0,1fr) repeat(5,auto);align-items:center;
+ max-width:1392px;margin-inline:auto;padding-inline:clamp(18px,5.6vw,90px);gap:0 10px;font-size:13px;white-space:nowrap}
+.page-nav-title{min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:650}
+.page-nav-status{color:var(--muted);font-variant-numeric:tabular-nums}
+.page-nav a{display:grid;place-items:center;min-height:32px;padding-inline:4px;text-decoration:none}
+.page-nav a:hover{text-decoration:underline}
+#top{position:relative}
+#top h1{font-size:clamp(28px,3.3vw,46px);font-weight:630;letter-spacing:-.038em;line-height:1.24}
+.exec-intro{position:relative;padding-block:7px 11px}
+.exec-summary{font-size:16px}
+.exec-users,.round-continuity{font-size:14px;margin-block:12px}
+.round-continuity ul{padding-inline-start:20px}
+.brief-jumps{font-size:13px;color:var(--muted)}
+.exec-users b,.brief-ready strong{color:var(--fg);font-weight:650}
+.round-continuity{font-size:14px;margin-block:12px}
+.round-continuity ul{padding-inline-start:20px}
+.brief-jumps{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 16px}
+.brief-ready{min-height:28px;align-content:center}
+.brief-tasks>summary{min-height:28px;align-content:center}
+.brief-tasks ul,.role-index ul{margin-block:0 6px}
+.brief-warnings{padding:7px 0;margin:0 0 12px;list-style:none;border-block:var(--hair) solid var(--guide);
+ color:var(--muted);font-size:13px}
+.brief-risk,.brief-mobile-risk>summary{color:var(--risk);font-weight:650}
+.brief-mobile-risk{display:none}
+.brief-warnings label{color:var(--accent);text-decoration:underline;text-underline-offset:.2em}
+.exec-flow,.decision-index,.decision-panels,.flow-step{min-width:0}
+.exec h2{font-size:17px;letter-spacing:-.02em;border:0;margin:0;padding:0}
+.exec-flow{margin-block:14px 6px}
+.flow-head,.decision-index{display:flex;align-items:center;justify-content:space-between;gap:5px 16px;flex-wrap:wrap}
+.flow-head h2 a{text-decoration:none}
+.flow-head h2 a:hover{text-decoration:underline}
+.mode-tabs,.question-tabs{display:flex;flex-wrap:wrap;min-width:0}
+.mode-tabs label,.question-tabs label{display:flex;gap:6px;align-items:center;padding:5px 10px;
+ min-height:34px;color:var(--muted);font-size:13px}
+.mode-tabs label:hover,.question-tabs label:hover{color:var(--fg)}
+#mode-flow:checked ~ .flow-head label[for="mode-flow"],
+#mode-screens:checked ~ .flow-head label[for="mode-screens"],
+#mode-scenes:checked ~ .flow-head label[for="mode-scenes"]{color:var(--fg);font-weight:650;
+ border-bottom:var(--hair) solid var(--wire-front)}
+#mode-flow:focus-visible ~ .flow-head label[for="mode-flow"],
+#mode-screens:focus-visible ~ .flow-head label[for="mode-screens"],
+#mode-scenes:focus-visible ~ .flow-head label[for="mode-scenes"]{outline:1px solid var(--focus);outline-offset:-2px}
+.view-panel,.exec-decision{display:none}
+#mode-flow:checked ~ #view-flow,#mode-screens:checked ~ #view-screens,#mode-scenes:checked ~ #view-scenes{display:block}
+.flow-strip{display:grid;grid-template-columns:repeat(var(--stages),minmax(min-content,1fr));
+ margin:7px 0 0;padding:0;list-style:none;position:relative}
+.flow-strip::after{content:"";width:8px;height:8px;position:absolute;right:0;bottom:18px;
+ border:solid var(--wire-front);border-width:var(--hair) var(--hair) 0 0;transform:rotate(45deg)}
+.flow-step{min-width:min-content;display:flex;flex-direction:column;justify-content:end;text-align:center;overflow-wrap:anywhere}
+.flow-role{font-size:12px;color:var(--muted)}
+.flow-step strong{font-size:14px;font-weight:630;padding-inline:3px}
+.flow-point{height:44px;position:relative;display:flex;justify-content:center;align-items:center;gap:1px}
+.flow-point::before{content:"";position:absolute;inset:calc(50% - var(--rail)/2) 0 auto;
+ height:calc(var(--rail) + var(--hair));border-block:var(--hair) solid var(--wire-front);pointer-events:none}
+.flow-unplaced{display:flex;align-items:center;justify-content:end;gap:4px;margin:0 0 4px;color:var(--muted);font-size:12px}
+.flow-pin,.exec-pin{position:relative;z-index:1;display:grid;place-items:center;flex:none;
+ min-width:34px;width:auto;padding-inline:5px;white-space:nowrap;box-sizing:border-box;
+ background:var(--bg);height:26px;border:var(--hair) solid var(--wire-front);border-radius:50%;color:var(--fg);
+ font-size:13px;line-height:1;cursor:pointer}
+.flow-pin::before,.exec-pin::before{content:"";position:absolute;inset:3px;
+ border:var(--hair) solid var(--wire-back);border-radius:50%;pointer-events:none}
+.flow-pin::after{display:none;content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);box-sizing:content-box;
+ width:var(--rail);height:13px;border-inline:var(--hair) solid var(--wire-front);pointer-events:none}
+.question-tabs{flex:1;justify-content:end;gap:4px}
+.question-tabs label{flex:0 1 auto;max-width:32%;line-height:1.35;border-block:var(--hair) solid transparent}
+.question-tabs label:has(b){padding-inline:7px}
+.question-tabs b{font-variant-numeric:tabular-nums;color:var(--accent)}
+.decision-index{border-top:var(--hair) solid var(--guide);padding-block:6px}
+.decision-panels{margin:6px var(--depth) var(--depth) 0}
+.exec-decision{position:relative;padding:10px clamp(12px,1.4vw,20px);
+ border:var(--hair) solid var(--wire-front)}
+.exec-decision::before{content:"";position:absolute;inset:calc(-1 * var(--hair));
+ transform:translate(var(--depth),var(--depth));border:var(--hair) solid var(--wire-back);pointer-events:none}
+.decision-corners{position:absolute;inset:calc(-1 * var(--hair))
+ calc(-1 * (var(--depth) + var(--hair))) calc(-1 * (var(--depth) + var(--hair))) calc(-1 * var(--hair));
+ pointer-events:none}
+.decision-corners svg{position:absolute;width:var(--depth);height:var(--depth);overflow:visible;
+ fill:none;stroke:var(--wire-back);stroke-width:var(--hair)}
+.decision-corners svg:nth-child(1){top:0;left:0}
+.decision-corners svg:nth-child(2){top:0;right:0}
+.decision-corners svg:nth-child(3){bottom:0;left:0}
+.decision-corners svg:nth-child(4){bottom:0;right:0}
+.decision-number,.decision-context,.decision-impact,.decision-links{font-size:13px;color:var(--muted)}
+.decision-number{color:var(--accent);margin:0}
+.exec-decision h3{font-size:clamp(20px,2.2vw,30px);line-height:1.25;letter-spacing:-.027em;margin:3px 0}
+.decision-links{display:flex;gap:3px 17px;flex-wrap:wrap;align-items:baseline}
+.decision-links details[open]{flex-basis:100%}
+.decision-links a,.decision-links summary{min-height:28px;align-content:center}
+.fig.struct .band{fill:none;stroke:var(--wire-front);stroke-width:var(--hair);
+ vector-effect:non-scaling-stroke}
+.fig.struct .bx{fill:none;stroke-width:var(--hair)}
+.structure-tabs{border-block-end:var(--hair) solid var(--guide);margin-block-start:8px}
+.structure-tabs label{border-block-end:var(--hair) solid transparent}
+.structure-views>#show-backend:checked ~ .structure-tabs label[for="show-backend"],
+.structure-views>#show-components:checked ~ .structure-tabs label[for="show-components"],
+.structure-views>#show-relations:checked ~ .structure-tabs label[for="show-relations"]{
+ color:var(--fg);font-weight:650;border-block-end-color:var(--wire-front)}
+.structure-views>#show-backend:focus-visible ~ .structure-tabs label[for="show-backend"],
+.structure-views>#show-components:focus-visible ~ .structure-tabs label[for="show-components"],
+.structure-views>#show-relations:focus-visible ~ .structure-tabs label[for="show-relations"]{
+ outline:1px solid var(--focus);outline-offset:-2px}
+.structure-views>#show-backend:checked ~ #structure-backend,
+.structure-views>#show-components:checked ~ #structure-components,
+.structure-views>#show-relations:checked ~ #structure-relations{display:block}
+.key-mini{display:flex;align-items:center;gap:6px 14px;margin:6px 0;padding:0;list-style:none;
+ font-size:13px;color:var(--warn)}
+.key-mini li{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.key-mini svg{width:24px;height:16px;flex:none}
+.data-retention{color:var(--warn);font-weight:650;font-size:14px}
+.key-details>summary,.data-sequence>summary,.intent-details>summary{min-height:30px;align-content:center}
+.fig.bar .seg{fill:none;stroke:var(--guide);stroke-width:var(--hair);vector-effect:non-scaling-stroke}
+.fig.bar .seg.risk{stroke:var(--risk)}
+.fig.bar .seg.warn{stroke:var(--warn)}
+.intent-row{padding-block:8px;border-block-start:var(--hair) solid var(--guide)}
+.intent-marks{display:flex;flex-wrap:wrap;gap:2px 12px;margin:0 0 6px;font-size:14px}
+.intent-status{font-weight:650;color:var(--muted)}
+.intent-reference,[data-alignment="blank"] .intent-status,[data-alignment="unverified"] .intent-status{color:var(--warn)}
+[data-alignment="conflict"] .intent-status{color:var(--risk)}
+.intent-comparison{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0}
+.intent-comparison>div{padding:7px 10px;border:var(--hair) solid var(--wire-front)}
+[data-alignment="conflict"] .intent-comparison>div:last-child{border-color:var(--risk)}
+[data-alignment="blank"] .intent-comparison>div:last-child,
+[data-alignment="unverified"] .intent-comparison>div:last-child{border-color:var(--warn)}
+[data-alignment="unverified"] .intent-comparison>div:last-child{border-style:dashed}
+.intent-comparison dt,.intent-comparison dd strong{color:var(--muted);font-size:13px;font-weight:650}
+.intent-comparison dd{margin:2px 0 0}
+.intent-note{margin:5px 0 0;font-size:14px}
+.exec-visuals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:7px 0 14px}
+.exec-model,.exec-scene{min-width:0;padding:8px;border:var(--hair) solid var(--guide)}
+.exec-panel-title{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:4px}
+.exec-panel-title h3,.exec-scene h3{font-size:14px;margin:0}
+.exec-blocks{list-style:none;margin:0;padding:0 8px;border:var(--hair) solid var(--guide)}
+.exec-block{font-size:13px;display:flex;gap:5px;align-items:center;min-height:25px;padding:2px 0}
+.exec-block+.exec-block{border-top:var(--hair) solid var(--guide)}
+.exec-slot{height:10px;flex:1 0 16%;border-bottom:var(--hair) solid var(--guide)}
+.exec-block.action{font-weight:650}
+.exec-channel .exec-block{min-height:37px}
+.exec-channel .exec-slot{flex:0 1 35%;min-width:8px}
+.exec-status{display:block;font-size:13px;color:var(--warn)}
+.exec-art{position:relative;display:grid;place-items:center;min-height:112px}
+.exec-art svg{height:112px;max-width:100%;color:var(--fg);stroke:currentColor;stroke-width:1;
+ stroke-linecap:round;stroke-linejoin:round;fill:none}
+.exec-art .exec-prop{stroke:var(--warn)}
+.exec-art .exec-ground{stroke:var(--muted)}
+.exec-scene-pins{position:absolute;inset:5px 5px auto auto;display:flex;gap:4px}
+.exec-scene p,.exec-scene blockquote{font-size:14px;margin:3px 0}
+.exec-scene blockquote{padding-inline-start:8px;border-inline-start:var(--hair) solid var(--guide)}
+.brief-drawers{margin-block-start:20px;border-top:var(--hair) solid var(--guide)}
+.brief-drawer{min-width:0;border-bottom:var(--hair) solid var(--guide)}
+.brief-drawer>summary{font-size:14px;color:var(--muted);min-height:34px;align-content:center}
+.brief-drawer[open]>summary{border-bottom:var(--hair) solid var(--guide);color:var(--fg)}
+.brief-drawer>summary:hover{color:var(--fg)}
+.role-index{display:flex;flex-wrap:wrap;gap:0 16px}
+@media (min-width:661px){
+ .brief-sheet{min-block-size:calc(100vh - 48px)}
+ html[lang="en"] .question-tabs .question-title{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ html[lang="en"] .flow-role{visibility:hidden}
+ html[lang="en"] .decision-context{display:none}
+ html[lang="en"] .question-tabs label{min-width:44px;justify-content:center}
+ .flow-strip{padding-bottom:10px}
+ .flow-strip::after{bottom:28px}
+ .exec-flow:has(#mode-flow:checked)~.decision-index{position:relative}
+ .exec-flow:has(#mode-flow:checked)~.decision-index::before{content:"";position:absolute;left:-12px;top:-9px;
+ bottom:calc(-6px - var(--hair));width:var(--rail);border-inline:var(--hair) solid var(--wire-front)}
+ .flow-pin::after{height:22px}
+ .flow-strip::before{content:"";display:var(--branch-display,none);position:absolute;
+ left:-12px;bottom:-3px;width:calc(var(--branch-end,calc((var(--branch-stage) - .5) * 100% / var(--stages))) + 12px + var(--rail)/2);
+ height:var(--rail);border-block:var(--hair) solid var(--wire-front);pointer-events:none}
+ .decision-index::before{display:var(--branch-display,none)}
+ .decision-index::after{content:"";display:var(--branch-display,none);position:absolute;
+ bottom:-7px;left:-12px;width:12px;height:var(--rail);border-block:var(--hair) solid var(--wire-front)}
+}
+@media (max-width:660px){
+ :root{--depth:3px;--rail:2px}
+ main{padding:4px 16px 24px}
+ .page-nav-inner{padding-inline:12px;gap:0 3px;font-size:12px}
+ .page-nav a{padding-inline:3px}
+ .intent-comparison{grid-template-columns:1fr}
+ .key-mini{gap:6px}
+ .key-mini svg{width:18px;height:14px}
+ .exec-intro{padding-block:4px 3px}
+ .exec-summary{font-size:14px}
+ .exec-users,.brief-jumps,.brief-warnings{font-size:12px}
+ .brief-warnings{margin-bottom:3px;padding-block:5px}
+ .brief-sheet{min-block-size:calc(100vh - 42px)}
+ .brief-warnings .warning-text,.brief-warnings .brief-risk{display:none}
+ .brief-mobile-risk{display:block}
+ .brief-mobile-risk[open]{flex-basis:100%}
+ .brief-warnings li{display:flex;gap:0 10px;align-items:center;flex-wrap:wrap}
+ .brief-mobile-risk>summary,.brief-warnings label,.brief-warnings li>a{min-height:28px;align-content:center}
+ .exec-flow{margin-block:6px 0}
+ .flow-head{gap:0}
+ .mode-tabs label,.question-tabs label{min-height:44px;font-size:12px}
+ .mode-tabs label{padding-inline:6px}
+ .flow-strip{margin-top:0;padding-bottom:9px}
+ .flow-strip::after{bottom:27px}
+ .flow-step strong{font-size:12px;padding-inline:2px}
+ .flow-role{display:none}
+ .decision-index{display:block;padding-block:4px}
+ .question-tabs{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+ .question-tabs label{max-width:none;min-height:44px;padding:3px 4px}
+ .question-tabs label+label{border-top-color:var(--guide)}
+ .question-tabs .question-title{min-width:0;white-space:normal;overflow-wrap:anywhere}
+ .decision-panels{margin-top:2px}
+ .exec-decision h3{font-size:18px}
+ .decision-context{white-space:normal;overflow-wrap:anywhere}
+ .decision-links{gap:1px 12px}
+ .decision-links a,.decision-links summary,.brief-drawer>summary{min-height:44px}
+ .brief-drawers{margin-block-start:14px}
+}
+@media print{
+ .page-nav{display:none}
+ .exec-decision,.view-panel{display:block!important}
+ .brief-sheet{min-block-size:0}
+}
+
+:root{--control-edge:#91899f}
+@media (prefers-color-scheme:light){:root{--control-edge:#80768f}}
+.js-only,[data-answer]{display:none}
+.answers-enabled .js-only{display:block}
+.answers-enabled [data-answer]{display:initial}
+.option-outcome dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.option-outcome dd{margin:4px 0;overflow-wrap:anywhere}
+.answer-choice{display:block;padding:8px 0;min-height:44px;cursor:pointer}
+.answer-choice input{margin-inline-end:8px;accent-color:var(--accent)}
+.exec-decision .answer-choice{font-size:16px;font-weight:650;color:var(--fg);padding-top:12px;padding-bottom:4px}
+.exec-decision .answer-choice + p.m{margin-top:0}
+.exec-decision .opts > li{font-size:14px}
+.exec-decision .q .m{font-size:13px}
+.exec-decision .opts > li:has(> .answer-choice){border:1px solid var(--control-edge);border-radius:5px;padding:8px 10px}
+.exec-decision .opts > li:has(> .answer-choice input:checked){border-color:var(--accent);
+ border-width:3px;padding:6px 8px;background:var(--selected)}
+.answer-text{display:none;margin-block:12px}
+.answers-enabled .answer-text{display:block}
+.answer-text textarea,#answer-output{display:block;width:100%;box-sizing:border-box;
+ background:var(--bg);color:var(--fg);border:1px solid var(--control-edge);padding:8px;font:inherit}
+.exec-decision .answer-text textarea{font-size:16px}
+.answer-export{border-block:1px solid var(--line);padding:12px 0;margin-block:16px}
+.round-nav{margin-block:12px}
+.answers-enabled .round-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.round-nav button:disabled{color:var(--muted);border-style:dashed;cursor:default}
+.decision-options{flex-basis:100%;min-width:0}
+.exec-decision h3,.answer-choice{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+.question-tabs b{white-space:nowrap;flex-shrink:0}
+.answer-actions{display:flex;flex-wrap:wrap;gap:12px}
+.answer-actions button,.round-nav button{min-height:44px;padding:8px 16px;background:var(--band);
+ color:var(--fg);border:1px solid var(--control-edge);font:inherit;cursor:pointer}
+.answer-actions button:hover,.round-nav button:enabled:hover{background:var(--selected)}
+.answer-actions button:focus-visible,.round-nav button:focus-visible,[data-answer]:focus-visible{
+ outline:2px solid var(--focus);outline-offset:3px}
+
+body:has(.question-opening) main{max-width:1440px;padding:20px 24px 48px;container-type:inline-size;container-name:page}
+body:has(.question-opening) .page-nav{position:static;border:0}
+body:has(.question-opening) .page-nav-inner{max-width:1440px;padding:0;display:flex;justify-content:flex-end;flex-wrap:wrap}
+body:has(.question-opening) .page-nav-title,body:has(.question-opening) .page-nav-status{display:none}
+body:has(.question-opening) .page-nav a{min-height:44px;min-width:44px;box-sizing:border-box}
+body:has(.question-opening) #top h1{font-size:28px;line-height:1.25;font-weight:650;margin:0}
+body:has(.question-opening) .page-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 16px;margin-bottom:16px}
+.question-opening,.question-opening *{box-sizing:border-box;overflow-wrap:anywhere}
+.question-opening{container-type:normal}
+.question-opening p{margin:0}
+.question-opening .decision-panels{margin:0}
+.question-opening .question-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:24px}
+.question-opening .stage-aside{min-width:0}
+.question-opening .stage-aside>*+*{margin-top:12px}
+.question-opening .exec-decision{display:block;min-width:0;border:0;padding:0}
+.question-opening .exec-decision::before{display:none}
+.question-opening .exec-decision>h2{font-size:24px;line-height:1.4;font-weight:650;margin:0 0 16px}
+.question-opening .question-meta{font-size:13px;color:var(--muted);margin-bottom:8px}
+.question-opening .question-meta span{color:var(--warn)}
+.question-opening .exec-decision>.m,.question-opening .opinion-body p{font-size:13px}
+.question-opening .question-context{font-size:14px;line-height:20px;color:var(--warn);margin:-8px 0 12px}
+.question-opening .map-assumption{font-size:14px;line-height:20px;color:var(--muted);margin:0 0 12px}
+.question-opening .flow-task+.flow-task{margin-top:8px}
+.question-opening .flow-task-name{font-size:13px;font-weight:650;line-height:20px;margin-bottom:4px}
+.question-opening .flow-pair{display:flex;align-items:stretch;flex-wrap:wrap;gap:4px 0}
+.question-opening .flow-box{flex:1 1 140px;min-width:0}
+.question-opening .flow-card{height:100%;border:1px solid var(--control-edge);border-radius:5px;padding:4px 8px;background:var(--band)}
+.question-opening .flow-card.current{background:var(--selected)}
+.question-opening .flow-card strong{display:block;font-size:16px;line-height:24px;font-weight:650}
+.question-opening .flow-card.current strong{font-size:20px}
+.question-opening .flow-card small,.question-opening .flow-card p{display:block;font-size:13px;line-height:18px;color:var(--muted)}
+.question-opening .flow-card.waiting{border-style:dashed;background:var(--bg)}
+.question-opening .flow-gap{display:flex;align-items:center;justify-content:center;flex:0 0 24px}
+.question-opening .flow-edge{display:inline-flex;align-items:center;justify-content:center;color:var(--accent);font-size:24px}
+.question-opening .flow-connection{font-size:13px}
+.question-opening .flow-dependency{display:block;border-left:1px dashed var(--control-edge);padding-left:8px;min-height:24px;font-size:13px;line-height:16px;color:var(--muted)}
+.question-opening .flow-box:has(.flow-dependency) .flow-card{height:auto}
+.question-opening .whole-map{position:relative;min-width:0}
+.question-opening .whole-map h2{font-size:16px;line-height:24px;margin:0 0 4px}
+.question-opening .map-heading{position:relative;display:block}
+.question-opening .map-toggle{display:none}
+.question-opening .map-conditions,.question-opening .map-remainder{font-size:13px;line-height:20px;color:var(--muted)}
+.question-opening .map-conditions{margin-bottom:8px}
+.question-opening .map-remainder{margin-top:8px}
+.question-opening .map-key{display:flex;flex-wrap:wrap;gap:4px 12px;list-style:none;padding:0;margin:0 0 8px;font-size:13px;line-height:20px}
+.question-opening .map-key li{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.question-opening .key-symbol{display:inline-block;width:16px;height:16px;flex:none}
+.question-opening .key-symbol.ready,.question-opening .step-cell[data-state="ready"]{background:var(--accent);border:1px solid var(--accent)}
+.question-opening .key-symbol.this,.question-opening .step-cell[data-state="this"]{background:var(--bg);border:3px solid var(--accent)}
+.question-opening .key-symbol.other,.question-opening .step-cell[data-state="other"]{border:1px dashed var(--control-edge);background:repeating-linear-gradient(135deg,var(--bg) 0 4px,var(--control-edge) 4px 5px,var(--bg) 5px 8px)}
+.question-opening .task-bars{display:grid;gap:4px}
+.question-opening .task-row{display:grid;grid-template-columns:128px 56px minmax(0,1fr);gap:4px 8px;align-items:center;min-width:0}
+.question-opening .name-136>.task-row{grid-template-columns:136px 56px minmax(0,1fr)}
+.question-opening .name-144>.task-row{grid-template-columns:144px 56px minmax(0,1fr)}
+.question-opening .name-152>.task-row{grid-template-columns:152px 56px minmax(0,1fr)}
+.question-opening .name-160>.task-row{grid-template-columns:160px 56px minmax(0,1fr)}
+.question-opening .name-168>.task-row{grid-template-columns:168px 56px minmax(0,1fr)}
+.question-opening .name-176>.task-row{grid-template-columns:176px 56px minmax(0,1fr)}
+.question-opening .name-184>.task-row{grid-template-columns:184px 56px minmax(0,1fr)}
+.question-opening .name-192>.task-row{grid-template-columns:192px 56px minmax(0,1fr)}
+.question-opening .name-200>.task-row{grid-template-columns:200px 56px minmax(0,1fr)}
+.question-opening .task-label,.question-opening .task-summary{font-size:13px;line-height:18px}
+.question-opening .task-label{display:flex;align-items:baseline;gap:0 8px}
+.question-opening .task-name{min-width:0;word-break:keep-all}
+.question-opening .is-current>.task-label{font-weight:650;color:var(--accent)}
+.question-opening .current-tag{display:block;white-space:nowrap;flex:none;font-size:13px;color:var(--muted)}
+.question-opening .task-bar{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+.question-opening .step-cell{display:block;flex:0 0 16px;width:16px;min-width:16px;max-width:16px;height:16px}
+.question-opening .current-steps{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 12px;list-style:none;margin:0;padding:0 0 4px;font-size:13px;line-height:18px}
+.question-opening .map-details{margin-top:8px}
+.question-opening .waiting-steps{margin-top:8px}
+.question-opening .waiting-steps[open]>summary{margin-bottom:8px}
+.question-opening .current-step-details{margin-top:4px}
+.question-opening .current-step-details[open]>.current-steps{padding:8px 0}
+.question-opening .other-tasks[open]>.task-bars{padding-top:8px}
+.question-opening summary{min-height:44px;padding:12px;border:1px solid var(--control-edge);border-radius:5px;font-size:14px;line-height:20px}
+.question-opening summary:hover{background:var(--selected)}
+.question-opening .detail-body{padding:16px 4px;font-size:14px}
+.question-opening .detail-body h3{font-size:18px;line-height:24px;margin:16px 0 8px}
+.question-opening .detail-body p+p{margin-top:8px}
+.question-opening .map-details ul{list-style:none;padding:0}
+.question-opening .map-details li{font-size:13px;line-height:20px;margin-top:4px}
+.question-opening .map-details h3{font-size:16px}
+.question-opening .choices{border:0;padding:0;margin:0;min-width:0}
+.question-opening .opts{list-style:none;padding:0;margin:0}
+.question-opening .choice-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.question-opening .exec-decision .opts>li:has(>.answer-choice){padding:0;position:relative;margin:0;min-height:48px}
+.question-opening .exec-decision .opts>li:has(>.answer-choice input:checked){padding:0}
+.question-opening .exec-decision .answer-choice{display:grid;grid-template-columns:20px minmax(0,1fr);gap:0 8px;padding:12px;min-height:46px;position:relative;line-height:24px}
+.question-opening .exec-decision li:has(input:checked)>.answer-choice{padding:10px;min-height:44px}
+.question-opening .answer-choice>input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.question-opening .answer-choice::before{content:"";grid-column:1;grid-row:1;align-self:center;width:20px;height:20px;border:1px solid var(--control-edge);border-radius:50%;background:var(--bg)}
+.question-opening .answer-choice:has(input:checked)::before{background:var(--accent);box-shadow:inset 0 0 0 4px var(--bg)}
+.question-opening .choice-head{grid-column:2;grid-row:1;display:flex;flex-wrap:wrap;gap:8px;font-size:14px;font-weight:400;line-height:20px}
+.question-opening .answer-choice>strong{grid-column:2;font-size:16px;font-weight:650;line-height:24px;margin:4px 0 8px}
+.question-opening .chosen{visibility:hidden;font-size:13px;color:var(--accent);font-weight:650}
+.question-opening .answer-choice:has(input:checked) .chosen{visibility:visible}
+.question-opening .answer-choice:focus-within,.question-opening .opinion-toggle:focus-within{outline:2px solid var(--focus);outline-offset:3px}
+.question-opening .effect-row{grid-column:2;display:grid;grid-template-columns:112px minmax(0,1fr);gap:8px;font-size:14px;font-weight:400;line-height:20px}
+.question-opening .effect-row+.effect-row{margin-top:4px}
+.question-opening .effect-row b{font-size:13px;font-weight:400;color:var(--muted)}
+.question-opening .effect-specific{margin-top:8px;padding-top:4px;border-top:1px solid var(--guide)}
+.question-opening .option-outcome{grid-column:2;font-size:14px;font-weight:400;line-height:20px}
+.question-opening .option-outcome dl{display:block;margin:4px 0 0}
+.question-opening .option-outcome dl>div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:8px;margin-top:4px}
+.question-opening .option-outcome dt{font-size:13px;color:var(--muted)}
+.question-opening .option-outcome dd{margin:0}
+.question-opening .none-options{margin-top:12px}
+.question-opening .shared-impact{font-size:13px;line-height:20px;color:var(--muted);margin-top:8px}
+.question-opening .none-options .answer-choice{display:flex;align-items:center;font-size:14px;font-weight:400}
+.question-opening .opinion{margin-top:12px}
+.question-opening .opinion-toggle{display:flex;gap:8px;align-items:center;position:relative;border:1px solid var(--control-edge);border-radius:5px;padding:12px;min-height:48px;font-size:14px}
+.question-opening .opinion-toggle input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.question-opening .opinion-toggle::before{content:"▸";color:var(--accent)}
+.question-opening .opinion-body{display:none;margin-top:8px;font-size:14px}
+.question-opening .opinion:has(input:checked) .opinion-body,.question-opening article:has(.none-options input:checked) .opinion-body{display:block}
+.question-opening article:has(.none-options input:checked) .opinion-toggle{display:none}
+.question-opening .none-guide{display:none}
+.question-opening article:has(.none-options input:checked) .none-guide{display:block}
+.question-opening .opinion textarea{min-height:112px;resize:vertical;font-size:16px;border-radius:5px}
+.question-opening .supporting{margin-top:16px}
+.question-opening .supporting a{display:inline-flex;align-items:center;min-height:44px}
+.question-opening .round-controls{min-width:0}
+.question-opening .round-nav{margin:16px 0;gap:8px}
+.question-opening .round-nav button,.question-opening .answer-actions button{border-radius:5px;max-width:100%;white-space:normal}
+.question-opening #round-next,.question-opening #round-export{background:var(--selected);color:var(--accent);font-weight:650}
+.question-opening .question-tabs{display:flex;justify-content:flex-start;gap:8px}
+.question-opening .question-tabs label{max-width:none;min-height:44px;min-width:44px;justify-content:center;border:1px solid var(--control-edge);border-radius:5px}
+.question-opening .answer-export{font-size:13px;padding:12px 0;margin:12px 0}
+.question-opening .answer-export p{margin:8px 0}
+.question-opening .answer-export h2{font-size:18px;margin:16px 0 8px}
+.question-opening .answer-actions{gap:8px;margin:12px 0;font-size:14px}
+.question-opening .opening-archive{grid-column:1/-1;margin-top:20px}
+.question-opening .opening-archive .brief-risk,.question-opening .opening-archive .warning-text{display:inline}
+.answers-enabled .question-opening{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.answers-enabled .question-opening>.decision-panels{display:contents}
+.answers-enabled .question-opening .question-layout{display:none}
+@container page (min-width:960px){
+ .answers-enabled .question-opening{grid-template-columns:minmax(0,480px) minmax(0,1fr);column-gap:28px;align-items:start}
+ .question-opening .question-layout{grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:28px}
+ .question-opening .stage-aside{grid-column:1;grid-row:1 / span 2;border-right:1px solid var(--guide);padding-right:16px}
+ .question-opening .exec-decision{grid-column:2;grid-row:1}
+ .question-opening .round-controls{grid-column:2;grid-row:2}
+ .question-opening .task-row{grid-template-columns:128px 56px minmax(0,1fr)}
+}
+@container page (min-width:1160px){
+ .answers-enabled .question-opening,.question-opening .question-layout{grid-template-columns:minmax(0,520px) minmax(0,1fr)}
+}
+.question-opening .task-row.is-stacked{grid-template-columns:minmax(196px,2fr) minmax(0,3fr)}
+.question-opening .is-stacked>.task-label{grid-column:1/-1}
+@container page (max-width:519px){
+ .question-opening .task-bars:not(.name-128)>.task-row{grid-template-columns:minmax(196px,2fr) minmax(0,3fr)}
+ .question-opening .task-bars:not(.name-128)>.task-row>.task-label{grid-column:1/-1}
+}
+@container page (max-width:959px){
+ .question-opening .map-heading{display:flex;gap:8px;align-items:center;min-height:48px;padding:8px;border:1px solid var(--control-edge);border-radius:5px;cursor:pointer}
+ .question-opening .map-heading::before{content:"▸";color:var(--accent)}
+ .question-opening .map-toggle{display:block;position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+ .question-opening .map-heading:focus-within{outline:2px solid var(--focus);outline-offset:3px}
+ .question-opening .map-content{display:none;padding-top:8px}
+ .question-opening .whole-map:has(.map-toggle:checked) .map-content{display:block}
+ .question-opening .flow-card.current strong{font-size:18px}
+ .question-opening .stage-aside{margin-bottom:12px}
+}
+@media(max-width:600px){
+ body:has(.question-opening) main{padding:16px 12px 32px}
+ body:has(.question-opening) #top h1{font-size:24px}
+ .question-opening .exec-decision>h2{font-size:22px}
+ .question-opening .answer-choice>strong,.question-opening .effect-row,.question-opening .option-outcome{grid-column:1/-1}
+ .question-opening .effect-row,.question-opening .option-outcome dl>div{display:block}
+ .question-opening .effect-row b,.question-opening .effect-row .value{display:block}
+ .question-opening .flow-box{flex-basis:110px}
+}
+@media print{
+ .answers-enabled .question-opening{display:block}
+ .answers-enabled .question-opening .question-layout{display:block!important;break-before:auto;margin-bottom:24px}
+ .question-opening .stage-aside{border:0;padding:0}
+ .question-opening .map-content,.question-opening .opinion-body{display:block}
+ .question-opening .round-nav,.question-opening .question-tabs,.question-opening .map-toggle{display:none!important}
+ .question-opening .flow-card,.question-opening .task-row,.question-opening .opts>li{break-inside:avoid}
+}
+.answers-enabled .question-opening:has(#select-q1:checked) #layout-q1{display:contents}.question-opening:has(#select-q1:checked) label[for="select-q1"]{color:var(--accent);font-weight:650;background:var(--selected)}#select-q1:focus-visible ~ .round-controls label[for="select-q1"]{outline:2px solid var(--focus);outline-offset:3px}.answers-enabled .question-opening:has(#select-q2:checked) #layout-q2{display:contents}.question-opening:has(#select-q2:checked) label[for="select-q2"]{color:var(--accent);font-weight:650;background:var(--selected)}#select-q2:focus-visible ~ .round-controls label[for="select-q2"]{outline:2px solid var(--focus);outline-offset:3px}.answers-enabled .question-opening:has(#select-q3:checked) #layout-q3{display:contents}.question-opening:has(#select-q3:checked) label[for="select-q3"]{color:var(--accent);font-weight:650;background:var(--selected)}#select-q3:focus-visible ~ .round-controls label[for="select-q3"]{outline:2px solid var(--focus);outline-offset:3px}</style></head><body>
+<main>
+<div class="brief-sheet"><header id="top"><div class="page-head"><h1>Handwritten recipe converter</h1><nav class="page-nav" aria-label="On this page"><div class="page-nav-inner"><span class="page-nav-title" title="Handwritten recipe converter">Handwritten recipe converter</span><span class="page-nav-status">Build unassessed</span><a href="#top">Summary</a><a href="#brief-decisions">Decide</a><a href="#overview">Diagrams</a><a href="#evidence">Evidence</a></div></nav></div><div class="exec question-opening" role="region" aria-labelledby="brief-title"><h2 id="brief-title" class="visually-hidden">Decide now</h2><input type="radio" class="visually-hidden" name="brief-decision" id="select-q1" aria-controls="brief-q1" aria-label="question 1. How does the user find the result after leaving the page?" checked><input type="radio" class="visually-hidden" name="brief-decision" id="select-q2" aria-controls="brief-q2" aria-label="question 2. What happens when recognition fails or the photo cannot be read?"><input type="radio" class="visually-hidden" name="brief-decision" id="select-q3" aria-controls="brief-q3" aria-label="question 3. How does an owner invite a relative to edit?"><div class="decision-panels" id="brief-decisions"><div class="question-layout" id="layout-q1"><aside class="stage-aside" data-region="diagram"><section class="focus-map" aria-label="This question’s steps and actual connections"><p class="map-note">No linked steps inside the service.</p></section><section class="whole-map" data-region="progress-map" aria-labelledby="map-title-1"><h2 id="map-title-1"><label class="map-heading"><input class="map-toggle" type="checkbox" aria-controls="map-content-1"><span>0 of 0 steps can be built now</span></label></h2><div class="map-content" id="map-content-1"><ul class="map-key" aria-label="Step status key"><li><span class="key-symbol ready" aria-hidden="true"></span>Can build now</li><li><span class="key-symbol this" aria-hidden="true"></span>Blocked by this question</li><li><span class="key-symbol other" aria-hidden="true"></span>Waiting for other answers</li></ul><div class="task-bars name-128"><div class="task-row is-stacked" data-task="TASK-1"><p class="task-label"><span class="task-name">Upload a card and get the text while doing something else</span></p><div class="task-bar" role="group" aria-label="Step status for Upload a card and get the text while doing something else"></div><p class="task-summary">0 of 0 steps can be built</p></div><div class="task-row is-stacked" data-task="TASK-2"><p class="task-label"><span class="task-name">Read and print a shared recipe</span></p><div class="task-bar" role="group" aria-label="Step status for Read and print a shared recipe"></div><p class="task-summary">0 of 0 steps can be built</p></div></div><details class="map-details"><summary>Step names, blockers and actual connections</summary><div class="detail-body"><p>Bar cells count steps. Their order is not execution order.</p><section><h3>Upload a card and get the text while doing something else</h3><ul></ul></section><section><h3>Read and print a shared recipe</h3><ul></ul></section></div></details></div></section></aside><article class="exec-decision" id="brief-q1" data-region="question" aria-labelledby="question-title"><p class="question-meta">Item 1 of 3 to answer this round <span>An answer is needed before building can start</span></p><h2 tabindex="-1" id="question-title">How does the user find the result after leaving the page?</h2><fieldset class="choices"><legend class="visually-hidden">Options</legend><ul class="opts choice-grid option-effects"><li><label class="answer-choice"><input type="radio" id="answer-1" data-answer="choice" data-item="1" name="answer-1" value="1"> <span class="choice-head">Option 1 (recommended)<span class="chosen">Selected</span></span><strong>An email with a link when the text is ready</strong><span class="effect-row"><b>What the user goes through</b><span class="value">What the user goes through with this option is not written.</span></span></label></li><li><label class="answer-choice"><input type="radio" id="answer-2" data-answer="choice" data-item="1" name="answer-1" value="2"> <span class="choice-head">Option 2<span class="chosen">Selected</span></span><strong>A list of past uploads</strong><span class="effect-row"><b>What the user goes through</b><span class="value">What the user goes through with this option is not written.</span></span></label></li></ul><ul class="opts none-options"><li><label class="answer-choice"><input type="radio" id="answer-none" data-answer="choice" data-item="1" name="answer-1" value="none fit"> <span>None fits</span><span class="chosen">Selected</span></label></li></ul></fieldset><noscript><p>Write “none fit” and add a comment. This is not a decision: the item becomes one that needs planning.</p><p>Anything else, with or without a choice. A comment is not one of the options.</p></noscript><div class="opinion js-only" data-region="opinion"><label class="opinion-toggle"><input type="checkbox" aria-controls="opinion-body-1"><span>Write a comment</span></label><div id="opinion-body-1" class="opinion-body"><p class="none-guide">Write “none fit” and add a comment. This is not a decision: the item becomes one that needs planning.</p><label class="answer-text" for="comment-1">Your comment<textarea id="comment-1" name="comment-1" data-answer="comment" data-item="1" rows="3" aria-describedby="comment-guide-1"></textarea></label><p id="comment-guide-1">Anything else, with or without a choice. A comment is not one of the options.</p></div></div><details class="supporting"><summary>Selection evidence and answer form</summary><div class="detail-body"><p class="question-origin">question 1 / Answer item 1</p><p>Where: not placed in the flow</p><section class="evidence-option"><h3>Evidence for Option 1</h3><p>An email with a link when the text is ready</p></section><section class="evidence-option"><h3>Evidence for Option 2</h3><p>A list of past uploads</p></section><p><a href="#round-form">Answer form</a> <a href="#q1">In the full list</a></p></div></details></article></div><div class="question-layout" id="layout-q2"><aside class="stage-aside" data-region="diagram"><section class="focus-map" aria-label="This question’s steps and actual connections"><p class="map-note">No linked steps inside the service.</p></section><section class="whole-map" data-region="progress-map" aria-labelledby="map-title-2"><h2 id="map-title-2"><label class="map-heading"><input class="map-toggle" type="checkbox" aria-controls="map-content-2"><span>0 of 0 steps can be built now</span></label></h2><div class="map-content" id="map-content-2"><ul class="map-key" aria-label="Step status key"><li><span class="key-symbol ready" aria-hidden="true"></span>Can build now</li><li><span class="key-symbol this" aria-hidden="true"></span>Blocked by this question</li><li><span class="key-symbol other" aria-hidden="true"></span>Waiting for other answers</li></ul><div class="task-bars name-128"><div class="task-row is-stacked" data-task="TASK-1"><p class="task-label"><span class="task-name">Upload a card and get the text while doing something else</span></p><div class="task-bar" role="group" aria-label="Step status for Upload a card and get the text while doing something else"></div><p class="task-summary">0 of 0 steps can be built</p></div><div class="task-row is-stacked" data-task="TASK-2"><p class="task-label"><span class="task-name">Read and print a shared recipe</span></p><div class="task-bar" role="group" aria-label="Step status for Read and print a shared recipe"></div><p class="task-summary">0 of 0 steps can be built</p></div></div><details class="map-details"><summary>Step names, blockers and actual connections</summary><div class="detail-body"><p>Bar cells count steps. Their order is not execution order.</p><section><h3>Upload a card and get the text while doing something else</h3><ul></ul></section><section><h3>Read and print a shared recipe</h3><ul></ul></section></div></details></div></section></aside><article class="exec-decision" id="brief-q2" data-region="question" aria-labelledby="question-title-q2"><p class="question-meta">Item 2 of 3 to answer this round <span>An answer is needed before building can start</span></p><h2 tabindex="-1" id="question-title-q2">What happens when recognition fails or the photo cannot be read?</h2><p class="exec-status">No proposal, an answer is needed</p><p class="m">There are no options yet. Write what the service should do; the agent records it word for word.</p><label class="answer-text">Answer<textarea data-answer="answer" data-item="2" rows="2"></textarea></label><details class="supporting"><summary>Selection evidence and answer form</summary><div class="detail-body"><p class="question-origin">question 2 / Answer item 2</p><p>Where: Neither the PRD nor the answers describe a failure case for recognition.</p><p>Neither the PRD nor the answers describe a failure case for recognition.</p><p><a href="#round-form">Answer form</a> <a href="#q2">In the full list</a></p></div></details></article></div><div class="question-layout" id="layout-q3"><aside class="stage-aside" data-region="diagram"><section class="focus-map" aria-label="This question’s steps and actual connections"><p class="map-note">No linked steps inside the service.</p></section><section class="whole-map" data-region="progress-map" aria-labelledby="map-title-3"><h2 id="map-title-3"><label class="map-heading"><input class="map-toggle" type="checkbox" aria-controls="map-content-3"><span>0 of 0 steps can be built now</span></label></h2><div class="map-content" id="map-content-3"><ul class="map-key" aria-label="Step status key"><li><span class="key-symbol ready" aria-hidden="true"></span>Can build now</li><li><span class="key-symbol this" aria-hidden="true"></span>Blocked by this question</li><li><span class="key-symbol other" aria-hidden="true"></span>Waiting for other answers</li></ul><div class="task-bars name-128"><div class="task-row is-stacked" data-task="TASK-1"><p class="task-label"><span class="task-name">Upload a card and get the text while doing something else</span></p><div class="task-bar" role="group" aria-label="Step status for Upload a card and get the text while doing something else"></div><p class="task-summary">0 of 0 steps can be built</p></div><div class="task-row is-stacked" data-task="TASK-2"><p class="task-label"><span class="task-name">Read and print a shared recipe</span></p><div class="task-bar" role="group" aria-label="Step status for Read and print a shared recipe"></div><p class="task-summary">0 of 0 steps can be built</p></div></div><details class="map-details"><summary>Step names, blockers and actual connections</summary><div class="detail-body"><p>Bar cells count steps. Their order is not execution order.</p><section><h3>Upload a card and get the text while doing something else</h3><ul></ul></section><section><h3>Read and print a shared recipe</h3><ul></ul></section></div></details></div></section></aside><article class="exec-decision" id="brief-q3" data-region="question" aria-labelledby="question-title-q3"><p class="question-meta">Item 3 of 3 to answer this round</p><h2 tabindex="-1" id="question-title-q3">How does an owner invite a relative to edit?</h2><fieldset class="choices"><legend class="visually-hidden">Options</legend><ul class="opts choice-grid option-effects"><li><label class="answer-choice"><input type="radio" id="answer-3-1" data-answer="choice" data-item="3" name="answer-3" value="1"> <span class="choice-head">Option 1 (recommended)<span class="chosen">Selected</span></span><strong>Invite by email</strong><span class="effect-row"><b>What the user goes through</b><span class="value">What the user goes through with this option is not written.</span></span></label></li><li><label class="answer-choice"><input type="radio" id="answer-3-2" data-answer="choice" data-item="3" name="answer-3" value="2"> <span class="choice-head">Option 2<span class="chosen">Selected</span></span><strong>Share a second link that allows editing</strong><span class="effect-row"><b>What the user goes through</b><span class="value">What the user goes through with this option is not written.</span></span></label></li></ul><ul class="opts none-options"><li><label class="answer-choice"><input type="radio" id="answer-3-none" data-answer="choice" data-item="3" name="answer-3" value="none fit"> <span>None fits</span><span class="chosen">Selected</span></label></li></ul></fieldset><noscript><p>Write “none fit” and add a comment. This is not a decision: the item becomes one that needs planning.</p><p>Anything else, with or without a choice. A comment is not one of the options.</p></noscript><div class="opinion js-only" data-region="opinion"><label class="opinion-toggle"><input type="checkbox" aria-controls="opinion-body-3"><span>Write a comment</span></label><div id="opinion-body-3" class="opinion-body"><p class="none-guide">Write “none fit” and add a comment. This is not a decision: the item becomes one that needs planning.</p><label class="answer-text" for="comment-3">Your comment<textarea id="comment-3" name="comment-3" data-answer="comment" data-item="3" rows="3" aria-describedby="comment-guide-3"></textarea></label><p id="comment-guide-3">Anything else, with or without a choice. A comment is not one of the options.</p></div></div><details class="supporting"><summary>Selection evidence and answer form</summary><div class="detail-body"><p class="question-origin">question 3 / Answer item 3</p><p>Where: not placed in the flow</p><section class="evidence-option"><h3>Evidence for Option 1</h3><p>Invite by email</p></section><section class="evidence-option"><h3>Evidence for Option 2</h3><p>Share a second link that allows editing</p></section><p><a href="#round-form">Answer form</a> <a href="#q3">In the full list</a></p></div></details></article></div></div><div class="round-controls"><div class="round-nav js-only"><button type="button" id="round-prev">Previous</button><span id="round-position" role="status">1/3</span><button type="button" id="round-next">Next</button><button type="button" id="round-export" hidden>Export answers</button></div><div id="answer-export" class="answer-export export js-only"><div class="progress" data-region="progress"><p id="answer-count" role="status" tabindex="-1"></p><div class="question-tabs" role="group" aria-label="Answers selected and question navigation"><label for="select-q1" title="How does the user find the result after leaving the page?"><span>1</span><span class="visually-hidden">: How does the user find the result after leaving the page?</span></label><label for="select-q2" title="What happens when recognition fails or the photo cannot be read?"><span>2</span><span class="visually-hidden">: What happens when recognition fails or the photo cannot be read?</span></label><label for="select-q3" title="How does an owner invite a relative to edit?"><span>3</span><span class="visually-hidden">: How does an owner invite a relative to edit?</span></label></div></div><h2>Export answers</h2><div class="answer-actions"><button type="button" id="answer-copy">Copy</button><button type="button" id="answer-save">Download answers-round-1.txt</button></div><p id="answer-storage" role="status"></p><p id="answer-feedback" role="status"></p><details><summary>Answers to export</summary><textarea id="answer-output" aria-label="Answers to export" readonly rows="8"></textarea></details></div></div><details class="opening-archive"><summary>Service summary and flow views</summary><div class="exec-intro"><h2 id="archive-brief-title" class="visually-hidden">At a glance</h2><p class="exec-summary">A web service that turns a photo of a handwritten recipe card into editable, printable text.</p><p class="exec-users"><b>Users</b> <a href="#role-UT-1">Uploader</a>, <a href="#role-UT-2">Link reader</a></p><div class="brief-jumps"><details class="brief-tasks"><summary>Tasks</summary><ul><li><a href="#TASK-1">Upload a card and get the text while doing something else</a></li><li><a href="#TASK-2">Read and print a shared recipe</a></li></ul></details></div></div><div class="exec-flow"><input type="radio" class="visually-hidden" name="brief-mode" id="mode-flow" aria-controls="view-flow" aria-label="Flow" checked><input type="radio" class="visually-hidden" name="brief-mode" id="mode-screens" aria-controls="view-screens" aria-label="Models"><input type="radio" class="visually-hidden" name="brief-mode" id="mode-scenes" aria-controls="view-scenes" aria-label="Scenes"><div class="flow-head"><h2><a href="#fig-flow">Service flow</a></h2><div class="mode-tabs" role="group" aria-label="Flow view"><label for="mode-flow">Flow</label><label for="mode-screens">Models</label><label for="mode-scenes">Scenes</label></div></div><div id="view-flow" class="view-panel"><p class="m">The contract has no normal path to illustrate.</p><div class="flow-unplaced"><span>Flow positions to confirm</span><label class="flow-pin" for="select-q1" title="How does the user find the result after leaving the page?"><span class="visually-hidden">question 1 </span>Q1</label><label class="flow-pin" for="select-q2" title="What happens when recognition fails or the photo cannot be read?"><span class="visually-hidden">question 2 </span>Q2</label><label class="flow-pin" for="select-q3" title="How does an owner invite a relative to edit?"><span class="visually-hidden">question 3 </span>Q3</label></div></div><div id="view-screens" class="view-panel"><p>No screen models are recorded.</p></div><div id="view-scenes" class="view-panel"><p>The contract has no normal path to illustrate.</p></div></div></details></div></header><div class="brief-drawers">
+<details class="brief-drawer"><summary>All questions and decisions</summary>
+<section id="questions"><h2>To decide and to check</h2>
+<p class="sum">3 questions (1 need planning, 2 need a choice), to check: assumptions 2, proposals 0. Without an answer these block the scope of the build: <a href="#q1">Question 1</a>, <a href="#q2">Question 2</a>.</p>
+<p><a href="#brief-decisions">Decide now</a></p>
+<ol class="ql" aria-label="All at once">
+<li><a href="#q1"><span class="tag tago">1 Needs a choice</span><span class="qt"><b class="first">Decide first</b>How does the user find the result after leaving the page?</span><span class="qw">Where: not placed in the flow</span></a></li>
+<li><a href="#q2"><span class="tag tagf">2 Needs planning</span><span class="qt"><b class="first">Decide first</b>What happens when recognition fails or the photo cannot be read?</span><span class="qw">Where: not placed in the flow</span></a></li>
+<li><a href="#q3"><span class="tag tago">3 Needs a choice</span><span class="qt">How does an owner invite a relative to edit?</span><span class="qw">Where: not placed in the flow</span></a></li>
+<li><a href="#h1"><span class="tag tagd">Assumption 1, needs checking</span><span class="qt">Recognition reaches 95% accuracy on handwritten cards.</span><span class="qw">Where: not placed in the flow</span></a></li>
+<li><a href="#h2"><span class="tag tagd">Assumption 2, needs checking</span><span class="qt">Recognition usually finishes in about 90 seconds.</span><span class="qw">Where: not placed in the flow</span></a></li>
+</ol>
+<details class="cards"><summary>Each card in detail (5)</summary><div class="qs">
+<h3 class="sub">Questions</h3>
+<div class="q" id="q1"><h3>1. How does the user find the result after leaving the page?</h3>
+<p><span class="tag tago">Needs a choice</span> Decide first. Where: not placed in the flow</p>
+<p><b>Options and what the user goes through</b></p><ul class="opts">
+<li><b>Option 1</b>: An email with a link when the text is ready<br>What the user goes through with this option is not written.</li>
+<li><b>Option 2</b>: A list of past uploads<br>What the user goes through with this option is not written.</li>
+</ul>
+
+<p><a href="#fig-flow">Back to the flow</a></p></div>
+<div class="q" id="q2"><h3>2. What happens when recognition fails or the photo cannot be read?</h3>
+<p><span class="tag tagf">Needs planning</span> Decide first. Where: not placed in the flow</p>
+<details class="more"><summary>More</summary><p><b>What is missing</b>: Neither the PRD nor the answers describe a failure case for recognition.</p></details>
+<p><a href="#fig-flow">Back to the flow</a></p></div>
+<div class="q" id="q3"><h3>3. How does an owner invite a relative to edit?</h3>
+<p><span class="tag tago">Needs a choice</span> Where: not placed in the flow</p>
+<p><b>Options and what the user goes through</b></p><ul class="opts">
+<li><b>Option 1</b>: Invite by email<br>What the user goes through with this option is not written.</li>
+<li><b>Option 2</b>: Share a second link that allows editing<br>What the user goes through with this option is not written.</li>
+</ul>
+
+<p><a href="#fig-flow">Back to the flow</a></p></div>
+<h3 class="sub">Assumptions to check</h3>
+<div class="q" id="h1"><h3>Assumption 1. Recognition reaches 95% accuracy on handwritten cards.</h3>
+<p><span class="tag tagd">Needs checking</span></p>
+<details class="more"><summary>More</summary><p><b>Why it is not checked</b>: The figure comes from a vendor brochure and was not tested on handwriting.</p><p><b>How to check</b>: Run recognition on a sample of real handwritten cards and count correctly recognized words.</p></details>
+<p><a href="#fig-intent">Back to picture 4</a></p></div>
+<div class="q" id="h2"><h3>Assumption 2. Recognition usually finishes in about 90 seconds.</h3>
+<p><span class="tag tagd">Needs checking</span></p>
+<details class="more"><summary>More</summary><p><b>Why it is not checked</b>: The PRD states it as typical; no measurement is cited.</p><p><b>How to check</b>: Time recognition on sample cards.</p></details>
+<p><a href="#fig-intent">Back to picture 4</a></p></div>
+</div></details></section>
+</details>
+<details class="brief-drawer"><summary>Service overview</summary>
+<section id="overview"><h2>Contents</h2><div class="leadrow">
+</div>
+<p class="counts w">The contract check found 4 problem(s). See the check result under Evidence.</p>
+<nav class="ov" aria-label="Contents"><ol>
+<li><a href="#fig-flow"><span class="ovn">Picture 1. Service flow</span><span class="ovs"></span><span class="ovc">Nothing to decide</span></a></li>
+<li><a href="#tasks"><span class="ovn">Each task in detail</span><span class="ovs"></span><span class="ovc">Nothing to decide</span></a></li>
+<li><a href="#round"><span class="ovn">To answer now</span><span class="ovs">This round asks 3 of 3 open questions and proposals.</span><span class="ovc">To decide: 3</span></a></li>
+<li><a href="#questions"><span class="ovn">To decide and to check</span><span class="ovs">3 questions (1 need planning, 2 need a choice), to check: assumptions 2, proposals 0.</span><span class="ovc">To decide: 3, to check: 2</span></a></li>
+<li><a href="#fig-structure"><span class="ovn">Picture 2. Components</span><span class="ovs"></span><span class="ovc">Nothing to decide</span></a></li>
+<li><a href="#fig-data"><span class="ovn">Picture 3. Information</span><span class="ovs"></span><span class="ovc">Nothing to decide</span></a></li>
+<li><a href="#fig-intent"><span class="ovn">Picture 4. Intent and experience</span><span class="ovs"></span><span class="ovc">Nothing to decide</span></a></li>
+</ol></nav></section>
+</details>
+<details class="brief-drawer"><summary>Figure 1: Service flow</summary>
+<section class="figsec" id="fig-flow"><h2>Picture 1. The whole service flow</h2>
+<p class="m">This contract has no picture material.</p></section>
+<div id="tasks"><h2>Each task in detail</h2><p class="note">Each task as a short flowchart, then every step.</p>
+<div class="role-index">
+<div id="role-UT-1"><h3>Uploader</h3><ul><li><a href="#TASK-1">Upload a card and get the text while doing something else</a></li></ul></div>
+<div id="role-UT-2"><h3>Link reader</h3><ul><li><a href="#TASK-2">Read and print a shared recipe</a></li></ul></div>
+</div>
+<section class="flow-detail" id="TASK-1"><h3>Upload a card and get the text while doing something else | 0 steps, 1 open question, readiness not assessed</h3>
+<p>Open questions in this flow <a class="tag tagf" href="#q2">2 Needs planning</a></p>
+<details><summary>Task flowchart and transition details</summary>
+<p><b>Goal</b>: The uploader leaves the page while recognition runs and later opens the recognized text.</p>
+<p><b>Finished when</b>: Recognized text open on the edit screen</p>
+<svg class="fig task narrow" role="img" aria-label="Flowchart of Upload a card and get the text while doing something else" viewBox="0 0 334 467.1" width="334" height="467.1"><rect class="bx" x="0" y="2" width="334" height="50.4" rx="16"/><text class="t" x="6" y="31.75">Photo chosen</text><text class="t" x="26" y="72.05">Uploader: Uploads the photo</text><path class="ln main" d="M18 52.4 L18 84.6"/><path class="ah" d="M13 74.6 L18 84.6 L23 74.6 Z"/><rect class="bx" x="0" y="84.6" width="334" height="50.4" rx="2"/><text class="t" x="6" y="114.35">Recognition running, page open</text><path class="ln" d="M18 135 L18 150 L35 150"/><text class="t" x="45" y="178.65">Service: Recognition finishes and the open</text><text class="t" x="45" y="196.85">page switches to the edit screen</text><path class="ln" d="M35 150 L35 230.6 L46 230.6"/><path class="ah" d="M38 226.6 L46 230.6 L38 234.6 Z"/><rect class="bx" x="46" y="205.4" width="288" height="50.4" rx="16"/><text class="t" x="52" y="235.15">Recognized text open on the edit screen</text><text class="t" x="45" y="279.45">Service: Recognition fails</text><path class="ln" d="M35 230.6 L35 313.2 L46 313.2"/><path class="ah" d="M38 309.2 L46 313.2 L38 317.2 Z"/><rect class="bx" x="46" y="288" width="288" height="50.4" rx="2"/><text class="t" x="52" y="317.75">Failure: Recognition failed</text><a href="#q2"><rect class="bx mark fill" x="74" y="342.4" width="78.69" height="18" rx="2"/><text class="wf" x="80" y="355.95">2 Planning</text></a><text class="t" x="26" y="380.05">Uploader: Closes the page</text><path class="ln main" d="M18 150 L18 392.6"/><path class="ah" d="M13 382.6 L18 392.6 L23 382.6 Z"/><rect class="bx" x="0" y="392.6" width="334" height="50.4" rx="2"/><text class="t" x="6" y="422.35">Page closed, doing something else</text><a href="#q1"><rect class="bx mark" x="28" y="447" width="66.86" height="18" rx="2"/><text class="w" x="34" y="460.55">1 Choice</text></a></svg>
+<svg class="fig task wide" role="img" aria-label="Flowchart of Upload a card and get the text while doing something else" viewBox="0 0 640 448.9" width="640" height="448.9"><rect class="bx" x="0" y="2" width="640" height="50.4" rx="16"/><text class="t" x="6" y="31.75">Photo chosen</text><text class="t" x="26" y="72.05">Uploader: Uploads the photo</text><path class="ln main" d="M18 52.4 L18 84.6"/><path class="ah" d="M13 74.6 L18 84.6 L23 74.6 Z"/><rect class="bx" x="0" y="84.6" width="640" height="50.4" rx="2"/><text class="t" x="6" y="114.35">Recognition running, page open</text><path class="ln" d="M18 135 L18 150 L35 150"/><text class="t" x="45" y="178.65">Service: Recognition finishes and the open page switches to the edit screen</text><path class="ln" d="M35 150 L35 212.4 L46 212.4"/><path class="ah" d="M38 208.4 L46 212.4 L38 216.4 Z"/><rect class="bx" x="46" y="187.2" width="594" height="50.4" rx="16"/><text class="t" x="52" y="216.95">Recognized text open on the edit screen</text><text class="t" x="45" y="261.25">Service: Recognition fails</text><path class="ln" d="M35 212.4 L35 295 L46 295"/><path class="ah" d="M38 291 L46 295 L38 299 Z"/><rect class="bx" x="46" y="269.8" width="594" height="50.4" rx="2"/><text class="t" x="52" y="299.55">Failure: Recognition failed</text><a href="#q2"><rect class="bx mark fill" x="74" y="324.2" width="78.69" height="18" rx="2"/><text class="wf" x="80" y="337.75">2 Planning</text></a><text class="t" x="26" y="361.85">Uploader: Closes the page</text><path class="ln main" d="M18 150 L18 374.4"/><path class="ah" d="M13 364.4 L18 374.4 L23 364.4 Z"/><rect class="bx" x="0" y="374.4" width="640" height="50.4" rx="2"/><text class="t" x="6" y="404.15">Page closed, doing something else</text><a href="#q1"><rect class="bx mark" x="28" y="428.8" width="66.86" height="18" rx="2"/><text class="w" x="34" y="442.35">1 Choice</text></a></svg>
+<details><summary>Every step</summary><ol>
+<li id="TR-1"><b>Uploader</b>: Uploads the photo<br>Then: Recognition running, page open<br>Screen: Upload page<br>What the user goes through: A first-time uploader sends a photo. The page says the text is being prepared and that they may leave. No progress is shown.</li>
+<li id="TR-2"><b>Service</b>: Recognition finishes and the open page switches to the edit screen<br>Then: Recognized text open on the edit screen<br>Screen: Edit screen<br>While waiting: “Preparing text. You may leave this page.”, no progress shown, may leave, About 90 seconds, not measured.<br>What the user goes through (not checked yet): If the page stays open, it switches to the edit screen when recognition ends. The time is not measured.</li>
+<li id="TR-3"><b>Uploader</b>: Closes the page<br>Then: Page closed, doing something else<br>If it goes wrong: Way back to the result after leaving (not decided)<br>What the user goes through (not checked yet): The uploader closes the page to do something else. Recognition continues, but nothing leads back to the result.</li>
+<li id="TR-4"><b>Service</b>: Recognition fails<br>Then: Recognition failed<br>Screen: Failure screen<br>While waiting: “Preparing text. You may leave this page.”, no progress shown, may leave, About 90 seconds, not measured.<br>If it goes wrong: Recovery after failed recognition (not decided)<br>What the user goes through (not checked yet): If recognition fails, nobody has decided what the uploader sees or can do.</li>
+</ol></details></details>
+<details><summary>Screen concepts</summary><p class="note">What each screen holds, as blocks. The visual design is done in the design studio.</p>
+<div class="card" id="SCR-1"><h3>Upload page</h3>
+<p class="m">Not specified</p>
+</div>
+<div class="card" id="SCR-3"><h3>Edit screen</h3>
+<p class="m">Not specified</p>
+<p>To the design studio: Printed card layout and the read-only recipe page.</p>
+</div>
+<div class="card" id="SCR-5"><h3>Failure screen</h3>
+<p><a class="w" href="#q2">Not specified (Question 2, Needs planning)</a></p>
+</div>
+</details>
+</section>
+<section class="flow-detail" id="TASK-2"><h3>Read and print a shared recipe | 0 steps, 0 open questions, readiness not assessed</h3>
+<details><summary>Task flowchart and transition details</summary>
+<p><b>Goal</b>: A relative opens the shared link and prints the recipe.</p>
+<p><b>Finished when</b>: Recipe printed</p>
+<svg class="fig task narrow" role="img" aria-label="Flowchart of Read and print a shared recipe" viewBox="0 0 334 137" width="334" height="137"><rect class="bx" x="0" y="2" width="334" height="50.4" rx="16"/><text class="t" x="6" y="31.75">Shared link received</text><text class="t" x="26" y="72.05">Link reader: Opens the link and prints</text><path class="ln main" d="M18 52.4 L18 84.6"/><path class="ah" d="M13 74.6 L18 84.6 L23 74.6 Z"/><rect class="bx" x="0" y="84.6" width="334" height="50.4" rx="16"/><text class="t" x="6" y="114.35">Recipe printed</text></svg>
+<svg class="fig task wide" role="img" aria-label="Flowchart of Read and print a shared recipe" viewBox="0 0 640 137" width="640" height="137"><rect class="bx" x="0" y="2" width="640" height="50.4" rx="16"/><text class="t" x="6" y="31.75">Shared link received</text><text class="t" x="26" y="72.05">Link reader: Opens the link and prints</text><path class="ln main" d="M18 52.4 L18 84.6"/><path class="ah" d="M13 74.6 L18 84.6 L23 74.6 Z"/><rect class="bx" x="0" y="84.6" width="640" height="50.4" rx="16"/><text class="t" x="6" y="114.35">Recipe printed</text></svg>
+<details><summary>Every step</summary><ol>
+<li id="TR-5"><b>Link reader</b>: Opens the link and prints<br>Then: Recipe printed<br>Screen: Shared recipe page<br>What the user goes through: A relative opens the link and sees a read-only recipe with a print button.</li>
+</ol></details></details>
+<details><summary>Screen concepts</summary><p class="note">What each screen holds, as blocks. The visual design is done in the design studio.</p>
+<div class="card" id="SCR-4"><h3>Shared recipe page</h3>
+<p class="m">Not specified</p>
+<p>To the design studio: Printed card layout and the read-only recipe page.</p>
+</div>
+</details>
+</section>
+</div>
+</details>
+<details class="brief-drawer"><summary>Figure 2: Service structure</summary>
+<section class="figsec" id="fig-structure"><h2>Picture 2. What it is made of</h2>
+<p class="m">This contract has no picture material.</p></section>
+</details>
+<details class="brief-drawer"><summary>Figure 3: Data movement</summary>
+<section class="figsec" id="fig-data"><h2>Picture 3. Where information goes</h2>
+<p class="m">This contract has no picture material.</p></section>
+</details>
+<details class="brief-drawer"><summary>Figure 4: Intent and experience</summary>
+<section class="figsec" id="fig-intent"><h2>Picture 4. Do users go through what was intended?</h2>
+<p class="m">This contract has no picture material.</p></section>
+</details>
+<details class="brief-drawer"><summary>Screen details</summary>
+<section id="screens"><details class="sec"><summary>Screen concepts</summary><p class="note">What each screen holds, as blocks. The visual design is done in the design studio.</p>
+<div class="card" id="SCR-2"><h3>Waiting message</h3>
+<p class="m">Not specified</p>
+</div>
+<p>Display rules: kitchen-cards 0.3.0</p>
+<p>To the design studio:</p><ul><li>Printed card layout and the read-only recipe page.</li></ul>
+</details></section>
+</details>
+<details class="brief-drawer"><summary>Round history</summary>
+<section id="round"><h2>To answer now (round 1)</h2>
+<p class="sum">This round asks 3 of 3 open questions and proposals. Questions that block the build: 2, of which 2 in this round.</p>
+<p><a href="#brief-decisions">Decide now</a></p>
+<details><summary>Answer form</summary><p class="note">Copy the text below, fill it in and give it to the agent. It saves the answers word for word as a new source file.</p><pre class="form" id="round-form">Uigwe answers
+Service: Handwritten recipe converter
+Contract version: 1
+Round: 1
+How to fill in: on the Choice line write one option number or "none fit". Write anything on the Comment and Answer lines. A line left empty stays unanswered. Do not change the line names or the [Item N] lines.
+
+[Item 1] How does the user find the result after leaving the page? (question 1 on the page)
+Option 1 (recommended): An email with a link when the text is ready
+Option 2: A list of past uploads
+Choice:
+Comment:
+
+[Item 2] What happens when recognition fails or the photo cannot be read? (question 2 on the page)
+Answer:
+
+[Item 3] How does an owner invite a relative to edit? (question 3 on the page)
+Option 1 (recommended): Invite by email
+Option 2: Share a second link that allows editing
+Choice:
+Comment:
+</pre></details></section>
+</details>
+<details class="brief-drawer"><summary>Source evidence</summary>
+<section id="evidence"><details class="sec"><summary>Evidence</summary><p class="note">Where every picture comes from: the user's own words and the contract records, with their ids.</p>
+<p class="exec-format">No screens with recorded blocks. Shown as scenes from the normal path.</p>
+<h3>Requirements</h3>
+<div class="card" id="REQ-1"><p><b>REQ-1</b> must, active</p><p>The user uploads one photo of a recipe card, and text recognition runs in the background.</p><p class="m">One photo per upload; recognition is asynchronous.</p><p>Source: <a href="#EX-4">EX-4</a>, <a href="#EX-5">EX-5</a>, <a href="#EX-1">EX-1</a></p></div>
+<div class="card" id="REQ-2"><p><b>REQ-2</b> must, active</p><p>The user can leave the page while the text is being prepared.</p><p class="m">Leaving the page does not stop recognition.</p><p>Source: <a href="#EX-7">EX-7</a></p></div>
+<div class="card" id="REQ-3"><p><b>REQ-3</b> must, active</p><p>The user can find the result after leaving the page.</p><p class="m">Implied by REQ-2; the owner has not decided how.</p><p>Source: <a href="#EX-7">EX-7</a>, <a href="#EX-11">EX-11</a>, <a href="#EX-12">EX-12</a>, <a href="#EX-13">EX-13</a></p></div>
+<div class="card" id="REQ-4"><p><b>REQ-4</b> must, active</p><p>When the text is ready, the uploader can correct it and print a clean card.</p><p class="m">Correction and printing happen after recognition.</p><p>Source: <a href="#EX-6">EX-6</a></p></div>
+<div class="card" id="REQ-5"><p><b>REQ-5</b> must, active</p><p>Anyone with the shared link can read and print the finished recipe.</p><p class="m">The answer to Q2 adds printing for relatives.</p><p>Source: <a href="#EX-10">EX-10</a>, <a href="#EX-15">EX-15</a></p></div>
+<div class="card" id="REQ-6"><p><b>REQ-6</b> must, active</p><p>Link readers cannot edit the recipe unless the owner invites them.</p><p class="m">Editing by relatives is off by default and needs an invitation.</p><p>Source: <a href="#EX-15">EX-15</a>, <a href="#EX-14">EX-14</a></p></div>
+<div class="card" id="REQ-7"><p><b>REQ-7</b> must, active</p><p>Photos are deleted 30 days after upload.</p><p class="m">Deletion is time based.</p><p>Source: <a href="#EX-8">EX-8</a></p></div>
+<div class="card" id="REQ-8"><p><b>REQ-8</b> must, active</p><p>If the user deletes the recipe, the photo is deleted too.</p><p class="m">Deleting a recipe also deletes its photo before the time limit.</p><p>Source: <a href="#EX-20">EX-20</a>, <a href="#EX-19">EX-19</a></p></div>
+<div class="card" id="REQ-9"><p><b>REQ-9</b> must, active</p><p>Recognition reaches 95% accuracy.</p><p class="m">The figure is from a vendor brochure and is not tested on handwriting.</p><p>Source: <a href="#EX-9">EX-9</a>, <a href="#EX-16">EX-16</a>, <a href="#EX-17">EX-17</a>, <a href="#EX-18">EX-18</a></p></div>
+<h3>Decisions</h3>
+<div class="card" id="DEC-1"><p><b>DEC-1</b> Background job (decided)</p><p>Upload returns at once with a job; recognition runs as a background job that continues if the page is closed.</p>
+<blockquote><a href="#EX-5">EX-5</a> Text recognition runs in the background and usually takes about 90 seconds.</blockquote>
+<blockquote><a href="#EX-7">EX-7</a> The user can leave the page while the text is being prepared.</blockquote>
+<p>Requirements: <a href="#REQ-1">REQ-1</a>, <a href="#REQ-2">REQ-2</a></p></div>
+<div class="card" id="DEC-2"><p><b>DEC-2</b> Waiting screen (decided)</p><p>While recognition runs, the page shows a 'preparing text' message without a percentage, and says the user may leave.</p>
+<blockquote><a href="#EX-7">EX-7</a> The user can leave the page while the text is being prepared.</blockquote>
+<blockquote><a href="#EX-5">EX-5</a> Text recognition runs in the background and usually takes about 90 seconds.</blockquote>
+<p>Requirements: <a href="#REQ-2">REQ-2</a></p></div>
+<div class="card" id="DEC-3"><p><b>DEC-3</b> Edit screen (decided)</p><p>The edit screen shows the photo next to the recognized text, with a print button.</p>
+<blockquote><a href="#EX-6">EX-6</a> When the text is ready, the user can correct it and print a clean card.</blockquote>
+<p>Requirements: <a href="#REQ-4">REQ-4</a></p></div>
+<div class="card" id="DEC-4"><p><b>DEC-4</b> Shared link page (decided)</p><p>The shared link opens a read-only recipe page with a print button.</p>
+<blockquote><a href="#EX-10">EX-10</a> Anyone with the shared link can read the finished recipe.</blockquote>
+<blockquote><a href="#EX-15">EX-15</a> No. Relatives can read and print, but they cannot edit unless the owner invites them.</blockquote>
+<p>Requirements: <a href="#REQ-5">REQ-5</a>, <a href="#REQ-6">REQ-6</a></p></div>
+<div class="card" id="DEC-5"><p><b>DEC-5</b> Photo retention (decided)</p><p>A daily cleanup deletes photos 30 days after upload.</p>
+<blockquote><a href="#EX-8">EX-8</a> Photos are deleted 30 days after upload.</blockquote>
+<p>Requirements: <a href="#REQ-7">REQ-7</a></p></div>
+<div class="card" id="DEC-6"><p><b>DEC-6</b> Delete with recipe (decided)</p><p>Deleting a recipe deletes its photo in the same action.</p>
+<blockquote><a href="#EX-20">EX-20</a> Delete the photo too, if the user deletes the recipe.</blockquote>
+<p>Requirements: <a href="#REQ-8">REQ-8</a></p></div>
+<h3>Assumptions</h3>
+<div class="card" id="HYP-1"><p><b>HYP-1</b> critical, not checked</p><p>Recognition reaches 95% accuracy on handwritten cards.</p><p class="m">The figure comes from a vendor brochure and was not tested on handwriting.</p><p>How to check: Run recognition on a sample of real handwritten cards and count correctly recognized words.</p></div>
+<div class="card" id="HYP-2"><p><b>HYP-2</b> minor, not checked</p><p>Recognition usually finishes in about 90 seconds.</p><p class="m">The PRD states it as typical; no measurement is cited.</p><p>How to check: Time recognition on sample cards.</p></div>
+<h3>User types</h3>
+<div class="card" id="UT-1"><p><b>UT-1</b> Uploader</p><p>A family member who uploads card photos and owns the recipe.</p><p>Source: <a href="#EX-2">EX-2</a></p></div>
+<div class="card" id="UT-2"><p><b>UT-2</b> Link reader</p><p>A relative who only receives a shared link to a finished recipe.</p><p>Source: <a href="#EX-3">EX-3</a></p></div>
+<h3>User conditions</h3>
+<div class="card" id="UC-1"><p><b>UC-1</b> <a href="#UT-1">UT-1</a></p><p>Has a handwritten card and uploads a photo for the first time, planning to do something else while the text is prepared.</p></div>
+<div class="card" id="UC-2"><p><b>UC-2</b> <a href="#UT-2">UT-2</a></p><p>Receives a shared link to a finished recipe from a family member.</p></div>
+<h3>The user's own words</h3><p class="m">Every quote is copied from its source. The location is line and column.</p>
+<div class="card" id="EX-1"><p><b>EX-1</b> prd.md:5:41</p><blockquote>We want a web service that turns a photo of a card into typed text that people can edit and print.</blockquote><p>Used by: <a href="#REQ-1">REQ-1</a></p></div>
+<div class="card" id="EX-2"><p><b>EX-2</b> prd.md:9:3</p><blockquote>Family members who upload card photos.</blockquote><p>Used by: <a href="#UT-1">UT-1</a></p></div>
+<div class="card" id="EX-3"><p><b>EX-3</b> prd.md:10:3</p><blockquote>Relatives who only receive a shared link to read a finished recipe.</blockquote><p>Used by: <a href="#UT-2">UT-2</a></p></div>
+<div class="card" id="EX-4"><p><b>EX-4</b> prd.md:14:3</p><blockquote>The user uploads one photo of a recipe card.</blockquote><p>Used by: <a href="#REQ-1">REQ-1</a></p></div>
+<div class="card" id="EX-5"><p><b>EX-5</b> prd.md:15:3</p><blockquote>Text recognition runs in the background and usually takes about 90 seconds.</blockquote><p>Used by: <a href="#REQ-1">REQ-1</a>, <a href="#DEC-1">DEC-1</a>, <a href="#DEC-2">DEC-2</a></p></div>
+<div class="card" id="EX-6"><p><b>EX-6</b> prd.md:16:3</p><blockquote>When the text is ready, the user can correct it and print a clean card.</blockquote><p>Used by: <a href="#REQ-4">REQ-4</a>, <a href="#DEC-3">DEC-3</a></p></div>
+<div class="card" id="EX-7"><p><b>EX-7</b> prd.md:17:3</p><blockquote>The user can leave the page while the text is being prepared.</blockquote><p>Used by: <a href="#REQ-2">REQ-2</a>, <a href="#REQ-3">REQ-3</a>, <a href="#DEC-1">DEC-1</a>, <a href="#DEC-2">DEC-2</a></p></div>
+<div class="card" id="EX-8"><p><b>EX-8</b> prd.md:21:3</p><blockquote>Photos are deleted 30 days after upload.</blockquote><p>Used by: <a href="#REQ-7">REQ-7</a>, <a href="#DEC-5">DEC-5</a></p></div>
+<div class="card" id="EX-9"><p><b>EX-9</b> prd.md:22:3</p><blockquote>Recognition must reach 95% accuracy.</blockquote><p>Used by: <a href="#REQ-9">REQ-9</a></p></div>
+<div class="card" id="EX-10"><p><b>EX-10</b> prd.md:23:3</p><blockquote>Anyone with the shared link can read the finished recipe.</blockquote><p>Used by: <a href="#REQ-5">REQ-5</a>, <a href="#DEC-4">DEC-4</a></p></div>
+<div class="card" id="EX-11"><p><b>EX-11</b> answers.md:3:5</p><blockquote>Q1. How does the user find the result after leaving the page?</blockquote><p>Used by: <a href="#REQ-3">REQ-3</a></p></div>
+<div class="card" id="EX-12"><p><b>EX-12</b> answers.md:5:1</p><blockquote>We have not decided.</blockquote><p>Used by: <a href="#REQ-3">REQ-3</a></p></div>
+<div class="card" id="EX-13"><p><b>EX-13</b> answers.md:5:22</p><blockquote>Maybe an email, maybe a list of past uploads.</blockquote><p>Used by: <a href="#REQ-3">REQ-3</a></p></div>
+<div class="card" id="EX-14"><p><b>EX-14</b> answers.md:7:5</p><blockquote>Q2. Can relatives with the shared link edit the recipe?</blockquote><p>Used by: <a href="#REQ-6">REQ-6</a></p></div>
+<div class="card" id="EX-15"><p><b>EX-15</b> answers.md:9:1</p><blockquote>No. Relatives can read and print, but they cannot edit unless the owner invites them.</blockquote><p>Used by: <a href="#REQ-5">REQ-5</a>, <a href="#REQ-6">REQ-6</a>, <a href="#DEC-4">DEC-4</a></p></div>
+<div class="card" id="EX-16"><p><b>EX-16</b> answers.md:11:5</p><blockquote>Q3. Where does the 95% accuracy figure come from?</blockquote><p>Used by: <a href="#REQ-9">REQ-9</a></p></div>
+<div class="card" id="EX-17"><p><b>EX-17</b> answers.md:13:1</p><blockquote>A vendor brochure.</blockquote><p>Used by: <a href="#REQ-9">REQ-9</a></p></div>
+<div class="card" id="EX-18"><p><b>EX-18</b> answers.md:13:20</p><blockquote>We have not tested it on handwriting.</blockquote><p>Used by: <a href="#REQ-9">REQ-9</a></p></div>
+<div class="card" id="EX-19"><p><b>EX-19</b> answers.md:15:5</p><blockquote>Q4. Should the original photo be kept if the user deletes the recipe?</blockquote><p>Used by: <a href="#REQ-8">REQ-8</a></p></div>
+<div class="card" id="EX-20"><p><b>EX-20</b> answers.md:17:1</p><blockquote>Delete the photo too, if the user deletes the recipe.</blockquote><p>Used by: <a href="#REQ-8">REQ-8</a>, <a href="#DEC-6">DEC-6</a></p></div>
+<h3 id="checker">Check result</h3>
+<p class="w">Fail: 4 problem(s).</p>
+<ul>
+<li><a href="#ST-3">ST-3</a>: <span class="code">DEAD_END_STATE</span> state has no way to a done state and no recorded end</li>
+<li><a href="#ST-5">ST-5</a>: <span class="code">FAILURE_WITHOUT_RECOVERY</span> failure state has no way to a done state and no recorded end</li>
+<li><a href="#XP-2">XP-2</a>: <span class="code">INTENT_CONTRADICTED</span> prediction ends in ST-3, from which the task cannot be finished, but is marked as meeting the intent</li>
+<li><a href="#TASK-1">TASK-1</a> [UC-1]: <span class="code">TASK_CANNOT_COMPLETE</span> no path lets UC-1 finish the task (start, via states, then a done state)</li>
+</ul>
+<h3 id="ids">Ids used in this contract</h3><div class="tbl"><table><tr><th>id</th><th>Item</th></tr>
+<tr id="DATA-1"><td>DATA-1</td><td>data: Recognition job</td></tr>
+<tr id="DATA-2"><td>DATA-2</td><td>data: Card photo</td></tr>
+<tr id="DATA-3"><td>DATA-3</td><td>data: Recipe text</td></tr>
+<tr><td>DEC-1</td><td>decision: Background job</td></tr>
+<tr><td>DEC-2</td><td>decision: Waiting screen</td></tr>
+<tr><td>DEC-3</td><td>decision: Edit screen</td></tr>
+<tr><td>DEC-4</td><td>decision: Shared link page</td></tr>
+<tr><td>DEC-5</td><td>decision: Photo retention</td></tr>
+<tr><td>DEC-6</td><td>decision: Delete with recipe</td></tr>
+<tr><td>EX-1</td><td>source excerpt: We want a web service that turns a photo of a card into typed text that people can edit and print.</td></tr>
+<tr><td>EX-2</td><td>source excerpt: Family members who upload card photos.</td></tr>
+<tr><td>EX-3</td><td>source excerpt: Relatives who only receive a shared link to read a finished recipe.</td></tr>
+<tr><td>EX-4</td><td>source excerpt: The user uploads one photo of a recipe card.</td></tr>
+<tr><td>EX-5</td><td>source excerpt: Text recognition runs in the background and usually takes about 90 seconds.</td></tr>
+<tr><td>EX-6</td><td>source excerpt: When the text is ready, the user can correct it and print a clean card.</td></tr>
+<tr><td>EX-7</td><td>source excerpt: The user can leave the page while the text is being prepared.</td></tr>
+<tr><td>EX-8</td><td>source excerpt: Photos are deleted 30 days after upload.</td></tr>
+<tr><td>EX-9</td><td>source excerpt: Recognition must reach 95% accuracy.</td></tr>
+<tr><td>EX-10</td><td>source excerpt: Anyone with the shared link can read the finished recipe.</td></tr>
+<tr><td>EX-11</td><td>source excerpt: Q1. How does the user find the result after leaving the page?</td></tr>
+<tr><td>EX-12</td><td>source excerpt: We have not decided.</td></tr>
+<tr><td>EX-13</td><td>source excerpt: Maybe an email, maybe a list of past uploads.</td></tr>
+<tr><td>EX-14</td><td>source excerpt: Q2. Can relatives with the shared link edit the recipe?</td></tr>
+<tr><td>EX-15</td><td>source excerpt: No. Relatives can read and print, but they cannot edit unless the owner invites them.</td></tr>
+<tr><td>EX-16</td><td>source excerpt: Q3. Where does the 95% accuracy figure come from?</td></tr>
+<tr><td>EX-17</td><td>source excerpt: A vendor brochure.</td></tr>
+<tr><td>EX-18</td><td>source excerpt: We have not tested it on handwriting.</td></tr>
+<tr><td>EX-19</td><td>source excerpt: Q4. Should the original photo be kept if the user deletes the recipe?</td></tr>
+<tr><td>EX-20</td><td>source excerpt: Delete the photo too, if the user deletes the recipe.</td></tr>
+<tr id="HAND-1"><td>HAND-1</td><td>design hand-off: Printed card layout and the read-only recipe page.</td></tr>
+<tr><td>HYP-1</td><td>assumption: Recognition reaches 95% accuracy on handwritten cards.</td></tr>
+<tr><td>HYP-2</td><td>assumption: Recognition usually finishes in about 90 seconds.</td></tr>
+<tr id="OP-1"><td>OP-1</td><td>operation: Recognize recipe text</td></tr>
+<tr id="OPEN-1"><td>OPEN-1</td><td>open question: How does the user find the result after leaving the page?</td></tr>
+<tr id="OPEN-2"><td>OPEN-2</td><td>open question: What happens when recognition fails or the photo cannot be read?</td></tr>
+<tr id="OPEN-3"><td>OPEN-3</td><td>open question: How does an owner invite a relative to edit?</td></tr>
+<tr id="PERM-1"><td>PERM-1</td><td>permission: Edit and print own recipe</td></tr>
+<tr id="PERM-2"><td>PERM-2</td><td>permission: Read and print through the shared link</td></tr>
+<tr id="REC-1"><td>REC-1</td><td>recovery: Way back to the result after leaving</td></tr>
+<tr id="REC-2"><td>REC-2</td><td>recovery: Recovery after failed recognition</td></tr>
+<tr><td>REQ-1</td><td>requirement: The user uploads one photo of a recipe card, and text recognition runs in the background.</td></tr>
+<tr><td>REQ-2</td><td>requirement: The user can leave the page while the text is being prepared.</td></tr>
+<tr><td>REQ-3</td><td>requirement: The user can find the result after leaving the page.</td></tr>
+<tr><td>REQ-4</td><td>requirement: When the text is ready, the uploader can correct it and print a clean card.</td></tr>
+<tr><td>REQ-5</td><td>requirement: Anyone with the shared link can read and print the finished recipe.</td></tr>
+<tr><td>REQ-6</td><td>requirement: Link readers cannot edit the recipe unless the owner invites them.</td></tr>
+<tr><td>REQ-7</td><td>requirement: Photos are deleted 30 days after upload.</td></tr>
+<tr><td>REQ-8</td><td>requirement: If the user deletes the recipe, the photo is deleted too.</td></tr>
+<tr><td>REQ-9</td><td>requirement: Recognition reaches 95% accuracy.</td></tr>
+<tr><td>SCR-1</td><td>screen: Upload page</td></tr>
+<tr><td>SCR-2</td><td>screen: Waiting message</td></tr>
+<tr><td>SCR-3</td><td>screen: Edit screen</td></tr>
+<tr><td>SCR-4</td><td>screen: Shared recipe page</td></tr>
+<tr><td>SCR-5</td><td>screen: Failure screen</td></tr>
+<tr id="SRC-1"><td>SRC-1</td><td>source file: prd.md</td></tr>
+<tr id="SRC-2"><td>SRC-2</td><td>source file: answers.md</td></tr>
+<tr id="ST-1"><td>ST-1</td><td>state: Photo chosen</td></tr>
+<tr id="ST-2"><td>ST-2</td><td>state: Recognition running, page open</td></tr>
+<tr id="ST-3"><td>ST-3</td><td>state: Page closed, doing something else</td></tr>
+<tr id="ST-4"><td>ST-4</td><td>state: Recognized text open on the edit screen</td></tr>
+<tr id="ST-5"><td>ST-5</td><td>state: Recognition failed</td></tr>
+<tr id="ST-6"><td>ST-6</td><td>state: Shared link received</td></tr>
+<tr id="ST-7"><td>ST-7</td><td>state: Recipe printed</td></tr>
+<tr><td>TASK-1</td><td>task: Upload a card and get the text while doing something else</td></tr>
+<tr><td>TASK-2</td><td>task: Read and print a shared recipe</td></tr>
+<tr id="TIME-1"><td>TIME-1</td><td>timing: Immediate</td></tr>
+<tr id="TIME-2"><td>TIME-2</td><td>timing: Recognition</td></tr>
+<tr><td>TR-1</td><td>step: Uploads the photo</td></tr>
+<tr><td>TR-2</td><td>step: Recognition finishes and the open page switches to the edit screen</td></tr>
+<tr><td>TR-3</td><td>step: Closes the page</td></tr>
+<tr><td>TR-4</td><td>step: Recognition fails</td></tr>
+<tr><td>TR-5</td><td>step: Opens the link and prints</td></tr>
+<tr><td>UC-1</td><td>user condition: Has a handwritten card and uploads a photo for the first time, planning to do something else while the text is prepared.</td></tr>
+<tr><td>UC-2</td><td>user condition: Receives a shared link to a finished recipe from a family member.</td></tr>
+<tr><td>UT-1</td><td>user type: Uploader</td></tr>
+<tr><td>UT-2</td><td>user type: Link reader</td></tr>
+<tr id="XP-1"><td>XP-1</td><td>experience prediction: A first-time uploader sends a photo. The page says the text is being prepared and that they may leave. No progress is sh</td></tr>
+<tr id="XP-2"><td>XP-2</td><td>experience prediction: The uploader closes the page to do something else. Recognition continues, but nothing leads back to the result.</td></tr>
+<tr id="XP-3"><td>XP-3</td><td>experience prediction: If the page stays open, it switches to the edit screen when recognition ends. The time is not measured.</td></tr>
+<tr id="XP-4"><td>XP-4</td><td>experience prediction: If recognition fails, nobody has decided what the uploader sees or can do.</td></tr>
+<tr id="XP-5"><td>XP-5</td><td>experience prediction: A relative opens the link and sees a read-only recipe with a print button.</td></tr>
+</table></div>
+<p id="version">Contract version 1. Contract hash: <span class="code">sha256:5f3b84d7055581bc4b8526cf35d89e15a821d55d3ac4a584cce78608c59274aa</span></p>
+</details></section>
+</details></div></div>
+<footer><a href="#top">Back to the top</a></footer>
+</main><script>
+(() => {
+  "use strict";
+  const data = {"fields": [{"item": 1, "line": 10, "name": "choice"}, {"item": 1, "line": 11, "name": "comment"}, {"item": 2, "line": 14, "name": "answer"}, {"item": 3, "line": 19, "name": "choice"}, {"item": 3, "line": 20, "name": "comment"}], "filename": "answers-round-1.txt", "items": [1, 2, 3], "key": "uigwe:sha256:5f3b84d7055581bc4b8526cf35d89e15a821d55d3ac4a584cce78608c59274aa:1", "template": "Uigwe answers\nService: Handwritten recipe converter\nContract version: 1\nRound: 1\nHow to fill in: on the Choice line write one option number or \"none fit\". Write anything on the Comment and Answer lines. A line left empty stays unanswered. Do not change the line names or the [Item N] lines.\n\n[Item 1] How does the user find the result after leaving the page? (question 1 on the page)\nOption 1 (recommended): An email with a link when the text is ready\nOption 2: A list of past uploads\nChoice:\nComment:\n\n[Item 2] What happens when recognition fails or the photo cannot be read? (question 2 on the page)\nAnswer:\n\n[Item 3] How does an owner invite a relative to edit? (question 3 on the page)\nOption 1 (recommended): Invite by email\nOption 2: Share a second link that allows editing\nChoice:\nComment:\n", "words": {"copied": "Answers copied", "copy": "Copy", "copy_failed": "Cannot copy. Copy the answer text below.", "count": "{n}/{total} answers selected", "export": "Export answers", "output": "Answers to export", "save": "Download answers-round-{n}.txt", "saved": "Saved as an answer file", "stored": "Selected answers stay only in this browser. Copy or download them to pass them on.", "unavailable": "Browser storage unavailable. Save the answer file."}};
+  const strip = document.querySelector('.flow-strip');
+  function connectPin() {
+    const selected = document.querySelector('input[name="brief-decision"]:checked');
+    const pin = strip && selected && strip.querySelector('label[for="' + selected.id + '"]');
+    if (!pin) return;
+    const bounds = pin.getBoundingClientRect();
+    strip.style.setProperty('--branch-end', (bounds.left + bounds.width / 2 -
+      strip.getBoundingClientRect().left) + 'px');
+  }
+  if (strip) {
+    document.addEventListener('change', connectPin);
+    window.addEventListener('resize', connectPin);
+    const observer = new ResizeObserver(connectPin);
+    observer.observe(strip);
+    strip.querySelectorAll('.flow-pin').forEach(pin => observer.observe(pin));
+    connectPin();
+  }
+  const controls = Array.from(document.querySelectorAll('[data-answer]'));
+  const output = document.getElementById('answer-output');
+  if (!output) return;
+  document.documentElement.classList.add('answers-enabled');
+  const storage = document.getElementById('answer-storage');
+  const feedback = document.getElementById('answer-feedback');
+  const key = data.key;
+  let storageOK = true;
+  function unavailable() { storageOK = false; storage.textContent = data.words.unavailable; }
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) || '{}');
+    controls.forEach(control => {
+      const value = saved[control.dataset.item + ':' + control.dataset.answer];
+      if (typeof value !== 'string') return;
+      if (control.type === 'radio') control.checked = control.value === value;
+      else control.value = value;
+    });
+    localStorage.setItem(key, JSON.stringify(saved));
+    storage.textContent = data.words.stored;
+  } catch (error) { unavailable(); }
+  function update() {
+    const state = {};
+    controls.forEach(control => {
+      if (control.type !== 'radio' || control.checked)
+        state[control.dataset.item + ':' + control.dataset.answer] = control.value;
+    });
+    const lines = data.template.split('\n');
+    data.fields.forEach(field => {
+      const value = state[field.item + ':' + field.name] || '';
+      const encoded = value.split('\n').map((line, i) => i ? '  ' + line : line).join('\n');
+      lines[field.line - 1] += value ? ' ' + encoded : '';
+    });
+    output.value = lines.join('\n');
+    const answered = data.items.filter(n => ['choice', 'answer', 'comment'].some(
+      field => (state[n + ':' + field] || '').trim())).length;
+    document.getElementById('answer-count').textContent = data.words.count
+      .replace('{n}', answered).replace('{total}', data.items.length);
+    feedback.textContent = '';
+    if (storageOK) {
+      try { localStorage.setItem(key, JSON.stringify(state)); }
+      catch (error) { unavailable(); }
+    }
+  }
+  controls.forEach(control => control.addEventListener('input', update));
+  document.getElementById('answer-copy').addEventListener('click', async () => {
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(output.value);
+      copied = true;
+    } catch (error) {
+      const active = document.activeElement;
+      const temporary = document.createElement('textarea');
+      temporary.value = output.value;
+      temporary.setAttribute('readonly', '');
+      temporary.style.position = 'fixed';
+      temporary.style.opacity = '0';
+      document.body.appendChild(temporary);
+      try {
+        temporary.select();
+        copied = document.execCommand('copy');
+      } catch (fallbackError) { copied = false; }
+      finally {
+        temporary.remove();
+        if (active) active.focus({preventScroll: true});
+      }
+    }
+    if (copied) feedback.textContent = data.words.copied;
+    else {
+      output.closest('details').open = true;
+      output.focus(); output.select();
+      feedback.textContent = data.words.copy_failed;
+    }
+  });
+  document.getElementById('answer-save').addEventListener('click', () => {
+    const url = URL.createObjectURL(new Blob([output.value], {type: 'text/plain;charset=utf-8'}));
+    const link = document.createElement('a');
+    link.href = url; link.download = data.filename;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    feedback.textContent = data.words.saved;
+  });
+  const navigation = Array.from(document.querySelectorAll('input[name="brief-decision"]'));
+  const previous = document.getElementById('round-prev');
+  const next = document.getElementById('round-next');
+  const exportAnswers = document.getElementById('round-export');
+  try {
+    const savedPosition = localStorage.getItem(key + ':position');
+    if (savedPosition && /^\d+$/.test(savedPosition) && navigation[Number(savedPosition)])
+      navigation[Number(savedPosition)].checked = true;
+  } catch (error) { unavailable(); }
+  function position() {
+    const index = navigation.findIndex(input => input.checked);
+    document.getElementById('round-position').textContent = (index + 1) + '/' + navigation.length;
+    connectPin();
+    if (storageOK) {
+      try { localStorage.setItem(key + ':position', String(index)); }
+      catch (error) { unavailable(); }
+    }
+    previous.disabled = index <= 0;
+    const last = index === navigation.length - 1;
+    next.hidden = last;
+    exportAnswers.hidden = !last;
+  }
+  function move(offset) {
+    const index = navigation.findIndex(input => input.checked) + offset;
+    if (!navigation[index]) return;
+    navigation[index].checked = true;
+    position();
+    document.querySelector('#' + navigation[index].getAttribute('aria-controls') + ' h2').focus();
+  }
+  if (previous && next && exportAnswers) {
+    navigation.forEach(input => input.addEventListener('change', position));
+    previous.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    exportAnswers.addEventListener('click', () => {
+      document.getElementById('answer-export').scrollIntoView({block: 'start'});
+      document.getElementById('answer-count').focus({preventScroll: true});
+    });
+    position();
+  }
+  update();
+})();
+</script></body></html>

@@ -1,0 +1,86 @@
+{
+  "answers": [
+    {
+      "answered": true,
+      "fields": [
+        {
+          "column": 1,
+          "field": "answer",
+          "line": 8,
+          "quote": "답: 공구 목록 맨 위에 휴대폰 번호를 먼저 넣는 칸을 두세요. 번호가 명단에 없으면 전동 공구는 목록에 보이지 않게 해 주세요. 번호를 넣지 않았을 때도 전동 공구는 보이지 않아야 해요.",
+          "value": "공구 목록 맨 위에 휴대폰 번호를 먼저 넣는 칸을 두세요. 번호가 명단에 없으면 전동 공구는 목록에 보이지 않게 해 주세요. 번호를 넣지 않았을 때도 전동 공구는 보이지 않아야 해요."
+        }
+      ],
+      "number": 1,
+      "question": "OPEN-3",
+      "question_kind": "blank"
+    },
+    {
+      "answered": false,
+      "fields": [
+        {
+          "column": 1,
+          "field": "answer",
+          "line": 11,
+          "quote": "답:",
+          "value": ""
+        }
+      ],
+      "number": 2,
+      "question": "OPEN-5",
+      "question_kind": "blank"
+    },
+    {
+      "answered": true,
+      "fields": [
+        {
+          "column": 1,
+          "field": "answer",
+          "line": 14,
+          "quote": "답: 입력한 내용은 지우지 말고 그대로 두세요.\n다시 신청 버튼을 보여 주고, 다시 눌러도 저장되지 않으면 전화로 신청하라고 알려 주세요.",
+          "value": "입력한 내용은 지우지 말고 그대로 두세요.\n다시 신청 버튼을 보여 주고, 다시 눌러도 저장되지 않으면 전화로 신청하라고 알려 주세요."
+        }
+      ],
+      "number": 3,
+      "question": "OPEN-1",
+      "question_kind": "blank"
+    }
+  ],
+  "asked": [
+    {
+      "pictured": [
+        "LINE-2",
+        "MOVE-2",
+        "PART-14",
+        "SCR-1",
+        "STEP-2"
+      ],
+      "question": "OPEN-3"
+    },
+    {
+      "pictured": [
+        "LINE-3",
+        "PART-20",
+        "STEP-7"
+      ],
+      "question": "OPEN-5"
+    },
+    {
+      "pictured": [
+        "LINE-4",
+        "PART-6",
+        "SCR-6",
+        "STEP-4"
+      ],
+      "question": "OPEN-1"
+    }
+  ],
+  "asked_version": 4,
+  "format": "uigwe-answers/1",
+  "round": 1,
+  "source": {
+    "kind": "answers",
+    "path": "answers-round-1.md",
+    "sha256": "10472f51e37a46dccb3f95fe1c8e10161fe9f429cd7fe79b282ad3df5a8a72fe"
+  }
+}

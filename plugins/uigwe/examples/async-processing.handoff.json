@@ -1,0 +1,1400 @@
+{
+  "contract": {
+    "hash": "sha256:2ecd8f602478d35904c1294ba1ccbd2b8b6d367231ae8ec8425fdfd9acadfd43",
+    "name": "Handwritten recipe converter",
+    "version": 6
+  },
+  "decisions": [
+    {
+      "bounds": null,
+      "choice": "Upload returns at once with a job; recognition runs as a background job that continues if the page is closed.",
+      "decision": "DEC-1",
+      "evidence": [
+        {
+          "excerpt": "EX-5",
+          "quote": "Text recognition runs in the background and usually takes about 90 seconds."
+        },
+        {
+          "excerpt": "EX-7",
+          "quote": "The user can leave the page while the text is being prepared."
+        }
+      ],
+      "status": "decided",
+      "title": "Background job"
+    },
+    {
+      "bounds": null,
+      "choice": "The uploader corrects the recognized text on an edit screen and prints a clean card from it.",
+      "decision": "DEC-3",
+      "evidence": [
+        {
+          "excerpt": "EX-6",
+          "quote": "When the text is ready, the user can correct it and print a clean card."
+        }
+      ],
+      "status": "decided",
+      "title": "Edit screen"
+    },
+    {
+      "bounds": null,
+      "choice": "The shared link opens a read-only recipe page with a print button.",
+      "decision": "DEC-4",
+      "evidence": [
+        {
+          "excerpt": "EX-10",
+          "quote": "Anyone with the shared link can read the finished recipe."
+        },
+        {
+          "excerpt": "EX-15",
+          "quote": "No. Relatives can read and print, but they cannot edit unless the owner invites them."
+        }
+      ],
+      "status": "decided",
+      "title": "Shared link page"
+    },
+    {
+      "bounds": null,
+      "choice": "Photos are deleted 30 days after upload.",
+      "decision": "DEC-5",
+      "evidence": [
+        {
+          "excerpt": "EX-8",
+          "quote": "Photos are deleted 30 days after upload."
+        }
+      ],
+      "status": "decided",
+      "title": "Photo retention"
+    },
+    {
+      "bounds": null,
+      "choice": "Deleting a recipe deletes its photo in the same action.",
+      "decision": "DEC-6",
+      "evidence": [
+        {
+          "excerpt": "EX-20",
+          "quote": "Delete the photo too, if the user deletes the recipe."
+        }
+      ],
+      "status": "decided",
+      "title": "Delete with recipe"
+    },
+    {
+      "bounds": null,
+      "choice": "The recognition target stays at 95% accuracy, as the PRD says. Whether recognition reaches it is measured on real handwritten cards.",
+      "decision": "DEC-9",
+      "evidence": [
+        {
+          "excerpt": "EX-9",
+          "quote": "Recognition must reach 95% accuracy."
+        },
+        {
+          "excerpt": "EX-18",
+          "quote": "We have not tested it on handwriting."
+        }
+      ],
+      "status": "decided",
+      "title": "Accuracy target"
+    },
+    {
+      "bounds": null,
+      "choice": "When recognition fails or the photo cannot be read, the page says so at once and asks for a clearer photo. A photo that could not be read is not kept.",
+      "decision": "DEC-13",
+      "evidence": [
+        {
+          "excerpt": "EX-23",
+          "quote": "Answer: If the photo cannot be read, say so right away and ask for a clearer photo. Do not keep a photo that could not be read."
+        }
+      ],
+      "status": "decided",
+      "title": "Unreadable photo"
+    }
+  ],
+  "design_studio": {
+    "asset_source": {
+      "bundle": null,
+      "fallback": "minimal-default-tokens",
+      "version": null
+    },
+    "handoff_points": [
+      {
+        "decisions": [
+          "DEC-3",
+          "DEC-4"
+        ],
+        "description": "Printed card layout and the read-only recipe page.",
+        "id": "HAND-1",
+        "screens": [
+          {
+            "name": "Edit screen",
+            "screen": "SCR-3"
+          },
+          {
+            "name": "Shared recipe page",
+            "screen": "SCR-4"
+          }
+        ]
+      }
+    ]
+  },
+  "discretion": {
+    "decisions": [],
+    "form": [
+      "[Decided by the implementer]",
+      "Contract version: 6",
+      "Step:",
+      "Decided:",
+      "Why the user sees and goes through the same:"
+    ],
+    "may": "The implementer decides the technical means that do not change what the user sees or goes through: libraries, the inner structure of storage, how parts talk to each other (for example whether the page asks for the result again and again or the server tells it, which sending service a text message goes through) and where files live. List what you decided on the form \"Decided by the implementer\" at the end and send it back.",
+    "may_not": [
+      "the words the user reads and their order",
+      "how long the user waits and what they see meanwhile",
+      "what happens after a failure",
+      "how long anything is kept",
+      "who can see what"
+    ]
+  },
+  "excluded": [
+    {
+      "held": true,
+      "label": "Has a card photo",
+      "reasons": [
+        {
+          "blocking": false,
+          "id": "OPEN-5",
+          "kind": "question",
+          "label": "question 5",
+          "level": "answer",
+          "need": "planning",
+          "number": 5,
+          "text": "How does the uploader get the card photo into the page: only by choosing a file, or also by taking it with the phone camera?",
+          "via": [
+            "placed",
+            "empty"
+          ]
+        }
+      ],
+      "step": "STEP-1",
+      "task": "TASK-1",
+      "verdict": "answer"
+    },
+    {
+      "held": true,
+      "label": "Upload the photo",
+      "reasons": [
+        {
+          "blocking": false,
+          "id": "OPEN-6",
+          "kind": "question",
+          "label": "question 6",
+          "level": "answer",
+          "need": "planning",
+          "number": 6,
+          "text": "What does the upload page show right after the upload, and when the upload itself fails?",
+          "via": [
+            "placed",
+            "empty"
+          ]
+        },
+        {
+          "blocking": false,
+          "id": "STEP-1",
+          "kind": "step",
+          "label": "earlier step \"Has a card photo\"",
+          "level": "after",
+          "need": "earlier",
+          "number": 1,
+          "text": "that step: needs an answer first",
+          "verdict": "answer",
+          "via": [
+            "flow"
+          ]
+        }
+      ],
+      "step": "STEP-2",
+      "task": "TASK-1",
+      "verdict": "answer"
+    },
+    {
+      "held": true,
+      "label": "Recognize the text",
+      "reasons": [
+        {
+          "blocking": true,
+          "id": "OPEN-1",
+          "kind": "question",
+          "label": "question 1",
+          "level": "answer",
+          "need": "planning",
+          "needed_by": "OPEN-4",
+          "number": 1,
+          "text": "How does the user find the result after leaving the page?",
+          "via": [
+            "depends_on"
+          ]
+        },
+        {
+          "blocking": false,
+          "id": "OPEN-4",
+          "kind": "question",
+          "label": "question 4",
+          "level": "answer",
+          "need": "planning",
+          "number": 4,
+          "text": "How long is the recipe text kept?",
+          "via": [
+            "retention"
+          ]
+        },
+        {
+          "blocking": false,
+          "id": "DEC-2",
+          "kind": "proposal",
+          "label": "proposal 1",
+          "level": "confirm",
+          "need": "check",
+          "number": 1,
+          "text": "Waiting screen",
+          "via": [
+            "screen",
+            "component",
+            "screen_state",
+            "notice"
+          ]
+        },
+        {
+          "blocking": false,
+          "id": "DEC-12",
+          "kind": "proposal",
+          "label": "proposal 6",
+          "level": "confirm",
+          "need": "check",
+          "needed_by": "OPEN-1",
+          "number": 6,
+          "text": "Text message with a link",
+          "via": [
+            "depends_on"
+          ]
+        },
+        {
+          "blocking": false,
+          "id": "HYP-2",
+          "kind": "hypothesis",
+          "label": "assumption 2",
+          "level": "confirm",
+          "need": "check",
+          "number": 2,
+          "text": "Recognition usually finishes in about 90 seconds.",
+          "via": [
+            "notice"
+          ]
+        },
+        {
+          "blocking": false,
+          "id": "STEP-2",
+          "kind": "step",
+          "label": "earlier step \"Upload the photo\"",
+          "level": "after",
+          "need": "earlier",
+          "number": 2,
+          "text": "that step: needs an answer first",
+          "verdict": "answer",
+          "via": [
+            "flow",
+            "store"
+          ]
+        }
+      ],
+      "step": "STEP-3",
+      "task": "TASK-1",
+      "verdict": "answer"
+    },
+    {
+      "held": true,
+      "label": "Page still open?",
+      "reasons": [
+        {
+          "blocking": false,
+          "id": "OPEN-7",
+          "kind": "question",
+          "label": "question 7",
+          "level": "answer",
+          "need": "planning",
+          "number": 7,
+          "text": "When the text is ready, which page counts as still open: only the same tab, a page the user reloaded, or the page opened again on another device?",
+          "via": [
+            "placed",
+            "criterion",
+            "empty"
+          ]
+        },
+        {
+          "blocking": false,
+          "id": "STEP-3",
+          "kind": "step",
+          "label": "earlier step \"Recognize the text\"",
+          "level": "after",
+          "need": "earlier",
+          "number": 3,
+          "text": "that step: needs an answer first",
+          "verdict": "answer",
+          "via": [
+            "flow"
+          ]
+        }
+      ],
+      "step": "STEP-4",
+      "task": "TASK-1",
+      "verdict": "answer"
+    },
+    {
+      "held": true,
+      "label": "Correct the text",
+      "reasons": [
+        {
+          "blocking": true,
+          "id": "OPEN-1",
+          "kind": "question",
+          "label": "question 1",
+          "level": "answer",
+          "need": "planning",
+          "number": 1,
+          "text": "How does the user find the result after leaving the page?",
+          "via": [
+            "entry",
+            "depends_on"
+          ]
+        },
+        {
+          "blocking": false,
+          "id": "OPEN-4",
+          "kind": "question",
+          "label": "question 4",
+          "level": "answer",
+          "need": "planning",
+          "number": 4,
+          "text": "How long is the recipe text kept?",
+          "via": [
+            "placed",
+            "retention"
+          ]
+        },
+        {
+          "blocking": false,
+          "id": "OPEN-8",
+          "kind": "question",
+          "label": "question 8",
+          "level": "answer",
+          "need": "planning",
+          "number": 8,
+          "text": "When can the uploader share the link: at any time after correcting, or only after marking the recipe as finished?",
+          "via": [
+            "placed",
+            "criterion"
+          ]
+        },
+        {
+          "blocking": false,
+          "id": "DEC-7",
+          "kind": "proposal",
+          "label": "proposal 2",
+          "level": "confirm",
+          "need": "check",
+          "number": 2,
+          "text": "Photo next to the text",
+          "via": [
+            "screen",
+            "component"
+          ]
+        },
+        {
+          "blocking": false,
+          "id": "DEC-11",
+          "kind": "proposal",
+          "label": "proposal 5",
+          "level": "confirm",
+          "need": "check",
+          "number": 5,
+          "text": "Delete button",
+          "via": [
+            "screen",
+            "component"
+          ]
+        },
+        {
+          "blocking": false,
+          "id": "DEC-12",
+          "kind": "proposal",
+          "label": "proposal 6",
+          "level": "confirm",
+          "need": "check",
+          "number": 6,
+          "text": "Text message with a link",
+          "via": [
+            "line_in",
+            "entry",
+            "depends_on"
+          ]
+        },
+        {
+          "blocking": false,
+          "id": "STEP-3",
+          "kind": "step",
+          "label": "earlier step \"Recognize the text\"",
+          "level": "after",
+          "need": "earlier",
+          "number": 3,
+          "text": "that step: needs an answer first",
+          "verdict": "answer",
+          "via": [
+            "store"
+          ]
+        },
+        {
+          "blocking": false,
+          "id": "STEP-4",
+          "kind": "step",
+          "label": "earlier step \"Page still open?\"",
+          "level": "after",
+          "need": "earlier",
+          "number": 4,
+          "text": "that step: needs an answer first",
+          "verdict": "answer",
+          "via": [
+            "flow"
+          ]
+        }
+      ],
+      "step": "STEP-5",
+      "task": "TASK-1",
+      "verdict": "answer"
+    },
+    {
+      "held": true,
+      "label": "Print a clean card",
+      "reasons": [
+        {
+          "blocking": true,
+          "id": "OPEN-1",
+          "kind": "question",
+          "label": "question 1",
+          "level": "answer",
+          "need": "planning",
+          "needed_by": "OPEN-4",
+          "number": 1,
+          "text": "How does the user find the result after leaving the page?",
+          "via": [
+            "depends_on"
+          ]
+        },
+        {
+          "blocking": false,
+          "id": "OPEN-4",
+          "kind": "question",
+          "label": "question 4",
+          "level": "answer",
+          "need": "planning",
+          "number": 4,
+          "text": "How long is the recipe text kept?",
+          "via": [
+            "retention"
+          ]
+        },
+        {
+          "blocking": false,
+          "id": "DEC-12",
+          "kind": "proposal",
+          "label": "proposal 6",
+          "level": "confirm",
+          "need": "check",
+          "needed_by": "OPEN-1",
+          "number": 6,
+          "text": "Text message with a link",
+          "via": [
+            "depends_on"
+          ]
+        },
+        {
+          "blocking": false,
+          "id": "STEP-3",
+          "kind": "step",
+          "label": "earlier step \"Recognize the text\"",
+          "level": "after",
+          "need": "earlier",
+          "number": 3,
+          "text": "that step: needs an answer first",
+          "verdict": "answer",
+          "via": [
+            "store"
+          ]
+        },
+        {
+          "blocking": false,
+          "id": "STEP-5",
+          "kind": "step",
+          "label": "earlier step \"Correct the text\"",
+          "level": "after",
+          "need": "earlier",
+          "number": 5,
+          "text": "that step: needs an answer first",
+          "verdict": "answer",
+          "via": [
+            "flow",
+            "screen",
+            "store"
+          ]
+        }
+      ],
+      "step": "STEP-6",
+      "task": null,
+      "verdict": "answer"
+    },
+    {
+      "held": true,
+      "label": "Card printed",
+      "reasons": [
+        {
+          "blocking": false,
+          "id": "OPEN-9",
+          "kind": "question",
+          "label": "question 9",
+          "level": "answer",
+          "need": "planning",
+          "number": 9,
+          "text": "What does the uploader see after printing the card, and can they print again or keep correcting?",
+          "via": [
+            "placed",
+            "result",
+            "empty"
+          ]
+        },
+        {
+          "blocking": false,
+          "id": "STEP-6",
+          "kind": "step",
+          "label": "earlier step \"Print a clean card\"",
+          "level": "after",
+          "need": "earlier",
+          "number": 6,
+          "text": "that step: needs an answer first",
+          "verdict": "answer",
+          "via": [
+            "flow"
+          ]
+        }
+      ],
+      "step": "STEP-7",
+      "task": null,
+      "verdict": "answer"
+    },
+    {
+      "held": true,
+      "label": "Away from the page",
+      "reasons": [
+        {
+          "blocking": true,
+          "id": "OPEN-1",
+          "kind": "question",
+          "label": "question 1",
+          "level": "answer",
+          "need": "planning",
+          "number": 1,
+          "text": "How does the user find the result after leaving the page?",
+          "via": [
+            "placed",
+            "empty"
+          ]
+        },
+        {
+          "blocking": false,
+          "id": "DEC-12",
+          "kind": "proposal",
+          "label": "proposal 6",
+          "level": "confirm",
+          "need": "check",
+          "needed_by": "OPEN-1",
+          "number": 6,
+          "text": "Text message with a link",
+          "via": [
+            "depends_on"
+          ]
+        },
+        {
+          "blocking": false,
+          "id": "STEP-4",
+          "kind": "step",
+          "label": "earlier step \"Page still open?\"",
+          "level": "after",
+          "need": "earlier",
+          "number": 4,
+          "text": "that step: needs an answer first",
+          "verdict": "answer",
+          "via": [
+            "flow"
+          ]
+        }
+      ],
+      "step": "STEP-8",
+      "task": "TASK-1",
+      "verdict": "answer"
+    },
+    {
+      "held": false,
+      "label": "Share the link",
+      "reasons": [
+        {
+          "blocking": false,
+          "id": "OPEN-3",
+          "kind": "question",
+          "label": "question 3",
+          "level": "choose",
+          "need": "choice",
+          "number": 3,
+          "text": "How does an owner invite a relative to edit?",
+          "via": [
+            "placed"
+          ]
+        },
+        {
+          "blocking": false,
+          "id": "STEP-5",
+          "kind": "step",
+          "label": "earlier step \"Correct the text\"",
+          "level": "after",
+          "need": "earlier",
+          "number": 5,
+          "text": "that step: needs an answer first",
+          "verdict": "answer",
+          "via": [
+            "flow"
+          ]
+        }
+      ],
+      "step": "STEP-9",
+      "task": null,
+      "verdict": "choose"
+    },
+    {
+      "held": true,
+      "label": "Read and print",
+      "reasons": [
+        {
+          "blocking": true,
+          "id": "OPEN-1",
+          "kind": "question",
+          "label": "question 1",
+          "level": "answer",
+          "need": "planning",
+          "needed_by": "OPEN-4",
+          "number": 1,
+          "text": "How does the user find the result after leaving the page?",
+          "via": [
+            "depends_on"
+          ]
+        },
+        {
+          "blocking": false,
+          "id": "OPEN-4",
+          "kind": "question",
+          "label": "question 4",
+          "level": "answer",
+          "need": "planning",
+          "number": 4,
+          "text": "How long is the recipe text kept?",
+          "via": [
+            "retention"
+          ]
+        },
+        {
+          "blocking": false,
+          "id": "DEC-12",
+          "kind": "proposal",
+          "label": "proposal 6",
+          "level": "confirm",
+          "need": "check",
+          "needed_by": "OPEN-1",
+          "number": 6,
+          "text": "Text message with a link",
+          "via": [
+            "depends_on"
+          ]
+        },
+        {
+          "blocking": false,
+          "id": "STEP-9",
+          "kind": "step",
+          "label": "earlier step \"Share the link\"",
+          "level": "after",
+          "need": "earlier",
+          "number": null,
+          "text": "that step: build after a choice",
+          "verdict": "choose",
+          "via": [
+            "flow"
+          ]
+        },
+        {
+          "blocking": false,
+          "id": "STEP-3",
+          "kind": "step",
+          "label": "earlier step \"Recognize the text\"",
+          "level": "after",
+          "need": "earlier",
+          "number": 3,
+          "text": "that step: needs an answer first",
+          "verdict": "answer",
+          "via": [
+            "store"
+          ]
+        },
+        {
+          "blocking": false,
+          "id": "STEP-5",
+          "kind": "step",
+          "label": "earlier step \"Correct the text\"",
+          "level": "after",
+          "need": "earlier",
+          "number": 5,
+          "text": "that step: needs an answer first",
+          "verdict": "answer",
+          "via": [
+            "store"
+          ]
+        },
+        {
+          "blocking": false,
+          "id": "STEP-6",
+          "kind": "step",
+          "label": "earlier step \"Print a clean card\"",
+          "level": "after",
+          "need": "earlier",
+          "number": 6,
+          "text": "that step: needs an answer first",
+          "verdict": "answer",
+          "via": [
+            "store"
+          ]
+        }
+      ],
+      "step": "STEP-10",
+      "task": "TASK-2",
+      "verdict": "answer"
+    }
+  ],
+  "format": "uigwe-handoff/0.1",
+  "held_tasks": [
+    "TASK-1"
+  ],
+  "hypotheses": [
+    {
+      "hypothesis": "HYP-1",
+      "number": 1,
+      "statement": "Recognition reaches 95% accuracy on handwritten cards.",
+      "status": "unverified"
+    },
+    {
+      "hypothesis": "HYP-2",
+      "number": 2,
+      "statement": "Recognition usually finishes in about 90 seconds.",
+      "status": "unverified"
+    }
+  ],
+  "ids": [
+    {
+      "id": "DEC-1",
+      "name": "Background job"
+    },
+    {
+      "id": "DEC-2",
+      "name": "Proposal 1"
+    },
+    {
+      "id": "DEC-3",
+      "name": "Edit screen"
+    },
+    {
+      "id": "DEC-4",
+      "name": "Shared link page"
+    },
+    {
+      "id": "DEC-5",
+      "name": "Photo retention"
+    },
+    {
+      "id": "DEC-6",
+      "name": "Delete with recipe"
+    },
+    {
+      "id": "DEC-7",
+      "name": "Proposal 2"
+    },
+    {
+      "id": "DEC-8",
+      "name": "Proposal 3"
+    },
+    {
+      "id": "DEC-9",
+      "name": "Accuracy target"
+    },
+    {
+      "id": "DEC-10",
+      "name": "Proposal 4"
+    },
+    {
+      "id": "DEC-11",
+      "name": "Proposal 5"
+    },
+    {
+      "id": "DEC-12",
+      "name": "Proposal 6"
+    },
+    {
+      "id": "DEC-13",
+      "name": "Unreadable photo"
+    },
+    {
+      "id": "HYP-1",
+      "name": "Assumption 1"
+    },
+    {
+      "id": "HYP-2",
+      "name": "Assumption 2"
+    },
+    {
+      "id": "OPEN-1",
+      "name": "question 1"
+    },
+    {
+      "id": "OPEN-3",
+      "name": "question 3"
+    },
+    {
+      "id": "OPEN-4",
+      "name": "question 4"
+    },
+    {
+      "id": "OPEN-5",
+      "name": "question 5"
+    },
+    {
+      "id": "OPEN-6",
+      "name": "question 6"
+    },
+    {
+      "id": "OPEN-7",
+      "name": "question 7"
+    },
+    {
+      "id": "OPEN-8",
+      "name": "question 8"
+    },
+    {
+      "id": "OPEN-9",
+      "name": "question 9"
+    },
+    {
+      "id": "STEP-1",
+      "name": "Has a card photo"
+    },
+    {
+      "id": "STEP-2",
+      "name": "Upload the photo"
+    },
+    {
+      "id": "STEP-3",
+      "name": "Recognize the text"
+    },
+    {
+      "id": "STEP-4",
+      "name": "Page still open?"
+    },
+    {
+      "id": "STEP-5",
+      "name": "Correct the text"
+    },
+    {
+      "id": "STEP-6",
+      "name": "Print a clean card"
+    },
+    {
+      "id": "STEP-7",
+      "name": "Card printed"
+    },
+    {
+      "id": "STEP-8",
+      "name": "Away from the page"
+    },
+    {
+      "id": "STEP-9",
+      "name": "Share the link"
+    },
+    {
+      "id": "STEP-10",
+      "name": "Read and print"
+    },
+    {
+      "id": "TASK-1",
+      "name": "Upload a card and get the text while doing something else"
+    },
+    {
+      "id": "TASK-2",
+      "name": "Read and print a shared recipe"
+    }
+  ],
+  "lang": "en",
+  "outside": [],
+  "proposals": [
+    {
+      "choice": "While recognition runs, the page shows a 'preparing text' message without a percentage, and says the user may leave.",
+      "decision": "DEC-2",
+      "number": 1,
+      "rationale": "The source says only that the user may leave the page. The wording of the waiting message and showing no percentage are the agent's proposal.",
+      "status": "proposed",
+      "title": "Waiting screen"
+    },
+    {
+      "choice": "The edit screen shows the card photo next to the recognized text.",
+      "decision": "DEC-7",
+      "number": 2,
+      "rationale": "The source says the user corrects the text. Showing the photo beside it, so the user can compare, is the agent's proposal.",
+      "status": "proposed",
+      "title": "Photo next to the text"
+    },
+    {
+      "choice": "A cleanup job runs once a day and deletes photos 30 days after upload.",
+      "decision": "DEC-8",
+      "number": 3,
+      "rationale": "The source fixes the 30 days, not how or how often the deletion runs.",
+      "status": "proposed",
+      "title": "Daily cleanup"
+    },
+    {
+      "choice": "No source names colours or type sizes, so default display rules are used until the design studio sets them.",
+      "decision": "DEC-10",
+      "number": 4,
+      "rationale": "Neither the PRD nor the answers name design material.",
+      "status": "proposed",
+      "title": "Display rules"
+    },
+    {
+      "choice": "The edit screen has a delete button that removes the recipe text and its photo together.",
+      "decision": "DEC-11",
+      "number": 5,
+      "rationale": "The answer to Q4 says the photo goes with the recipe. Where the user deletes a recipe is not in the source.",
+      "status": "proposed",
+      "title": "Delete button"
+    },
+    {
+      "choice": "When the text is ready, send a text message with a link to the edit screen, only if the user gave a phone number.",
+      "decision": "DEC-12",
+      "number": 6,
+      "rationale": "The answer suggests it in a comment after saying that no listed option fits. It is not one of the options, and no source says where the user gives a phone number or that the service sends text messages.",
+      "status": "proposed",
+      "title": "Text message with a link"
+    }
+  ],
+  "return_form": [
+    "[Hidden decision]",
+    "Contract version: 6",
+    "Step:",
+    "What has to be decided:",
+    "Where I looked in this document:",
+    "Meanwhile: that step is not built"
+  ],
+  "rules": [
+    "Do not build the steps listed under \"Left out\". They are handed over again once they are answered or confirmed.",
+    "What is listed under \"Proposals\" is not decided. Do not build it as a decision.",
+    "If you need a decision that this document does not give, do not make it yourself. Send the question back with the form at the end and stop that step.",
+    "A field that says \"not decided\" is a blank. Do not fill it in to build; send it back with the same form."
+  ],
+  "scope": [
+    {
+      "held": true,
+      "held_by": [
+        {
+          "mismatch": "MIS-1",
+          "number": 1,
+          "question": "OPEN-1"
+        }
+      ],
+      "name": "Upload a card and get the text while doing something else",
+      "steps": [],
+      "task": "TASK-1",
+      "verdict": "answer",
+      "verification": [
+        {
+          "basis": [
+            "DEC-3",
+            "DEC-7",
+            "DEC-11",
+            "DEC-2"
+          ],
+          "check": "Reaches the done state \"Recognized text open on the edit screen\": Recognition finishes and the open page switches to the edit screen",
+          "evidence": [
+            {
+              "excerpt": "EX-6",
+              "quote": "When the text is ready, the user can correct it and print a clean card."
+            }
+          ],
+          "kind": "done",
+          "now": false,
+          "state": "ST-4",
+          "steps": [
+            "STEP-4",
+            "STEP-5"
+          ]
+        },
+        {
+          "basis": [
+            "DEC-13"
+          ],
+          "check": "After the failure \"Recognition failed\": Upload a clearer photo",
+          "evidence": [
+            {
+              "excerpt": "EX-23",
+              "quote": "Answer: If the photo cannot be read, say so right away and ask for a clearer photo. Do not keep a photo that could not be read."
+            }
+          ],
+          "kind": "failure",
+          "now": false,
+          "state": "ST-5",
+          "steps": [],
+          "waits_on": []
+        },
+        {
+          "alignment": "conflict",
+          "basis": [
+            "DEC-1",
+            "DEC-12"
+          ],
+          "check": "Experience \"After closing the page, no way back to the text\": Close the page during recognition and try to reach the text again",
+          "evidence": [
+            {
+              "excerpt": "EX-5",
+              "quote": "Text recognition runs in the background and usually takes about 90 seconds."
+            },
+            {
+              "excerpt": "EX-7",
+              "quote": "The user can leave the page while the text is being prepared."
+            },
+            {
+              "excerpt": "EX-11",
+              "quote": "Q1. How does the user find the result after leaving the page?"
+            },
+            {
+              "excerpt": "EX-12",
+              "quote": "We have not decided."
+            },
+            {
+              "excerpt": "EX-13",
+              "quote": "Maybe an email, maybe a list of past uploads."
+            }
+          ],
+          "intent": "Leave the page and get the result later",
+          "kind": "experience",
+          "line": "LINE-1",
+          "now": false,
+          "prediction": "XP-2",
+          "steps": [
+            "STEP-2",
+            "STEP-4",
+            "STEP-8"
+          ],
+          "waits_on": [
+            "OPEN-1",
+            "DEC-12",
+            "MIS-1"
+          ]
+        },
+        {
+          "alignment": "unverified",
+          "basis": [
+            "DEC-13"
+          ],
+          "check": "Experience \"After a failure, the uploader sends a clearer photo\": Upload a blurred photo and check the message, the button and that the photo is gone",
+          "evidence": [
+            {
+              "excerpt": "EX-23",
+              "quote": "Answer: If the photo cannot be read, say so right away and ask for a clearer photo. Do not keep a photo that could not be read."
+            },
+            {
+              "excerpt": "EX-4",
+              "quote": "The user uploads one photo of a recipe card."
+            },
+            {
+              "excerpt": "EX-5",
+              "quote": "Text recognition runs in the background and usually takes about 90 seconds."
+            },
+            {
+              "excerpt": "EX-1",
+              "quote": "We want a web service that turns a photo of a card into typed text that people can edit and print."
+            }
+          ],
+          "intent": "Upload a photo and get typed text",
+          "kind": "experience",
+          "line": "LINE-2",
+          "now": false,
+          "prediction": "XP-4",
+          "steps": [
+            "STEP-2"
+          ],
+          "waits_on": [
+            "HYP-2"
+          ]
+        },
+        {
+          "alignment": "unverified",
+          "basis": [
+            "DEC-3"
+          ],
+          "check": "Experience \"The open page switches to the edit screen\": Time recognition on sample cards (HYP-2)",
+          "evidence": [
+            {
+              "excerpt": "EX-6",
+              "quote": "When the text is ready, the user can correct it and print a clean card."
+            }
+          ],
+          "intent": "Correct the text and print a card",
+          "kind": "experience",
+          "line": "LINE-3",
+          "now": false,
+          "prediction": "XP-3",
+          "steps": [
+            "STEP-2",
+            "STEP-4",
+            "STEP-5"
+          ],
+          "waits_on": [
+            "HYP-2"
+          ]
+        }
+      ],
+      "whole": false
+    },
+    {
+      "held": false,
+      "held_by": [],
+      "name": "Read and print a shared recipe",
+      "steps": [],
+      "task": "TASK-2",
+      "verdict": "answer",
+      "verification": [
+        {
+          "basis": [
+            "DEC-4",
+            "DEC-3",
+            "DEC-1"
+          ],
+          "check": "Reaches the done state \"Recipe printed\": Opens the link and prints",
+          "evidence": [
+            {
+              "excerpt": "EX-10",
+              "quote": "Anyone with the shared link can read the finished recipe."
+            },
+            {
+              "excerpt": "EX-15",
+              "quote": "No. Relatives can read and print, but they cannot edit unless the owner invites them."
+            },
+            {
+              "excerpt": "EX-6",
+              "quote": "When the text is ready, the user can correct it and print a clean card."
+            },
+            {
+              "excerpt": "EX-5",
+              "quote": "Text recognition runs in the background and usually takes about 90 seconds."
+            },
+            {
+              "excerpt": "EX-7",
+              "quote": "The user can leave the page while the text is being prepared."
+            }
+          ],
+          "kind": "done",
+          "now": false,
+          "state": "ST-7",
+          "steps": [
+            "STEP-10"
+          ]
+        },
+        {
+          "alignment": "aligned",
+          "basis": [
+            "DEC-4"
+          ],
+          "check": "Experience \"A relative reads and prints, and cannot edit\": Open a shared link without signing in and check that no edit control appears",
+          "evidence": [
+            {
+              "excerpt": "EX-10",
+              "quote": "Anyone with the shared link can read the finished recipe."
+            },
+            {
+              "excerpt": "EX-15",
+              "quote": "No. Relatives can read and print, but they cannot edit unless the owner invites them."
+            },
+            {
+              "excerpt": "EX-14",
+              "quote": "Q2. Can relatives with the shared link edit the recipe?"
+            }
+          ],
+          "intent": "Anyone with the link reads and prints",
+          "kind": "experience",
+          "line": "LINE-5",
+          "now": false,
+          "prediction": "XP-5",
+          "steps": [
+            "STEP-10"
+          ],
+          "waits_on": []
+        }
+      ],
+      "whole": false
+    },
+    {
+      "held": false,
+      "held_by": [],
+      "name": "Steps of no task",
+      "steps": [],
+      "task": null,
+      "verdict": "answer",
+      "verification": [],
+      "whole": false
+    }
+  ],
+  "sentence": "None of the 10 steps can be built now",
+  "steps_judged": 10,
+  "steps_total": 10,
+  "unlock": [
+    {
+      "number": 5,
+      "question": "OPEN-5",
+      "releases": 1,
+      "steps_released": [
+        "STEP-1"
+      ],
+      "steps_touched": [
+        "STEP-1",
+        "STEP-2",
+        "STEP-3",
+        "STEP-4",
+        "STEP-5",
+        "STEP-6",
+        "STEP-7",
+        "STEP-8",
+        "STEP-9",
+        "STEP-10"
+      ],
+      "touches": 10
+    },
+    {
+      "number": 6,
+      "question": "OPEN-6",
+      "releases": 0,
+      "steps_released": [],
+      "steps_touched": [
+        "STEP-2",
+        "STEP-3",
+        "STEP-4",
+        "STEP-5",
+        "STEP-6",
+        "STEP-7",
+        "STEP-8",
+        "STEP-9",
+        "STEP-10"
+      ],
+      "touches": 9
+    },
+    {
+      "number": 1,
+      "question": "OPEN-1",
+      "releases": 0,
+      "steps_released": [],
+      "steps_touched": [
+        "STEP-3",
+        "STEP-4",
+        "STEP-5",
+        "STEP-6",
+        "STEP-7",
+        "STEP-8",
+        "STEP-9",
+        "STEP-10"
+      ],
+      "touches": 8
+    },
+    {
+      "number": 4,
+      "question": "OPEN-4",
+      "releases": 0,
+      "steps_released": [],
+      "steps_touched": [
+        "STEP-3",
+        "STEP-4",
+        "STEP-5",
+        "STEP-6",
+        "STEP-7",
+        "STEP-8",
+        "STEP-9",
+        "STEP-10"
+      ],
+      "touches": 8
+    },
+    {
+      "number": 7,
+      "question": "OPEN-7",
+      "releases": 0,
+      "steps_released": [],
+      "steps_touched": [
+        "STEP-4",
+        "STEP-5",
+        "STEP-6",
+        "STEP-7",
+        "STEP-8",
+        "STEP-9",
+        "STEP-10"
+      ],
+      "touches": 7
+    },
+    {
+      "number": 8,
+      "question": "OPEN-8",
+      "releases": 0,
+      "steps_released": [],
+      "steps_touched": [
+        "STEP-5",
+        "STEP-6",
+        "STEP-7",
+        "STEP-9",
+        "STEP-10"
+      ],
+      "touches": 5
+    },
+    {
+      "number": 3,
+      "question": "OPEN-3",
+      "releases": 0,
+      "steps_released": [],
+      "steps_touched": [
+        "STEP-9",
+        "STEP-10"
+      ],
+      "touches": 2
+    },
+    {
+      "number": 9,
+      "question": "OPEN-9",
+      "releases": 0,
+      "steps_released": [],
+      "steps_touched": [
+        "STEP-7"
+      ],
+      "touches": 1
+    }
+  ],
+  "unlock_sentence": "Answering question 5 lets 1 step be built now. The question touches 10 steps.",
+  "verdicts": {
+    "after": 0,
+    "answer": 9,
+    "choose": 1,
+    "confirm": 0,
+    "ready": 0
+  },
+  "verification_note": "Matching design values does not replace checking the purpose of a task. A person checks each item below on the screen and in the result."
+}

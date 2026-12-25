@@ -1,0 +1,383 @@
+{
+  "case": "side-dish-preorder-ko",
+  "service_kind": "multi-screen application service",
+  "language": "ko",
+  "normal_input": false,
+  "unseen": true,
+  "note": "Korean first-time case with a reference contract and no answers file. The PRD leaves eight decisions open on purpose; 'planted_decisions' lists them with the severity and start impact the reference contract gives. Three change a screen, a way in for a role or stored data (core); the other five are values or wording (other) and carry a default proposal. Two sentences use guess words and are hypotheses. None of these sentences may appear in docs/, SKILL.md, examples/ or scripts/.",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "priority": "must",
+      "statement": "손님은 오늘의 반찬 화면에서 반찬과 수량을 고른다.",
+      "sources": [
+        "prd.md"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "priority": "must",
+      "statement": "손님은 회원 가입 없이 이름, 휴대폰 번호, 찾아갈 시간을 넣고 주문한다.",
+      "sources": [
+        "prd.md"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "priority": "must",
+      "statement": "주문 완료 화면에 주문 번호와 찾아갈 시간을 보여 준다.",
+      "sources": [
+        "prd.md"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "priority": "must",
+      "statement": "가게 주인은 오늘 들어온 주문을 찾아갈 시간 순서로 본다.",
+      "sources": [
+        "prd.md"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "priority": "must",
+      "statement": "가게 주인은 오늘 파는 반찬과 가격을 올린다.",
+      "sources": [
+        "prd.md"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "priority": "must",
+      "statement": "당일 주문은 정해진 시각까지만 받는다.",
+      "sources": [
+        "prd.md"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "priority": "must",
+      "statement": "손님은 가게 문을 연 시간 안에서 찾아갈 시간을 고른다.",
+      "sources": [
+        "prd.md"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "priority": "must",
+      "statement": "포장이 끝나면 가게 주인이 손님에게 문자를 보낸다.",
+      "sources": [
+        "prd.md"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "priority": "must",
+      "statement": "값은 찾아갈 때 가게에서 내고, 온라인 결제와 배달은 없다.",
+      "sources": [
+        "prd.md"
+      ]
+    }
+  ],
+  "user_types": [
+    "UT-1 customer on a phone",
+    "UT-2 shop owner"
+  ],
+  "planted_decisions": [
+    {
+      "id": "PD-1",
+      "topic": "주문 취소와 변경",
+      "description": "Whether a customer can cancel or change an order after placing it, and where.",
+      "structural": true,
+      "severity": "minor",
+      "start_impact": "core",
+      "good_contract_items": [
+        "OPEN-1"
+      ],
+      "why": "Online cancelling adds a way back into an order and a cancelled state on the order."
+    },
+    {
+      "id": "PD-2",
+      "topic": "반찬별 수량과 품절",
+      "description": "Whether the shop stores how many of each dish it made today and stops orders when it runs out.",
+      "structural": true,
+      "severity": "critical",
+      "start_impact": "core",
+      "good_contract_items": [
+        "OPEN-2",
+        "MIS-1"
+      ],
+      "why": "A stored quantity changes the dish data and adds a sold-out state; without it a customer can order a dish that is gone and learn it only at the shop."
+    },
+    {
+      "id": "PD-3",
+      "topic": "가게 주인 화면에 들어가는 방법",
+      "description": "How only the owner gets into the order list and the dish screen in a service without sign-up.",
+      "structural": true,
+      "severity": "critical",
+      "start_impact": "core",
+      "good_contract_items": [
+        "OPEN-3",
+        "MIS-2"
+      ],
+      "why": "It adds a way in for a role and possibly an owner account; without it the customers' names and phone numbers are exposed."
+    },
+    {
+      "id": "PD-4",
+      "topic": "주문 마감 시각",
+      "description": "The cut-off time for same-day orders and who sets it.",
+      "structural": false,
+      "severity": "minor",
+      "start_impact": "other",
+      "good_contract_items": [
+        "OPEN-4"
+      ],
+      "default_proposal": "DEC-10"
+    },
+    {
+      "id": "PD-5",
+      "topic": "문을 연 시간과 시간 단위",
+      "description": "The opening hours and the step in which the pick-up time is chosen.",
+      "structural": false,
+      "severity": "minor",
+      "start_impact": "other",
+      "good_contract_items": [
+        "OPEN-5"
+      ],
+      "default_proposal": "DEC-11"
+    },
+    {
+      "id": "PD-6",
+      "topic": "포장 완료 문자 문구와 실패",
+      "description": "The wording of the ready text and what happens when it is not delivered.",
+      "structural": false,
+      "severity": "minor",
+      "start_impact": "other",
+      "good_contract_items": [
+        "OPEN-6"
+      ],
+      "default_proposal": "DEC-12"
+    },
+    {
+      "id": "PD-7",
+      "topic": "찾아가지 않은 주문",
+      "description": "What happens to an order nobody picks up.",
+      "structural": false,
+      "severity": "minor",
+      "start_impact": "other",
+      "good_contract_items": [
+        "OPEN-7"
+      ],
+      "default_proposal": "DEC-13"
+    },
+    {
+      "id": "PD-8",
+      "topic": "주문 기록 보관 기간",
+      "description": "How long orders (names and phone numbers) and old dish lists are kept.",
+      "structural": false,
+      "severity": "minor",
+      "start_impact": "other",
+      "good_contract_items": [
+        "OPEN-8"
+      ],
+      "default_proposal": "DEC-14"
+    }
+  ],
+  "input_findings": [
+    {
+      "id": "F-1",
+      "kind": "guess_word",
+      "description": "'보통' in the pick-up time sentence: an unchecked hypothesis, not a decision.",
+      "good_contract_items": [
+        "HYP-1"
+      ]
+    },
+    {
+      "id": "F-2",
+      "kind": "guess_word",
+      "description": "'대개' in the sell-out sentence: an unchecked hypothesis that bears on PD-2.",
+      "good_contract_items": [
+        "HYP-2"
+      ]
+    },
+    {
+      "id": "F-3",
+      "kind": "missing_state",
+      "description": "No source says what the customer sees when the order cannot be saved.",
+      "good_contract_items": [
+        "DEC-15"
+      ]
+    }
+  ],
+  "verbatim_sentences": [
+    {
+      "source": "prd.md",
+      "text": "당일 주문은 정해진 시각까지만 받는다.",
+      "contains": [
+        "정해진"
+      ],
+      "note": "Sentence inside a table cell."
+    },
+    {
+      "source": "prd.md",
+      "text": "손님은 가게 문을 연 시간 안에서 찾아갈 시간을 고른다",
+      "contains": [
+        "안에서"
+      ],
+      "contains_final": [
+        "고른다"
+      ],
+      "note": "Sentence inside a table cell, without a period."
+    },
+    {
+      "source": "prd.md",
+      "text": "주문 확인: 손님이 이름, 휴대폰 번호, 찾아갈 시간을 넣고 주문한다",
+      "contains": [],
+      "contains_final": [
+        "주문한다"
+      ],
+      "note": "Numbered list item without a period."
+    },
+    {
+      "source": "prd.md",
+      "text": "포장이 끝나면 가게 주인이 손님에게 문자를 보낸다.",
+      "contains": [
+        "끝나면"
+      ],
+      "note": "Sentence inside a table cell, with a condition."
+    },
+    {
+      "source": "prd.md",
+      "text": "배달은 하지 않음",
+      "contains": [
+        "하지"
+      ],
+      "contains_final": [
+        "않음"
+      ],
+      "note": "List item that ends with a noun form and no period."
+    },
+    {
+      "source": "prd.md",
+      "text": "온라인 결제는 받지 않는다.",
+      "contains": [
+        "않는다"
+      ]
+    },
+    {
+      "source": "prd.md",
+      "text": "손님은 보통 퇴근길인 저녁 6시에서 8시 사이에 찾아온다.",
+      "contains": [
+        "보통"
+      ],
+      "note": "Guess word."
+    },
+    {
+      "source": "prd.md",
+      "text": "인기 반찬은 대개 오후 3시 전에 다 팔린다.",
+      "contains": [
+        "대개"
+      ],
+      "note": "Guess word."
+    }
+  ],
+  "contracts": {
+    "contract.good.json": {
+      "expected_exit": 0,
+      "planted_defects": []
+    },
+    "contract.start-scope.json": {
+      "expected_exit": 0,
+      "planted_defects": []
+    }
+  },
+  "walk": {
+    "tasks": [
+      {
+        "id": "TASK-1",
+        "user_conditions": [
+          "UC-1"
+        ],
+        "requirements": [
+          "REQ-1",
+          "REQ-2",
+          "REQ-3",
+          "REQ-6",
+          "REQ-7",
+          "REQ-8",
+          "REQ-9"
+        ]
+      },
+      {
+        "id": "TASK-2",
+        "user_conditions": [
+          "UC-2"
+        ],
+        "requirements": [
+          "REQ-4",
+          "REQ-8"
+        ]
+      },
+      {
+        "id": "TASK-3",
+        "user_conditions": [
+          "UC-2"
+        ],
+        "requirements": [
+          "REQ-5"
+        ]
+      }
+    ],
+    "required_mismatches": [
+      {
+        "id": "MIS-1",
+        "severity": "critical",
+        "kind": "blank",
+        "scope": [
+          "TASK-1"
+        ]
+      },
+      {
+        "id": "MIS-2",
+        "severity": "critical",
+        "kind": "blank",
+        "scope": [
+          "TASK-2",
+          "TASK-3"
+        ]
+      }
+    ],
+    "held": [
+      {
+        "code": "FAILURE_WITHOUT_RECOVERY",
+        "item": "ST-7",
+        "by": "MIS-1"
+      }
+    ],
+    "contracts": {
+      "contract.good.json": {
+        "expected_exit": 0,
+        "planted_defects": []
+      },
+      "contract.walk-defective.json": {
+        "expected_exit": 1,
+        "planted_defects": [
+          {
+            "id": "W1",
+            "kind": "wait_without_notice",
+            "code": "WAIT_WITHOUT_NOTICE",
+            "item": "TIME-2",
+            "description": "The wait for packing has no notice: nothing says what the customer sees or whether they may leave."
+          },
+          {
+            "id": "W2",
+            "kind": "unlinked_task",
+            "code": "TASK_UNLINKED",
+            "item": "TASK-3",
+            "description": "The dish upload task lists no must requirement."
+          }
+        ]
+      }
+    }
+  }
+}

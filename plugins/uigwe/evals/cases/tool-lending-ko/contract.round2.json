@@ -1,0 +1,3484 @@
+{
+  "contract_format": "uigwe-contract/0.3",
+  "meta": {
+    "generated_at": "2026-12-02T13:30:00+09:00",
+    "run_id": "eval-authoring"
+  },
+  "version": {
+    "number": 6,
+    "previous_hash": "sha256:1d5de97f431e61efe20604c6b2e108a776f10ac6e74c529fa084f4aa7219176e",
+    "changes": [
+      "착수 판정의 빈칸 규칙(분기의 판정 기준, 결과를 아는 방법, 비어 있는 칸)으로 드러난 빈칸을 PRD 와 답변에 대조했다. 승인과 거절은 봉사자가 고른다는 결정을 분기의 판정 기준으로 연결했다.",
+      "PRD 와 답변에 답이 없는 빈칸 다섯 가지를 질문으로 등록했다: 봉사자 확인 목록이 비었거나 불러오지 못할 때, 다른 날짜로 다시 신청할 수 있는지의 판정, 다음 예약자가 있는지의 판정, 공구를 받을 때 서비스가 하는 일, 승인 대기와 대여 못 하고 끝남에서 남기는 기록."
+    ]
+  },
+  "project": {
+    "name": "마을 공구 도서관 대여 신청",
+    "summary": "주민이 온라인으로 공구 대여를 신청하고 자원봉사자의 승인 결과를 문자로 받는 웹 서비스."
+  },
+  "sources": [
+    {
+      "id": "SRC-1",
+      "path": "prd.md",
+      "kind": "prd"
+    },
+    {
+      "id": "SRC-2",
+      "path": "answers.md",
+      "kind": "answers"
+    },
+    {
+      "id": "SRC-3",
+      "path": "answers-round-1.md",
+      "kind": "answers"
+    }
+  ],
+  "excerpts": [
+    {
+      "id": "EX-1",
+      "source": "SRC-1",
+      "location": {
+        "line": 5,
+        "column": 49
+      },
+      "quote": "주민이 온라인으로 대여를 신청하고 결과를 받는 웹 서비스를 만들고 싶다."
+    },
+    {
+      "id": "EX-2",
+      "source": "SRC-1",
+      "location": {
+        "line": 9,
+        "column": 3
+      },
+      "quote": "공구를 빌리려는 주민."
+    },
+    {
+      "id": "EX-3",
+      "source": "SRC-1",
+      "location": {
+        "line": 9,
+        "column": 16
+      },
+      "quote": "대부분 휴대폰으로 신청한다."
+    },
+    {
+      "id": "EX-4",
+      "source": "SRC-1",
+      "location": {
+        "line": 10,
+        "column": 3
+      },
+      "quote": "신청을 확인하고 승인하는 자원봉사자"
+    },
+    {
+      "id": "EX-5",
+      "source": "SRC-1",
+      "location": {
+        "line": 14,
+        "column": 4
+      },
+      "quote": "주민이 공구와 대여 날짜를 고른다."
+    },
+    {
+      "id": "EX-6",
+      "source": "SRC-1",
+      "location": {
+        "line": 15,
+        "column": 4
+      },
+      "quote": "이름과 휴대폰 번호를 입력하고 신청한다."
+    },
+    {
+      "id": "EX-7",
+      "source": "SRC-1",
+      "location": {
+        "line": 16,
+        "column": 4
+      },
+      "quote": "자원봉사자가 신청을 확인하고 승인하거나 거절한다"
+    },
+    {
+      "id": "EX-8",
+      "source": "SRC-1",
+      "location": {
+        "line": 17,
+        "column": 4
+      },
+      "quote": "승인되면 주민은 문자로 안내를 받고 공구를 받으러 온다."
+    },
+    {
+      "id": "EX-9",
+      "source": "SRC-1",
+      "location": {
+        "line": 23,
+        "column": 11
+      },
+      "quote": "한 번에 최대 7일까지 빌릴 수 있다."
+    },
+    {
+      "id": "EX-10",
+      "source": "SRC-1",
+      "location": {
+        "line": 24,
+        "column": 8
+      },
+      "quote": "연장은 한 번만 할 수 있다"
+    },
+    {
+      "id": "EX-11",
+      "source": "SRC-1",
+      "location": {
+        "line": 26,
+        "column": 11
+      },
+      "quote": "승인은 보통 하루 안에 끝난다."
+    },
+    {
+      "id": "EX-12",
+      "source": "SRC-1",
+      "location": {
+        "line": 30,
+        "column": 3
+      },
+      "quote": "회원 가입은 받지 않음"
+    },
+    {
+      "id": "EX-13",
+      "source": "SRC-1",
+      "location": {
+        "line": 31,
+        "column": 3
+      },
+      "quote": "결제 기능 없음"
+    },
+    {
+      "id": "EX-14",
+      "source": "SRC-1",
+      "location": {
+        "line": 25,
+        "column": 11
+      },
+      "quote": "안전 교육을 받지 않은 주민은 전동 공구를 빌릴 수 없다."
+    },
+    {
+      "id": "EX-15",
+      "source": "SRC-2",
+      "location": {
+        "line": 3,
+        "column": 11
+      },
+      "quote": "승인을 기다리는 동안 주민은 무엇을 보나요?"
+    },
+    {
+      "id": "EX-16",
+      "source": "SRC-2",
+      "location": {
+        "line": 5,
+        "column": 1
+      },
+      "quote": "아직 정하지 않았습니다."
+    },
+    {
+      "id": "EX-17",
+      "source": "SRC-2",
+      "location": {
+        "line": 5,
+        "column": 15
+      },
+      "quote": "신청 직후 화면에 \"승인 대기\"라고만 보여 주면 될 것 같아요."
+    },
+    {
+      "id": "EX-18",
+      "source": "SRC-2",
+      "location": {
+        "line": 9,
+        "column": 1
+      },
+      "quote": "거절 사유를 문자로 알려 주세요."
+    },
+    {
+      "id": "EX-19",
+      "source": "SRC-2",
+      "location": {
+        "line": 9,
+        "column": 20
+      },
+      "quote": "다른 날짜로 다시 신청할 수 있으면 다시 신청 버튼도 보여 주고요"
+    },
+    {
+      "id": "EX-20",
+      "source": "SRC-2",
+      "location": {
+        "line": 13,
+        "column": 1
+      },
+      "quote": "주민이 직접 연장 신청을 합니다."
+    },
+    {
+      "id": "EX-21",
+      "source": "SRC-2",
+      "location": {
+        "line": 13,
+        "column": 20
+      },
+      "quote": "단, 다음 예약자가 있으면 연장할 수 없습니다."
+    },
+    {
+      "id": "EX-22",
+      "source": "SRC-2",
+      "location": {
+        "line": 17,
+        "column": 1
+      },
+      "quote": "봉사자가 명단을 갖고 있어요."
+    },
+    {
+      "id": "EX-23",
+      "source": "SRC-2",
+      "location": {
+        "line": 17,
+        "column": 18
+      },
+      "quote": "명단에 없으면 전동 공구는 신청 화면에 보이지 않게 해 주세요."
+    },
+    {
+      "id": "EX-24",
+      "source": "SRC-2",
+      "location": {
+        "line": 19,
+        "column": 11
+      },
+      "quote": "하루라는 승인 시간은 확인된 건가요?"
+    },
+    {
+      "id": "EX-25",
+      "source": "SRC-2",
+      "location": {
+        "line": 21,
+        "column": 1
+      },
+      "quote": "아니요, 확인하지 않았습니다."
+    },
+    {
+      "id": "EX-26",
+      "source": "SRC-2",
+      "location": {
+        "line": 21,
+        "column": 18
+      },
+      "quote": "봉사자가 주말에는 안 나와요."
+    },
+    {
+      "id": "EX-27",
+      "source": "SRC-2",
+      "location": {
+        "line": 11,
+        "column": 11
+      },
+      "quote": "연장은 누가 하나요?"
+    },
+    {
+      "id": "EX-28",
+      "source": "SRC-2",
+      "location": {
+        "line": 7,
+        "column": 11
+      },
+      "quote": "거절되면 어떻게 되나요?"
+    },
+    {
+      "id": "EX-29",
+      "source": "SRC-1",
+      "location": {
+        "line": 5,
+        "column": 1
+      },
+      "quote": "마을 공구 도서관은 주민에게 공구를 무료로 빌려준다."
+    },
+    {
+      "id": "EX-30",
+      "source": "SRC-3",
+      "location": {
+        "line": 8,
+        "column": 1
+      },
+      "quote": "답: 공구 목록 맨 위에 휴대폰 번호를 먼저 넣는 칸을 두세요. 번호가 명단에 없으면 전동 공구는 목록에 보이지 않게 해 주세요. 번호를 넣지 않았을 때도 전동 공구는 보이지 않아야 해요."
+    },
+    {
+      "id": "EX-31",
+      "source": "SRC-3",
+      "location": {
+        "line": 11,
+        "column": 1
+      },
+      "quote": "답:"
+    },
+    {
+      "id": "EX-32",
+      "source": "SRC-3",
+      "location": {
+        "line": 14,
+        "column": 1
+      },
+      "quote": "답: 입력한 내용은 지우지 말고 그대로 두세요.\n다시 신청 버튼을 보여 주고, 다시 눌러도 저장되지 않으면 전화로 신청하라고 알려 주세요."
+    }
+  ],
+  "user_types": [
+    {
+      "id": "UT-1",
+      "name": "휴대폰으로 신청하는 주민",
+      "description": "공구를 빌리려는 주민. PRD 는 대부분 휴대폰으로 신청한다고 적었다.",
+      "excerpts": [
+        "EX-2",
+        "EX-3"
+      ]
+    },
+    {
+      "id": "UT-2",
+      "name": "다른 기기로 신청하는 주민",
+      "description": "컴퓨터 등 휴대폰이 아닌 기기로 신청하는 주민. PRD 가 '전부'가 아니라 '대부분' 휴대폰이라고 적어서 함의된 유형이다.",
+      "excerpts": [
+        "EX-2",
+        "EX-3"
+      ]
+    },
+    {
+      "id": "UT-3",
+      "name": "자원봉사자",
+      "description": "신청을 확인하고 승인하거나 거절한다.",
+      "excerpts": [
+        "EX-4",
+        "EX-7"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "priority": "must",
+      "status": "active",
+      "statement": "주민이 공구와 대여 날짜를 고르고, 이름과 휴대폰 번호를 입력해 신청한다.",
+      "interpretation": "PRD 흐름 1, 2단계를 합쳐 하나의 신청 과업으로 읽었다.",
+      "excerpts": [
+        "EX-5",
+        "EX-6"
+      ],
+      "user_types": [
+        "UT-1",
+        "UT-2"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "priority": "must",
+      "status": "active",
+      "statement": "자원봉사자가 신청을 확인하고 승인하거나 거절한다.",
+      "interpretation": "승인과 거절 두 결과만 있다고 읽었다.",
+      "excerpts": [
+        "EX-4",
+        "EX-7"
+      ],
+      "user_types": [
+        "UT-3"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "priority": "must",
+      "status": "active",
+      "statement": "승인되면 주민은 문자로 안내를 받고 공구를 받으러 온다.",
+      "interpretation": "승인 안내의 전달 수단은 문자다.",
+      "excerpts": [
+        "EX-8"
+      ],
+      "user_types": [
+        "UT-1",
+        "UT-2"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "priority": "must",
+      "status": "active",
+      "statement": "한 번에 최대 7일까지 빌릴 수 있다.",
+      "interpretation": "한 신청의 대여 기간 상한이다.",
+      "excerpts": [
+        "EX-9"
+      ],
+      "user_types": [
+        "UT-1",
+        "UT-2"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "priority": "must",
+      "status": "active",
+      "statement": "연장은 한 번만 할 수 있고, 주민이 직접 신청하며, 다음 예약자가 있으면 연장할 수 없다.",
+      "interpretation": "표의 연장 규칙과 질문 3의 답을 합쳤다. 조건 '다음 예약자가 있으면'을 그대로 둔다.",
+      "excerpts": [
+        "EX-10",
+        "EX-27",
+        "EX-20",
+        "EX-21"
+      ],
+      "user_types": [
+        "UT-1",
+        "UT-2"
+      ],
+      "asserts": [
+        {
+          "key": "extension.requester",
+          "value": "resident"
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "priority": "must",
+      "status": "active",
+      "statement": "안전 교육을 받지 않은 주민은 전동 공구를 빌릴 수 없고, 명단에 없으면 전동 공구는 신청 화면에 보이지 않는다.",
+      "interpretation": "표의 규칙과 질문 4의 답을 합쳤다. 판단 기준은 봉사자의 명단이다.",
+      "excerpts": [
+        "EX-14",
+        "EX-22",
+        "EX-23"
+      ],
+      "user_types": [
+        "UT-1",
+        "UT-2"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "priority": "must",
+      "status": "active",
+      "statement": "거절되면 사유를 문자로 알리고, 다른 날짜로 다시 신청할 수 있으면 다시 신청 버튼을 보여 준다.",
+      "interpretation": "다시 신청 버튼은 다른 날짜가 가능할 때만 보인다는 조건으로 읽었다.",
+      "excerpts": [
+        "EX-28",
+        "EX-18",
+        "EX-19"
+      ],
+      "user_types": [
+        "UT-1",
+        "UT-2",
+        "UT-3"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "priority": "should",
+      "status": "active",
+      "statement": "신청 직후 화면에 \"승인 대기\"를 보여 준다.",
+      "interpretation": "담당자가 아직 정하지 않았다고 하면서 제안한 안이라 should 로 두었다.",
+      "excerpts": [
+        "EX-15",
+        "EX-16",
+        "EX-17"
+      ],
+      "user_types": [
+        "UT-1",
+        "UT-2"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "priority": "must",
+      "status": "active",
+      "statement": "회원 가입과 결제 기능은 없다.",
+      "interpretation": "PRD 의 범위 밖 항목이다.",
+      "excerpts": [
+        "EX-12",
+        "EX-13"
+      ],
+      "user_types": [
+        "UT-1",
+        "UT-2"
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "CON-1",
+      "statement": "계정이 없으므로 승인과 거절 결과가 주민에게 닿는 경로는 신청할 때 적은 휴대폰 번호의 문자다.",
+      "derived_from": [
+        "REQ-3",
+        "REQ-7",
+        "REQ-9"
+      ],
+      "reasoning": "회원 가입이 없어 주민이 로그인해 결과를 찾을 수 없고, 결과 안내 수단으로 문자만 언급되었다."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "DEC-1",
+      "component": "structure",
+      "status": "decided",
+      "title": "신청 화면 순서",
+      "choice": "신청은 공구와 날짜 선택, 이름과 휴대폰 번호 입력, 신청 순서로 진행한다.",
+      "evidence": [
+        "EX-5",
+        "EX-6"
+      ],
+      "addresses": [
+        "REQ-1"
+      ]
+    },
+    {
+      "id": "DEC-2",
+      "component": "ui",
+      "status": "decided",
+      "title": "봉사자 확인 목록",
+      "choice": "봉사자는 신청 목록에서 신청마다 승인 또는 거절을 고르고, 거절할 때는 사유를 적는다.",
+      "evidence": [
+        "EX-7",
+        "EX-18"
+      ],
+      "addresses": [
+        "REQ-2",
+        "REQ-7"
+      ]
+    },
+    {
+      "id": "DEC-3",
+      "component": "backend",
+      "status": "decided",
+      "title": "결과 문자",
+      "choice": "승인과 거절 모두 신청할 때 적은 휴대폰 번호로 문자를 보낸다. 거절 문자에는 사유를 넣는다.",
+      "evidence": [
+        "EX-8",
+        "EX-18"
+      ],
+      "addresses": [
+        "REQ-3",
+        "REQ-7",
+        "CON-1"
+      ]
+    },
+    {
+      "id": "DEC-4",
+      "component": "ui",
+      "status": "proposed",
+      "title": "신청 직후 화면",
+      "choice": "신청 직후 화면에 \"승인 대기\"를 보여 주고, 결과는 문자로 온다고 함께 적는다.",
+      "evidence": [
+        "EX-16",
+        "EX-17"
+      ],
+      "addresses": [
+        "REQ-8",
+        "CON-1"
+      ],
+      "rationale": "담당자가 \"아직 정하지 않았습니다\"라고 한 뒤 \"승인 대기\"라고만 보여 주면 될 것 같다고 제안한 내용입니다. 결과가 문자로 온다는 안내는 원문에 없는 보충입니다.",
+      "importance": {
+        "failure_impact": "low",
+        "reach": "low",
+        "change_cost": "low"
+      },
+      "depends_on": [
+        "HYP-1"
+      ]
+    },
+    {
+      "id": "DEC-5",
+      "component": "ui",
+      "status": "decided",
+      "title": "다시 신청 버튼",
+      "choice": "다른 날짜로 신청할 수 있을 때만 다시 신청 버튼을 보여 준다.",
+      "evidence": [
+        "EX-19"
+      ],
+      "addresses": [
+        "REQ-7"
+      ]
+    },
+    {
+      "id": "DEC-6",
+      "component": "backend",
+      "status": "decided",
+      "title": "대여 기간 상한",
+      "choice": "날짜 선택에서 대여 기간은 최대 7일까지만 고를 수 있다.",
+      "evidence": [
+        "EX-9"
+      ],
+      "addresses": [
+        "REQ-4"
+      ]
+    },
+    {
+      "id": "DEC-7",
+      "component": "ui",
+      "status": "decided",
+      "title": "연장 신청",
+      "choice": "주민은 한 번만 연장을 신청할 수 있고, 다음 예약자가 있으면 연장할 수 없다.",
+      "evidence": [
+        "EX-10",
+        "EX-20",
+        "EX-21"
+      ],
+      "addresses": [
+        "REQ-5"
+      ]
+    },
+    {
+      "id": "DEC-8",
+      "component": "scope",
+      "status": "decided",
+      "title": "회원 가입과 결제 없음",
+      "choice": "회원 가입과 결제 화면을 만들지 않는다.",
+      "evidence": [
+        "EX-12",
+        "EX-13"
+      ],
+      "addresses": [
+        "REQ-9"
+      ]
+    },
+    {
+      "id": "DEC-9",
+      "component": "ui",
+      "status": "decided",
+      "title": "전동 공구 표시",
+      "choice": "안전 교육 명단에 있는 주민에게만 공구 목록에서 전동 공구를 보여 준다.",
+      "evidence": [
+        "EX-14",
+        "EX-23"
+      ],
+      "addresses": [
+        "REQ-6"
+      ]
+    },
+    {
+      "id": "DEC-10",
+      "component": "ui",
+      "status": "proposed",
+      "title": "연장 신청 방법",
+      "choice": "승인 문자에 연장 신청 링크를 넣는다. 다음 예약자가 있으면 연장 버튼 대신 연장할 수 없다는 안내를 보여 준다.",
+      "evidence": [
+        "EX-20"
+      ],
+      "addresses": [
+        "REQ-5"
+      ],
+      "rationale": "원문은 주민이 직접 연장을 신청한다고만 하고, 어디서 신청하는지는 말하지 않습니다. 계정이 없으므로 문자 링크를 제안합니다.",
+      "importance": {
+        "failure_impact": "medium",
+        "reach": "low",
+        "change_cost": "medium"
+      },
+      "depends_on": [
+        "OPEN-5"
+      ]
+    },
+    {
+      "id": "DEC-11",
+      "component": "ui",
+      "status": "proposed",
+      "title": "거절 문자의 결과 화면 링크",
+      "choice": "거절 문자에 결과 화면 링크를 넣고, 다시 신청 버튼은 그 결과 화면에 둔다.",
+      "evidence": [
+        "EX-19"
+      ],
+      "addresses": [
+        "REQ-7"
+      ],
+      "rationale": "원문은 다시 신청 버튼을 보여 달라고만 합니다. 계정이 없는 주민이 그 버튼을 어디서 보는지는 원문에 없습니다.",
+      "importance": {
+        "failure_impact": "medium",
+        "reach": "low",
+        "change_cost": "medium"
+      },
+      "depends_on": [
+        "OPEN-5"
+      ]
+    },
+    {
+      "id": "DEC-12",
+      "component": "scope",
+      "status": "proposed",
+      "title": "로그인 없음",
+      "choice": "로그인 화면도 만들지 않는다.",
+      "evidence": [
+        "EX-12"
+      ],
+      "addresses": [
+        "REQ-9"
+      ],
+      "rationale": "원문은 회원 가입을 받지 않는다고만 합니다. 가입이 없으면 로그인할 계정도 없다고 읽은 제안입니다.",
+      "importance": {
+        "failure_impact": "medium",
+        "reach": "medium",
+        "change_cost": "high"
+      }
+    },
+    {
+      "id": "DEC-13",
+      "component": "ui",
+      "status": "proposed",
+      "title": "빠진 칸 표시",
+      "choice": "빠지거나 잘못된 칸은 신청 버튼을 누를 때 칸 옆에 표시한다.",
+      "evidence": [],
+      "addresses": [
+        "REQ-1"
+      ],
+      "rationale": "원문은 칸이 비거나 틀렸을 때를 말하지 않습니다. 흔한 방식을 제안합니다.",
+      "importance": {
+        "failure_impact": "low",
+        "reach": "low",
+        "change_cost": "low"
+      }
+    },
+    {
+      "id": "DEC-14",
+      "component": "design",
+      "status": "proposed",
+      "title": "표시 규칙",
+      "choice": "색과 글자 크기 같은 표시 규칙을 정한 자료가 없으므로, 디자인 스튜디오가 정할 때까지 기본값을 쓴다.",
+      "evidence": [],
+      "addresses": [
+        "REQ-1"
+      ],
+      "rationale": "PRD 와 답변에 디자인 자료가 없습니다.",
+      "importance": {
+        "failure_impact": "low",
+        "reach": "low",
+        "change_cost": "low"
+      }
+    },
+    {
+      "id": "DEC-15",
+      "component": "ui",
+      "status": "decided",
+      "title": "전동 공구를 보여 줄 번호 칸",
+      "choice": "공구 목록 맨 위에 휴대폰 번호 칸을 둔다. 명단에 있는 번호를 넣은 주민에게만 전동 공구를 보여 주고, 번호가 명단에 없거나 번호를 넣지 않으면 전동 공구를 보여 주지 않는다.",
+      "evidence": [
+        "EX-30",
+        "EX-23"
+      ],
+      "addresses": [
+        "REQ-6"
+      ]
+    },
+    {
+      "id": "DEC-16",
+      "component": "ui",
+      "status": "decided",
+      "title": "저장 실패 화면",
+      "choice": "신청을 저장하지 못하면 입력한 내용을 지우지 않고 그대로 두고 다시 신청 버튼을 보여 준다. 다시 눌러도 저장되지 않으면 전화로 신청하라고 알린다.",
+      "evidence": [
+        "EX-32"
+      ],
+      "addresses": [
+        "REQ-1"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "HYP-1",
+      "statement": "승인은 보통 하루 안에 끝난다.",
+      "basis": "PRD 표에 있지만 담당자가 확인하지 않았다고 답했고, 봉사자는 주말에 활동하지 않는다.",
+      "severity": "critical",
+      "status": "unverified",
+      "affects": [
+        "REQ-3",
+        "DEC-4"
+      ],
+      "check": {
+        "method": "small_test",
+        "description": "주말을 포함한 두 주 동안 신청부터 승인 또는 거절까지 걸린 시간을 기록한다."
+      },
+      "importance": {
+        "failure_impact": "high",
+        "reach": "medium",
+        "change_cost": "medium"
+      }
+    }
+  ],
+  "open_items": [
+    {
+      "id": "OPEN-1",
+      "question": "신청을 저장하지 못하면 주민은 무엇을 보나요?",
+      "kind": "blank",
+      "situation_report": "PRD 와 답변 모두 신청 저장 실패를 다루지 않습니다. 전화 신청으로 안내할지, 입력을 남겨 두고 다시 시도하게 할지 판단할 자료가 없습니다.",
+      "severity": "critical",
+      "status": "resolved",
+      "affects": [
+        "REQ-1",
+        "OP-1"
+      ],
+      "anchor": "STEP-4",
+      "importance": {
+        "failure_impact": "high",
+        "reach": "low",
+        "change_cost": "medium"
+      },
+      "resolved_by": "DEC-16"
+    },
+    {
+      "id": "OPEN-2",
+      "question": "같은 공구와 같은 날짜로 두 번 신청하면 어떻게 하나요?",
+      "kind": "options",
+      "options": [
+        "두 번째 신청을 막고 이미 신청했다고 알린다",
+        "두 신청을 모두 받고 봉사자가 정리한다"
+      ],
+      "severity": "minor",
+      "status": "open",
+      "affects": [
+        "REQ-1",
+        "OP-1"
+      ],
+      "anchor": "STEP-3",
+      "option_effects": [
+        "주민은 두 번째 신청 버튼을 누른 자리에서 이미 신청했다는 안내를 봅니다.",
+        "봉사자가 한 건을 정리할 때까지 주민은 두 신청을 모두 승인 대기로 봅니다."
+      ],
+      "importance": {
+        "failure_impact": "medium",
+        "reach": "low",
+        "change_cost": "low"
+      },
+      "recommendation": "같은 신청이 두 번 쌓이지 않아 봉사자가 정리할 일이 없습니다."
+    },
+    {
+      "id": "OPEN-3",
+      "question": "공구를 고르는 화면이 주민이 안전 교육 명단에 있는지 어떻게 아나요?",
+      "kind": "blank",
+      "situation_report": "전동 공구는 명단에 없는 주민에게 보이지 않아야 합니다. 그런데 주민은 공구를 먼저 고르고 이름과 휴대폰 번호를 나중에 입력하며, 계정도 없습니다. 화면이 명단을 대조할 시점과 정보가 정해져 있지 않습니다.",
+      "severity": "critical",
+      "status": "resolved",
+      "affects": [
+        "REQ-6",
+        "DEC-9"
+      ],
+      "anchor": "STEP-2",
+      "importance": {
+        "failure_impact": "high",
+        "reach": "high",
+        "change_cost": "high"
+      },
+      "resolved_by": "DEC-15"
+    },
+    {
+      "id": "OPEN-4",
+      "question": "연장하면 며칠을 더 빌릴 수 있나요?",
+      "kind": "options",
+      "options": [
+        "처음 신청과 같은 상한까지 더 빌린다",
+        "봉사자가 연장마다 기간을 정한다"
+      ],
+      "severity": "minor",
+      "status": "open",
+      "affects": [
+        "REQ-5",
+        "DEC-7"
+      ],
+      "anchor": "STEP-13",
+      "option_effects": [
+        "주민은 연장 화면에서 처음 신청과 같은 최대 7일 안에서 기간을 고릅니다.",
+        "주민은 연장을 신청한 뒤, 늘어난 기간을 봉사자가 정한 다음에 알게 됩니다."
+      ],
+      "importance": {
+        "failure_impact": "low",
+        "reach": "low",
+        "change_cost": "low"
+      },
+      "recommendation": "주민이 연장 화면에서 늘어나는 기간을 바로 압니다."
+    },
+    {
+      "id": "OPEN-5",
+      "question": "결과 문자가 주민에게 닿지 않으면(번호를 잘못 적었거나 문자를 받지 못하면) 주민은 결과를 어떻게 아나요?",
+      "kind": "blank",
+      "situation_report": "계정이 없어서 결과가 주민에게 닿는 경로는 문자 하나입니다. 문자가 닿지 않을 때 주민이 결과를 확인할 다른 경로가 PRD 와 답변에 없습니다.",
+      "severity": "critical",
+      "status": "open",
+      "affects": [
+        "REQ-3",
+        "CON-1",
+        "OP-2"
+      ],
+      "anchor": "STEP-7",
+      "importance": {
+        "failure_impact": "high",
+        "reach": "medium",
+        "change_cost": "high"
+      }
+    },
+    {
+      "id": "OPEN-6",
+      "question": "봉사자가 보낸 승인이나 거절을 취소할 수 있나요?",
+      "kind": "options",
+      "options": [
+        "보낸 결정은 취소할 수 없다",
+        "봉사자가 취소하고 주민에게 바뀐 결과를 문자로 다시 보낸다"
+      ],
+      "severity": "minor",
+      "status": "open",
+      "affects": [
+        "REQ-2",
+        "DEC-2"
+      ],
+      "anchor": "STEP-6",
+      "option_effects": [
+        "봉사자가 잘못 눌러도 주민은 처음 받은 문자대로 움직입니다.",
+        "주민은 결과 문자를 받은 뒤 바뀐 결과를 알리는 문자를 한 번 더 받습니다."
+      ],
+      "importance": {
+        "failure_impact": "medium",
+        "reach": "low",
+        "change_cost": "medium"
+      },
+      "recommendation": "주민이 받은 문자가 바뀌지 않아 혼란이 적습니다."
+    },
+    {
+      "id": "OPEN-7",
+      "question": "신청 기록은 얼마나 보관하나요?",
+      "kind": "blank",
+      "situation_report": "신청 기록에는 이름과 휴대폰 번호가 들어갑니다. PRD 와 답변 모두 이 기록을 언제 지우는지 말하지 않습니다.",
+      "severity": "minor",
+      "status": "open",
+      "affects": [
+        "REQ-1"
+      ],
+      "anchor": "STEP-4",
+      "importance": {
+        "failure_impact": "medium",
+        "reach": "low",
+        "change_cost": "low"
+      }
+    },
+    {
+      "id": "OPEN-8",
+      "question": "봉사자가 가진 안전 교육 명단을 서비스에 어떻게 넣나요?",
+      "kind": "blank",
+      "situation_report": "답변은 봉사자가 명단을 갖고 있다고만 합니다. 명단이 종이인지 파일인지, 서비스가 명단을 저장하는지, 누가 언제 고치는지 정해지지 않았습니다.",
+      "severity": "minor",
+      "status": "open",
+      "affects": [
+        "REQ-6",
+        "DEC-9"
+      ],
+      "anchor": "STEP-2",
+      "importance": {
+        "failure_impact": "medium",
+        "reach": "low",
+        "change_cost": "high"
+      },
+      "depends_on": [
+        "OPEN-3"
+      ]
+    },
+    {
+      "id": "OPEN-9",
+      "question": "목록 위에 넣은 휴대폰 번호를 신청할 때 다시 넣어야 하나요?",
+      "kind": "options",
+      "options": [
+        "목록 위에 넣은 번호를 신청 칸에 미리 채운다",
+        "신청 칸에 번호를 다시 넣는다"
+      ],
+      "severity": "minor",
+      "status": "open",
+      "affects": [
+        "REQ-1",
+        "DEC-15"
+      ],
+      "anchor": "STEP-3",
+      "option_effects": [
+        "주민은 번호를 한 번만 넣고, 신청 칸에 미리 채워진 번호를 확인합니다.",
+        "주민은 목록 위와 신청 칸에 같은 번호를 두 번 넣습니다."
+      ],
+      "recommendation": "주민이 같은 번호를 두 번 넣지 않습니다.",
+      "importance": {
+        "failure_impact": "low",
+        "reach": "low",
+        "change_cost": "low"
+      }
+    },
+    {
+      "id": "OPEN-10",
+      "question": "봉사자 확인 목록에 신청이 하나도 없거나 목록을 불러오지 못하면 봉사자는 무엇을 보나요?",
+      "kind": "blank",
+      "situation_report": "봉사자는 신청 목록에서 신청마다 승인이나 거절을 고릅니다. 목록에 신청이 없을 때와 목록을 불러오지 못했을 때 화면에 무엇을 보일지 PRD 와 답변에 없습니다.",
+      "severity": "minor",
+      "status": "open",
+      "affects": [
+        "REQ-2"
+      ],
+      "anchor": "STEP-6",
+      "importance": {
+        "failure_impact": "low",
+        "reach": "low",
+        "change_cost": "low"
+      }
+    },
+    {
+      "id": "OPEN-11",
+      "question": "봉사자가 거절할 때, 주민이 다른 날짜로 다시 신청할 수 있는지는 무엇으로 정하나요?",
+      "kind": "blank",
+      "situation_report": "답변은 다른 날짜로 다시 신청할 수 있으면 다시 신청 버튼을 보여 달라고 합니다. 그 여부를 봉사자가 거절할 때 고르는지, 서비스가 같은 공구의 빈 날짜로 계산하는지, 며칠 앞까지 보는지 PRD 와 답변에 없습니다.",
+      "severity": "minor",
+      "status": "open",
+      "affects": [
+        "REQ-7"
+      ],
+      "anchor": "STEP-10",
+      "importance": {
+        "failure_impact": "medium",
+        "reach": "low",
+        "change_cost": "medium"
+      }
+    },
+    {
+      "id": "OPEN-12",
+      "question": "연장을 막는 \"다음 예약자가 있다\"는 무엇으로 판정하나요?",
+      "kind": "blank",
+      "situation_report": "답변은 다음 예약자가 있으면 연장할 수 없다고만 합니다. 늘어나는 기간과 겹치는 신청만 보는지, 반납일 뒤의 신청이 하나라도 있으면 막는지, 승인을 기다리는 신청도 예약으로 치는지 PRD 와 답변에 없습니다.",
+      "severity": "minor",
+      "status": "open",
+      "affects": [
+        "REQ-5"
+      ],
+      "anchor": "STEP-11",
+      "importance": {
+        "failure_impact": "medium",
+        "reach": "low",
+        "change_cost": "medium"
+      }
+    },
+    {
+      "id": "OPEN-13",
+      "question": "주민이 공구를 받을 때 서비스가 하는 일이 있나요?",
+      "kind": "blank",
+      "situation_report": "PRD 는 승인되면 주민이 문자로 안내를 받고 공구를 받으러 온다고만 합니다. 봉사자가 받음을 서비스에 기록하는지, 주민이 화면이나 안내를 보는지, 서비스는 아무것도 하지 않는지 정해지지 않았습니다. 대여 기간을 받은 날부터 세는지 고른 날짜부터 세는지도 PRD 와 답변에 없습니다.",
+      "severity": "minor",
+      "status": "open",
+      "affects": [
+        "REQ-3",
+        "REQ-4"
+      ],
+      "anchor": "STEP-9",
+      "importance": {
+        "failure_impact": "medium",
+        "reach": "medium",
+        "change_cost": "medium"
+      }
+    },
+    {
+      "id": "OPEN-14",
+      "question": "승인을 기다리는 동안과 대여 못 하고 끝났을 때 서비스가 신청 기록에 남기거나 처리하는 일이 있나요?",
+      "kind": "blank",
+      "situation_report": "승인 대기와 대여 못 하고 끝남 단계에는 저장과 처리가 적혀 있지 않습니다. 끝난 신청의 상태를 기록에 남기는지, 아무것도 하지 않는지 PRD 와 답변에 없습니다.",
+      "severity": "minor",
+      "status": "open",
+      "affects": [
+        "REQ-1",
+        "REQ-7"
+      ],
+      "anchor": "STEP-12",
+      "importance": {
+        "failure_impact": "low",
+        "reach": "low",
+        "change_cost": "low"
+      }
+    }
+  ],
+  "operations": [
+    {
+      "id": "OP-1",
+      "name": "대여 신청",
+      "kind": "submit",
+      "for": [
+        "REQ-1"
+      ],
+      "states": {
+        "success": {
+          "ref": "DEC-4"
+        },
+        "validation_error": {
+          "ref": "DEC-13"
+        },
+        "failure": {
+          "ref": "DEC-16"
+        },
+        "duplicate": {
+          "ref": "OPEN-2"
+        }
+      }
+    },
+    {
+      "id": "OP-2",
+      "name": "승인 결과 받기",
+      "kind": "async",
+      "for": [
+        "REQ-2",
+        "REQ-3"
+      ],
+      "states": {
+        "pending": {
+          "ref": "DEC-4"
+        },
+        "success": {
+          "ref": "DEC-3"
+        },
+        "failure": {
+          "ref": "OPEN-5"
+        },
+        "revisit": {
+          "ref": "DEC-3"
+        }
+      }
+    }
+  ],
+  "design": {
+    "asset_source": {
+      "bundle": null,
+      "version": null,
+      "fallback": "minimal-default-tokens"
+    },
+    "handoff_points": [
+      {
+        "id": "HAND-1",
+        "description": "신청 화면과 결과 화면의 시각 디자인.",
+        "decisions": [
+          "DEC-1",
+          "DEC-5"
+        ],
+        "screens": [
+          "SCR-1",
+          "SCR-4"
+        ]
+      }
+    ]
+  },
+  "walk": {
+    "user_conditions": [
+      {
+        "id": "UC-1",
+        "user_type": "UT-1",
+        "start_situation": "휴대폰으로 처음 신청하는 주민. 안전 교육을 받았고 전동 드릴을 빌리고 싶다.",
+        "knows": [
+          "빌릴 공구와 날짜"
+        ],
+        "does_not_know": [
+          "승인까지 걸리는 시간",
+          "봉사자가 주말에는 활동하지 않는다는 사실",
+          "결과가 문자로만 온다는 사실"
+        ],
+        "device": "휴대폰",
+        "basis": [
+          "EX-2",
+          "EX-3",
+          "EX-14",
+          "EX-26"
+        ]
+      },
+      {
+        "id": "UC-2",
+        "user_type": "UT-2",
+        "start_situation": "컴퓨터로 신청하는 주민.",
+        "knows": [
+          "빌릴 공구와 날짜"
+        ],
+        "does_not_know": [
+          "승인까지 걸리는 시간"
+        ],
+        "device": "컴퓨터",
+        "basis": [
+          "EX-2",
+          "EX-3"
+        ]
+      },
+      {
+        "id": "UC-3",
+        "user_type": "UT-3",
+        "start_situation": "안전 교육 명단을 가진 자원봉사자가 신청 목록을 연다.",
+        "knows": [
+          "안전 교육 명단"
+        ],
+        "does_not_know": [],
+        "basis": [
+          "EX-4",
+          "EX-7",
+          "EX-22"
+        ]
+      }
+    ],
+    "components": {
+      "screens": [
+        {
+          "id": "SCR-1",
+          "name": "신청 화면",
+          "basis": [
+            "DEC-1",
+            "DEC-6",
+            "DEC-9",
+            "DEC-13",
+            "DEC-15"
+          ],
+          "step": "STEP-2",
+          "blocks": [
+            {
+              "kind": "input",
+              "label": "휴대폰 번호, 전동 공구를 보려면 먼저"
+            },
+            {
+              "kind": "selection",
+              "label": "공구 목록, 명단에 있는 번호일 때만 전동 공구"
+            },
+            {
+              "kind": "selection",
+              "label": "대여 날짜, 최대 7일"
+            },
+            {
+              "kind": "input",
+              "label": "이름"
+            },
+            {
+              "kind": "input",
+              "label": "휴대폰 번호",
+              "open": "OPEN-9"
+            },
+            {
+              "kind": "notice",
+              "label": "빠지거나 잘못된 칸은 신청 버튼을 누를 때 칸 옆에 표시",
+              "open": "DEC-13"
+            },
+            {
+              "kind": "action",
+              "label": "신청 버튼"
+            }
+          ]
+        },
+        {
+          "id": "SCR-2",
+          "name": "승인 대기 화면",
+          "basis": [
+            "DEC-4"
+          ],
+          "step": "STEP-5",
+          "blocks": [
+            {
+              "kind": "status",
+              "label": "승인 대기",
+              "open": "DEC-4"
+            },
+            {
+              "kind": "notice",
+              "label": "결과는 문자로 온다는 안내",
+              "open": "DEC-4"
+            }
+          ]
+        },
+        {
+          "id": "SCR-3",
+          "name": "봉사자 확인 목록",
+          "basis": [
+            "DEC-2"
+          ],
+          "step": "STEP-6",
+          "blocks": [
+            {
+              "kind": "list",
+              "label": "신청 목록",
+              "open": "OPEN-10"
+            },
+            {
+              "kind": "action",
+              "label": "승인"
+            },
+            {
+              "kind": "action",
+              "label": "거절"
+            },
+            {
+              "kind": "input",
+              "label": "거절 사유"
+            }
+          ]
+        },
+        {
+          "id": "SCR-4",
+          "name": "결과 화면",
+          "basis": [
+            "DEC-3",
+            "DEC-5",
+            "DEC-11"
+          ],
+          "description": "거절 문자의 링크로 연다(제안).",
+          "step": "STEP-10",
+          "blocks": [
+            {
+              "kind": "notice",
+              "label": "거절 문자의 링크로 이 화면을 엶",
+              "open": "DEC-11"
+            },
+            {
+              "kind": "status",
+              "label": "승인 또는 거절 결과"
+            },
+            {
+              "kind": "action",
+              "label": "다시 신청 버튼, 다른 날짜로 신청할 수 있을 때만"
+            }
+          ]
+        },
+        {
+          "id": "SCR-5",
+          "name": "연장 화면",
+          "basis": [
+            "DEC-7",
+            "DEC-10"
+          ],
+          "step": "STEP-11",
+          "blocks": [
+            {
+              "kind": "notice",
+              "label": "승인 문자의 링크로 이 화면을 엶",
+              "open": "DEC-10"
+            },
+            {
+              "kind": "action",
+              "label": "연장 신청"
+            },
+            {
+              "kind": "notice",
+              "label": "다음 예약자가 있으면 연장할 수 없다는 안내"
+            },
+            {
+              "kind": "selection",
+              "label": "늘어나는 기간",
+              "open": "OPEN-4"
+            }
+          ]
+        },
+        {
+          "id": "SCR-6",
+          "name": "저장 실패 화면",
+          "basis": [
+            "DEC-16"
+          ],
+          "description": "입력을 남겨 두고 다시 신청하게 한다.",
+          "step": "STEP-4",
+          "blocks": [
+            {
+              "kind": "notice",
+              "label": "신청을 저장하지 못했다는 안내"
+            },
+            {
+              "kind": "input",
+              "label": "입력한 내용, 지우지 않고 그대로"
+            },
+            {
+              "kind": "action",
+              "label": "다시 신청 버튼"
+            },
+            {
+              "kind": "notice",
+              "label": "다시 눌러도 안 되면 전화로 신청하라는 안내"
+            }
+          ]
+        }
+      ],
+      "data": [
+        {
+          "id": "DATA-1",
+          "name": "신청",
+          "basis": [
+            "DEC-1"
+          ],
+          "lifetime": "정해지지 않음."
+        },
+        {
+          "id": "DATA-2",
+          "name": "결과 문자",
+          "basis": [
+            "DEC-3"
+          ]
+        },
+        {
+          "id": "DATA-3",
+          "name": "안전 교육 명단",
+          "basis": [
+            "DEC-9",
+            "DEC-15",
+            "OPEN-8"
+          ],
+          "description": "봉사자가 갖고 있다. 목록 위에 넣은 번호와 대조한다. 명단을 서비스에 넣는 방법은 정해지지 않음."
+        },
+        {
+          "id": "DATA-4",
+          "name": "대여 기간",
+          "basis": [
+            "DEC-6",
+            "DEC-7",
+            "OPEN-4"
+          ],
+          "description": "연장 기간은 정해지지 않음."
+        }
+      ],
+      "permissions": [
+        {
+          "id": "PERM-1",
+          "name": "대여 신청",
+          "basis": [
+            "DEC-1",
+            "DEC-8"
+          ],
+          "granted_to": [
+            "UT-1",
+            "UT-2"
+          ]
+        },
+        {
+          "id": "PERM-2",
+          "name": "승인과 거절",
+          "basis": [
+            "DEC-2"
+          ],
+          "granted_to": [
+            "UT-3"
+          ]
+        },
+        {
+          "id": "PERM-3",
+          "name": "연장 신청",
+          "basis": [
+            "DEC-7"
+          ],
+          "granted_to": [
+            "UT-1",
+            "UT-2"
+          ]
+        }
+      ],
+      "timings": [
+        {
+          "id": "TIME-1",
+          "name": "즉시",
+          "basis": [
+            "DEC-1"
+          ],
+          "wait": false
+        },
+        {
+          "id": "TIME-2",
+          "name": "승인 대기",
+          "basis": [
+            "DEC-4",
+            "HYP-1"
+          ],
+          "wait": true,
+          "duration": "보통 하루로 적혀 있지만 확인되지 않았다. 봉사자는 주말에 활동하지 않는다.",
+          "notice": {
+            "says": "승인 대기. 결과는 문자로 옵니다.",
+            "screen": "SCR-2",
+            "progress": "not_shown",
+            "cancellable": false,
+            "can_leave": true
+          }
+        }
+      ],
+      "recoveries": [
+        {
+          "id": "REC-1",
+          "name": "다른 날짜로 다시 신청",
+          "basis": [
+            "DEC-5"
+          ],
+          "kind": "restart"
+        },
+        {
+          "id": "REC-2",
+          "name": "다시 신청, 안 되면 전화로 신청",
+          "basis": [
+            "DEC-16"
+          ],
+          "kind": "retry"
+        },
+        {
+          "id": "REC-3",
+          "name": "문자를 받지 못했을 때",
+          "basis": [
+            "OPEN-5"
+          ],
+          "kind": "undecided"
+        },
+        {
+          "id": "REC-4",
+          "name": "승인이나 거절의 취소",
+          "basis": [
+            "OPEN-6"
+          ],
+          "kind": "undecided",
+          "description": "보낸 결정을 취소할 수 있는지 정해지지 않았다."
+        }
+      ]
+    },
+    "tasks": [
+      {
+        "id": "TASK-1",
+        "name": "공구를 신청하고 승인 문자를 받기",
+        "goal": "주민이 공구와 날짜를 골라 신청하고, 승인 문자를 받아 언제 받으러 갈지 안다.",
+        "user_conditions": [
+          "UC-1",
+          "UC-2"
+        ],
+        "requirements": [
+          "REQ-1",
+          "REQ-3",
+          "REQ-4",
+          "REQ-6",
+          "REQ-7",
+          "REQ-8"
+        ],
+        "start": "ST-1",
+        "done": [
+          "ST-4"
+        ],
+        "states": [
+          {
+            "id": "ST-1",
+            "name": "신청 화면을 엶",
+            "kind": "start"
+          },
+          {
+            "id": "ST-2",
+            "name": "공구, 날짜, 이름, 번호를 입력함",
+            "kind": "step"
+          },
+          {
+            "id": "ST-3",
+            "name": "승인 대기",
+            "kind": "waiting"
+          },
+          {
+            "id": "ST-4",
+            "name": "승인 문자를 받음",
+            "kind": "done"
+          },
+          {
+            "id": "ST-5",
+            "name": "거절됨, 다른 날짜로 신청 가능",
+            "kind": "failure"
+          },
+          {
+            "id": "ST-6",
+            "name": "거절됨, 다른 날짜 없음",
+            "kind": "failure",
+            "end": {
+              "reason": "다른 날짜로 신청할 수 없으면 다시 신청 버튼이 없다. 대여는 여기서 끝난다.",
+              "basis": [
+                "EX-19",
+                "DEC-5"
+              ]
+            }
+          },
+          {
+            "id": "ST-7",
+            "name": "신청 저장 실패",
+            "kind": "failure"
+          },
+          {
+            "id": "ST-8",
+            "name": "결과 문자를 받지 못함",
+            "kind": "failure",
+            "end": {
+              "mismatch": "MIS-2"
+            }
+          },
+          {
+            "id": "ST-14",
+            "name": "전화로 신청하라는 안내를 봄",
+            "kind": "failure",
+            "end": {
+              "reason": "다시 눌러도 저장되지 않으면 전화로 신청하라고 알린다. 온라인 신청은 여기서 끝난다.",
+              "basis": [
+                "EX-32",
+                "DEC-16"
+              ]
+            }
+          }
+        ],
+        "transitions": [
+          {
+            "id": "TR-1",
+            "from": "ST-1",
+            "to": "ST-2",
+            "actor": "user",
+            "action": "공구와 날짜를 고르고 이름과 휴대폰 번호를 입력한다",
+            "screen": {
+              "ref": "SCR-1"
+            },
+            "data": {
+              "ref": "DATA-1"
+            },
+            "permission": {
+              "ref": "PERM-1"
+            },
+            "time": {
+              "ref": "TIME-1"
+            },
+            "recovery": {
+              "not_applicable": "입력 중에는 칸을 고치면 되고 저장된 것이 없다."
+            }
+          },
+          {
+            "id": "TR-2",
+            "from": "ST-2",
+            "to": "ST-3",
+            "actor": "user",
+            "action": "신청 버튼을 누른다",
+            "screen": {
+              "ref": "SCR-2"
+            },
+            "data": {
+              "ref": "DATA-1"
+            },
+            "permission": {
+              "ref": "PERM-1"
+            },
+            "time": {
+              "ref": "TIME-1"
+            },
+            "recovery": {
+              "not_applicable": "신청이 접수되었고 취소할 동작이 아니다."
+            }
+          },
+          {
+            "id": "TR-3",
+            "from": "ST-2",
+            "to": "ST-7",
+            "actor": "system",
+            "action": "신청 저장에 실패한다",
+            "screen": {
+              "ref": "SCR-6"
+            },
+            "data": {
+              "ref": "DATA-1"
+            },
+            "permission": {
+              "not_applicable": "시스템 동작이다."
+            },
+            "time": {
+              "ref": "TIME-1"
+            },
+            "recovery": {
+              "ref": "REC-2"
+            }
+          },
+          {
+            "id": "TR-4",
+            "from": "ST-3",
+            "to": "ST-4",
+            "actor": "UT-3",
+            "action": "봉사자가 승인하고 승인 문자가 간다",
+            "screen": {
+              "not_applicable": "주민은 화면이 아니라 문자로 결과를 받는다."
+            },
+            "data": {
+              "ref": "DATA-2"
+            },
+            "permission": {
+              "ref": "PERM-2"
+            },
+            "time": {
+              "ref": "TIME-2"
+            },
+            "recovery": {
+              "ref": "REC-4"
+            }
+          },
+          {
+            "id": "TR-5",
+            "from": "ST-3",
+            "to": "ST-5",
+            "actor": "UT-3",
+            "action": "봉사자가 거절하고 사유와 링크가 담긴 문자가 간다",
+            "screen": {
+              "ref": "SCR-4"
+            },
+            "data": {
+              "ref": "DATA-2"
+            },
+            "permission": {
+              "ref": "PERM-2"
+            },
+            "time": {
+              "ref": "TIME-2"
+            },
+            "recovery": {
+              "ref": "REC-1"
+            }
+          },
+          {
+            "id": "TR-6",
+            "from": "ST-5",
+            "to": "ST-1",
+            "actor": "user",
+            "action": "결과 화면의 다시 신청 버튼을 누른다",
+            "screen": {
+              "ref": "SCR-4"
+            },
+            "data": {
+              "ref": "DATA-1"
+            },
+            "permission": {
+              "ref": "PERM-1"
+            },
+            "time": {
+              "ref": "TIME-1"
+            },
+            "recovery": {
+              "not_applicable": "새 신청을 시작한다."
+            }
+          },
+          {
+            "id": "TR-7",
+            "from": "ST-3",
+            "to": "ST-6",
+            "actor": "UT-3",
+            "action": "봉사자가 거절하고 다른 날짜가 없다",
+            "screen": {
+              "ref": "SCR-4"
+            },
+            "data": {
+              "ref": "DATA-2"
+            },
+            "permission": {
+              "ref": "PERM-2"
+            },
+            "time": {
+              "ref": "TIME-2"
+            },
+            "recovery": {
+              "not_applicable": "다른 날짜가 없어서 다시 신청할 수 없다."
+            }
+          },
+          {
+            "id": "TR-8",
+            "from": "ST-3",
+            "to": "ST-8",
+            "actor": "system",
+            "action": "결과 문자가 주민에게 닿지 않는다",
+            "screen": {
+              "not_applicable": "주민에게 보이는 것이 없다."
+            },
+            "data": {
+              "ref": "DATA-2"
+            },
+            "permission": {
+              "not_applicable": "시스템 동작이다."
+            },
+            "time": {
+              "ref": "TIME-2"
+            },
+            "recovery": {
+              "ref": "REC-3"
+            }
+          },
+          {
+            "id": "TR-12",
+            "from": "ST-7",
+            "to": "ST-3",
+            "actor": "user",
+            "action": "남아 있는 입력으로 다시 신청 버튼을 눌러 저장된다",
+            "screen": {
+              "ref": "SCR-2"
+            },
+            "data": {
+              "ref": "DATA-1"
+            },
+            "permission": {
+              "ref": "PERM-1"
+            },
+            "time": {
+              "ref": "TIME-1"
+            },
+            "recovery": {
+              "ref": "REC-2"
+            }
+          },
+          {
+            "id": "TR-13",
+            "from": "ST-7",
+            "to": "ST-14",
+            "actor": "system",
+            "action": "다시 눌러도 저장되지 않는다",
+            "screen": {
+              "ref": "SCR-6"
+            },
+            "data": {
+              "ref": "DATA-1"
+            },
+            "permission": {
+              "not_applicable": "시스템 동작이다."
+            },
+            "time": {
+              "ref": "TIME-1"
+            },
+            "recovery": {
+              "ref": "REC-2"
+            }
+          }
+        ]
+      },
+      {
+        "id": "TASK-2",
+        "name": "대여 기간 연장",
+        "goal": "공구를 빌린 주민이 반납일 전에 한 번 연장한다.",
+        "user_conditions": [
+          "UC-1"
+        ],
+        "requirements": [
+          "REQ-5"
+        ],
+        "start": "ST-9",
+        "done": [
+          "ST-10"
+        ],
+        "states": [
+          {
+            "id": "ST-9",
+            "name": "공구를 받은 뒤 연장 화면을 엶",
+            "kind": "start"
+          },
+          {
+            "id": "ST-10",
+            "name": "연장됨",
+            "kind": "done"
+          },
+          {
+            "id": "ST-11",
+            "name": "다음 예약자가 있어 연장할 수 없음",
+            "kind": "failure",
+            "end": {
+              "reason": "다음 예약자가 있으면 연장할 수 없다는 규칙에 따른 끝이다.",
+              "basis": [
+                "EX-21",
+                "DEC-7"
+              ]
+            }
+          }
+        ],
+        "transitions": [
+          {
+            "id": "TR-9",
+            "from": "ST-9",
+            "to": "ST-10",
+            "actor": "user",
+            "action": "연장을 신청한다",
+            "screen": {
+              "ref": "SCR-5"
+            },
+            "data": {
+              "ref": "DATA-4"
+            },
+            "permission": {
+              "ref": "PERM-3"
+            },
+            "time": {
+              "ref": "TIME-1"
+            },
+            "recovery": {
+              "not_applicable": "연장은 한 번뿐이라 다시 할 동작이 없다."
+            }
+          },
+          {
+            "id": "TR-10",
+            "from": "ST-9",
+            "to": "ST-11",
+            "actor": "system",
+            "action": "다음 예약자가 있어 연장 버튼 대신 안내를 보여 준다",
+            "screen": {
+              "ref": "SCR-5"
+            },
+            "data": {
+              "ref": "DATA-4"
+            },
+            "permission": {
+              "not_applicable": "시스템 동작이다."
+            },
+            "time": {
+              "ref": "TIME-1"
+            },
+            "recovery": {
+              "not_applicable": "규칙상 연장할 수 없다."
+            }
+          }
+        ]
+      },
+      {
+        "id": "TASK-3",
+        "name": "봉사자가 신청을 확인하고 결정하기",
+        "goal": "봉사자가 신청마다 승인하거나 사유를 적어 거절한다.",
+        "user_conditions": [
+          "UC-3"
+        ],
+        "requirements": [
+          "REQ-2",
+          "REQ-7"
+        ],
+        "start": "ST-12",
+        "done": [
+          "ST-13"
+        ],
+        "states": [
+          {
+            "id": "ST-12",
+            "name": "신청 목록을 엶",
+            "kind": "start"
+          },
+          {
+            "id": "ST-13",
+            "name": "승인 또는 거절을 보냄",
+            "kind": "done"
+          }
+        ],
+        "transitions": [
+          {
+            "id": "TR-11",
+            "from": "ST-12",
+            "to": "ST-13",
+            "actor": "user",
+            "action": "신청마다 승인하거나 사유를 적어 거절한다",
+            "screen": {
+              "ref": "SCR-3"
+            },
+            "data": {
+              "ref": "DATA-1"
+            },
+            "permission": {
+              "ref": "PERM-2"
+            },
+            "time": {
+              "ref": "TIME-1"
+            },
+            "recovery": {
+              "ref": "REC-4"
+            }
+          }
+        ]
+      }
+    ],
+    "predictions": [
+      {
+        "id": "XP-1",
+        "task": "TASK-1",
+        "user_condition": "UC-1",
+        "path": [
+          "TR-1",
+          "TR-2"
+        ],
+        "scene": "주민이 공구와 날짜를 고르고 이름과 번호를 넣어 신청합니다. 제안대로라면 화면에 \"승인 대기\"와 결과가 문자로 온다는 안내가 보입니다.",
+        "detail": {
+          "situation": "휴대폰으로 처음 신청하는 주민",
+          "action": "공구, 날짜, 이름, 번호를 넣고 신청 버튼을 누른다",
+          "visible_response": "\"승인 대기\"와 결과는 문자로 온다는 안내",
+          "hidden_behavior": "신청이 저장되고 봉사자 목록에 올라간다",
+          "wait": "승인까지의 시간은 화면에 보이지 않는다",
+          "next_actions": "화면을 닫고 문자를 기다린다",
+          "result": "신청이 접수되었다",
+          "verify": "신청 직후 화면 문구를 확인한다"
+        },
+        "evidence": [
+          "SCR-1",
+          "SCR-2",
+          "DATA-1",
+          "PERM-1",
+          "DEC-4"
+        ],
+        "evidence_level": "derived",
+        "intent": {
+          "refs": [
+            "REQ-1",
+            "REQ-8"
+          ],
+          "verdict": "met"
+        }
+      },
+      {
+        "id": "XP-2",
+        "task": "TASK-1",
+        "user_condition": "UC-1",
+        "path": [
+          "TR-1",
+          "TR-2",
+          "TR-4"
+        ],
+        "scene": "금요일 저녁에 신청하면 봉사자가 주말에 활동하지 않아 월요일 이후에 문자가 올 수 있습니다. 대기 화면은 걸리는 시간을 알려 주지 않습니다.",
+        "detail": {
+          "situation": "금요일 저녁에 신청한 주민",
+          "action": "신청한 뒤 기다린다",
+          "visible_response": "\"승인 대기\" 뒤로는 화면 변화가 없다",
+          "hidden_behavior": "봉사자가 나오는 날 신청을 확인한다",
+          "wait": "보통 하루로 적혀 있지만 확인되지 않았고 주말이 끼면 길어질 수 있다",
+          "next_actions": "문자를 기다리는 것 말고 할 수 있는 일이 없다",
+          "result": "승인 문자가 온다",
+          "verify": "주말을 포함해 신청부터 결과 문자까지 걸린 시간을 기록한다 (HYP-1)"
+        },
+        "evidence": [
+          "SCR-2",
+          "TIME-2",
+          "PERM-2",
+          "DEC-4"
+        ],
+        "evidence_level": "hypothesis",
+        "hypotheses": [
+          "HYP-1"
+        ],
+        "intent": {
+          "refs": [
+            "REQ-3",
+            "EX-11"
+          ],
+          "verdict": "unknown"
+        }
+      },
+      {
+        "id": "XP-3",
+        "task": "TASK-1",
+        "user_condition": "UC-1",
+        "path": [
+          "TR-1",
+          "TR-3",
+          "TR-12"
+        ],
+        "scene": "신청을 저장하지 못해도 입력한 내용이 그대로 남고 다시 신청 버튼이 보입니다. 다시 눌러도 안 되면 전화로 신청하라는 안내가 보입니다.",
+        "detail": {
+          "situation": "신청 버튼을 누른 주민",
+          "action": "신청 버튼을 누른다",
+          "visible_response": "저장하지 못했다는 안내, 입력한 내용, 다시 신청 버튼",
+          "hidden_behavior": "저장에 실패하고 입력은 화면에 남는다",
+          "wait": "없음",
+          "next_actions": "다시 신청 버튼을 누른다. 다시 눌러도 안 되면 전화로 신청한다",
+          "result": "다시 눌러 저장되면 승인 대기로 간다",
+          "verify": "저장을 일부러 실패시켜 입력이 남는지와 전화 안내가 보이는지 본다"
+        },
+        "evidence": [
+          "SCR-6",
+          "REC-2",
+          "DEC-16"
+        ],
+        "evidence_level": "derived",
+        "intent": {
+          "refs": [
+            "REQ-1"
+          ],
+          "verdict": "met"
+        }
+      },
+      {
+        "id": "XP-4",
+        "task": "TASK-1",
+        "user_condition": "UC-1",
+        "path": [
+          "TR-1"
+        ],
+        "scene": "안전 교육을 받은 주민이 목록 위 칸에 휴대폰 번호를 넣으면 전동 드릴이 보입니다. 번호를 넣지 않거나 명단에 없는 번호면 전동 공구는 보이지 않습니다. 명단을 서비스에 넣는 방법은 정해지지 않았습니다.",
+        "detail": {
+          "situation": "안전 교육을 받은 주민",
+          "action": "목록 위 칸에 휴대폰 번호를 넣고 전동 드릴을 찾는다",
+          "visible_response": "번호가 명단에 있으면 전동 공구가 목록에 보인다",
+          "hidden_behavior": "넣은 번호를 안전 교육 명단과 대조한다",
+          "wait": "없음",
+          "next_actions": "드릴을 고르고 날짜를 고른다",
+          "result": "명단이 서비스에 들어와 있으면 교육을 받은 주민만 전동 공구를 빌린다",
+          "verify": "명단에 있는 번호와 없는 번호로 목록을 열어 전동 공구가 보이는지 본다"
+        },
+        "evidence": [
+          "SCR-1",
+          "DATA-3",
+          "DEC-15"
+        ],
+        "evidence_level": "hypothesis",
+        "hypotheses": [
+          "OPEN-8"
+        ],
+        "intent": {
+          "refs": [
+            "REQ-6",
+            "EX-23"
+          ],
+          "verdict": "unknown"
+        }
+      },
+      {
+        "id": "XP-5",
+        "task": "TASK-1",
+        "user_condition": "UC-1",
+        "path": [
+          "TR-1",
+          "TR-2",
+          "TR-8"
+        ],
+        "scene": "번호를 잘못 적었거나 문자를 받지 못하면, 주민은 결과를 확인할 다른 경로가 없습니다.",
+        "detail": {
+          "situation": "번호를 잘못 적은 주민",
+          "action": "신청하고 기다린다",
+          "visible_response": "\"승인 대기\" 뒤로 아무것도 오지 않는다",
+          "hidden_behavior": "결과 문자가 닿지 않는다",
+          "wait": "끝을 알 수 없다",
+          "next_actions": "전화로 문의하는 것 말고 없다",
+          "result": "승인되어도 주민은 모른다",
+          "verify": "잘못된 번호로 신청해 결과 문자를 보내 본다"
+        },
+        "evidence": [
+          "DATA-2",
+          "REC-3"
+        ],
+        "evidence_level": "hypothesis",
+        "hypotheses": [
+          "OPEN-5"
+        ],
+        "intent": {
+          "refs": [
+            "REQ-3",
+            "EX-8"
+          ],
+          "verdict": "mismatch",
+          "mismatch": "MIS-2"
+        }
+      },
+      {
+        "id": "XP-6",
+        "task": "TASK-1",
+        "user_condition": "UC-1",
+        "path": [
+          "TR-1",
+          "TR-2",
+          "TR-5",
+          "TR-6"
+        ],
+        "scene": "거절되면 사유가 담긴 문자가 옵니다. 다른 날짜가 가능하면 결과 화면에서 다시 신청할 수 있습니다. 결과 화면을 문자 링크로 여는 것은 제안입니다.",
+        "detail": {
+          "situation": "거절된 주민",
+          "action": "문자의 링크를 열고 다시 신청 버튼을 누른다",
+          "visible_response": "결과 화면과 다시 신청 버튼",
+          "hidden_behavior": "봉사자가 사유를 적어 거절했다",
+          "wait": "승인 대기 시간과 같다 (HYP-1)",
+          "next_actions": "다른 날짜로 다시 신청한다",
+          "result": "새 신청을 시작한다",
+          "verify": "거절 문자 링크로 결과 화면을 열어 버튼 표시 조건을 확인한다"
+        },
+        "evidence": [
+          "SCR-4",
+          "REC-1",
+          "DEC-5",
+          "DEC-11"
+        ],
+        "evidence_level": "hypothesis",
+        "hypotheses": [
+          "HYP-1"
+        ],
+        "intent": {
+          "refs": [
+            "REQ-7"
+          ],
+          "verdict": "met"
+        }
+      },
+      {
+        "id": "XP-7",
+        "task": "TASK-2",
+        "user_condition": "UC-1",
+        "path": [
+          "TR-9"
+        ],
+        "scene": "공구를 받은 뒤 연장 화면에서 한 번 연장을 신청합니다. 승인 문자의 링크로 이 화면을 여는 방법은 제안이고, 며칠이 늘어나는지는 정해지지 않았습니다.",
+        "detail": {
+          "situation": "공구를 빌린 주민",
+          "action": "연장 화면을 열고 연장을 신청한다",
+          "visible_response": "연장 화면",
+          "hidden_behavior": "대여 기간이 바뀐다",
+          "wait": "없음",
+          "next_actions": "없음 (연장은 한 번)",
+          "result": "연장되었다",
+          "verify": "연장 기간을 정한 뒤 화면 문구를 확인한다 (OPEN-4)"
+        },
+        "evidence": [
+          "SCR-5",
+          "DATA-4",
+          "PERM-3",
+          "DEC-7"
+        ],
+        "evidence_level": "hypothesis",
+        "hypotheses": [
+          "OPEN-4"
+        ],
+        "intent": {
+          "refs": [
+            "REQ-5"
+          ],
+          "verdict": "met"
+        }
+      },
+      {
+        "id": "XP-8",
+        "task": "TASK-3",
+        "user_condition": "UC-3",
+        "path": [
+          "TR-11"
+        ],
+        "scene": "봉사자가 신청 목록에서 승인하거나 사유를 적어 거절합니다. 보낸 결정을 취소할 수 있는지는 정해지지 않았습니다.",
+        "detail": {
+          "situation": "신청 목록을 연 봉사자",
+          "action": "승인하거나 사유를 적어 거절한다",
+          "visible_response": "신청 목록의 상태가 바뀐다",
+          "hidden_behavior": "결과 문자가 간다",
+          "wait": "없음",
+          "next_actions": "다음 신청을 본다",
+          "result": "결정이 주민에게 간다",
+          "verify": "승인과 거절을 각각 눌러 문자 내용을 확인하고, 취소 방식을 정한 뒤 다시 확인한다 (OPEN-6)"
+        },
+        "evidence": [
+          "SCR-3",
+          "PERM-2",
+          "REC-4",
+          "DEC-2"
+        ],
+        "evidence_level": "hypothesis",
+        "intent": {
+          "refs": [
+            "REQ-2"
+          ],
+          "verdict": "met"
+        },
+        "hypotheses": [
+          "OPEN-6"
+        ]
+      },
+      {
+        "id": "XP-9",
+        "task": "TASK-1",
+        "user_condition": "UC-2",
+        "path": [
+          "TR-1",
+          "TR-2"
+        ],
+        "scene": "컴퓨터로 신청하는 주민도 같은 순서로 신청하고 같은 \"승인 대기\" 화면을 봅니다.",
+        "detail": {
+          "situation": "컴퓨터로 신청하는 주민",
+          "action": "공구, 날짜, 이름, 번호를 넣고 신청한다",
+          "visible_response": "\"승인 대기\" 화면",
+          "hidden_behavior": "신청이 저장된다",
+          "wait": "승인까지의 시간은 보이지 않는다",
+          "next_actions": "문자를 기다린다",
+          "result": "신청이 접수되었다",
+          "verify": "컴퓨터 화면에서 신청 흐름을 끝까지 실행한다"
+        },
+        "evidence": [
+          "SCR-1",
+          "SCR-2",
+          "PERM-1"
+        ],
+        "evidence_level": "derived",
+        "intent": {
+          "refs": [
+            "REQ-1"
+          ],
+          "verdict": "met"
+        }
+      }
+    ],
+    "mismatches": [
+      {
+        "id": "MIS-1",
+        "kind": "blank",
+        "cause": "requirement",
+        "severity": "critical",
+        "intent_refs": [
+          "REQ-1"
+        ],
+        "predictions": [
+          "XP-3"
+        ],
+        "basis": "신청 저장에 실패했을 때의 동작이 어느 자료에도 없다.",
+        "scope": [
+          "TASK-1"
+        ],
+        "status": "resolved",
+        "handling": {
+          "planning": {
+            "open_item": "OPEN-1"
+          }
+        },
+        "resolved_by": "DEC-16"
+      },
+      {
+        "id": "MIS-2",
+        "kind": "blank",
+        "cause": "requirement",
+        "severity": "critical",
+        "intent_refs": [
+          "REQ-3",
+          "EX-8"
+        ],
+        "predictions": [
+          "XP-5"
+        ],
+        "basis": "계정이 없어 결과가 주민에게 닿는 경로가 문자 하나뿐이다 (CON-1). 문자가 닿지 않으면 주민이 결과를 알 방법이 없다.",
+        "scope": [
+          "TASK-1"
+        ],
+        "status": "open",
+        "handling": {
+          "planning": {
+            "open_item": "OPEN-5"
+          }
+        }
+      },
+      {
+        "id": "MIS-3",
+        "kind": "blank",
+        "cause": "design",
+        "severity": "critical",
+        "intent_refs": [
+          "REQ-6",
+          "EX-23"
+        ],
+        "predictions": [
+          "XP-4"
+        ],
+        "basis": "화면 순서(DEC-1)상 공구 목록이 주민 확인보다 앞에 있어서, 전동 공구를 숨기는 명단 대조(DEC-9)를 할 시점이 없다.",
+        "scope": [
+          "TASK-1"
+        ],
+        "status": "resolved",
+        "handling": {
+          "planning": {
+            "open_item": "OPEN-3"
+          }
+        },
+        "resolved_by": "DEC-15"
+      }
+    ],
+    "observations": []
+  },
+  "picture": {
+    "facts": [
+      {
+        "label": "무료 대여",
+        "refs": [
+          "EX-29"
+        ]
+      },
+      {
+        "label": "회원 가입 없음",
+        "refs": [
+          "EX-12",
+          "DEC-8"
+        ]
+      },
+      {
+        "label": "결제 없음",
+        "refs": [
+          "EX-13",
+          "DEC-8"
+        ]
+      },
+      {
+        "label": "대부분 휴대폰으로 신청",
+        "refs": [
+          "EX-3"
+        ]
+      },
+      {
+        "label": "한 번에 최대 7일",
+        "refs": [
+          "EX-9",
+          "DEC-6"
+        ]
+      },
+      {
+        "label": "연장은 한 번만",
+        "refs": [
+          "EX-10",
+          "DEC-7"
+        ]
+      }
+    ],
+    "summaries": {
+      "service_flow": [
+        {
+          "text": "주민이 공구와 날짜를 고르고 이름과 번호를 넣어 신청합니다.",
+          "refs": [
+            "EX-5",
+            "EX-6"
+          ]
+        },
+        {
+          "text": "봉사자가 승인하면 문자로 안내받고, 거절되면 사유를 문자로 받습니다.",
+          "refs": [
+            "EX-7",
+            "EX-8",
+            "EX-18"
+          ]
+        }
+      ],
+      "structure": [
+        {
+          "text": "신청 화면, 봉사자 확인 목록, 신청 기록, 결과 문자로 만듭니다.",
+          "refs": [
+            "DEC-1",
+            "DEC-2",
+            "DEC-3"
+          ]
+        },
+        {
+          "text": "승인 대기 화면과 연장 링크 같은 항목은 제안이라 확인이 필요합니다.",
+          "refs": [
+            "DEC-4",
+            "DEC-10"
+          ]
+        }
+      ],
+      "data_flows": [
+        {
+          "text": "신청 내용은 신청 기록에 저장되고 봉사자가 목록으로 봅니다.",
+          "refs": [
+            "DEC-1",
+            "DEC-2"
+          ]
+        },
+        {
+          "text": "결과는 문자로 가며, 신청 기록의 보존 기간은 정해지지 않았습니다.",
+          "refs": [
+            "DEC-3",
+            "OPEN-7"
+          ]
+        }
+      ],
+      "intent_links": [
+        {
+          "text": "전동 공구는 목록 위 번호로 숨기지만, 명단을 넣는 방법은 미정입니다.",
+          "refs": [
+            "DEC-15",
+            "OPEN-8"
+          ]
+        },
+        {
+          "text": "문자가 닿지 않을 때 주민이 겪는 일은 아직 정해지지 않았습니다.",
+          "refs": [
+            "OPEN-5"
+          ]
+        }
+      ]
+    },
+    "service_flow": {
+      "lanes": [
+        {
+          "id": "LANE-1",
+          "label": "주민",
+          "user_types": [
+            "UT-1",
+            "UT-2"
+          ]
+        },
+        {
+          "id": "LANE-2",
+          "label": "서비스",
+          "system": true
+        },
+        {
+          "id": "LANE-3",
+          "label": "자원봉사자",
+          "user_types": [
+            "UT-3"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "id": "STEP-2",
+          "lane": "LANE-1",
+          "kind": "start",
+          "label": "공구와 날짜 고르기",
+          "refs": [
+            "ST-1",
+            "TR-1",
+            "DEC-1",
+            "DEC-6",
+            "DEC-9",
+            "EX-5",
+            "DEC-15"
+          ]
+        },
+        {
+          "id": "STEP-3",
+          "lane": "LANE-1",
+          "kind": "action",
+          "label": "이름, 번호 넣고 신청",
+          "refs": [
+            "TR-2",
+            "DEC-1",
+            "EX-6"
+          ]
+        },
+        {
+          "id": "STEP-4",
+          "lane": "LANE-2",
+          "kind": "action",
+          "label": "신청 저장",
+          "refs": [
+            "TR-2",
+            "TR-3",
+            "DEC-1",
+            "DEC-16"
+          ]
+        },
+        {
+          "id": "STEP-5",
+          "lane": "LANE-1",
+          "kind": "wait",
+          "label": "승인 대기",
+          "refs": [
+            "ST-3",
+            "DEC-4"
+          ],
+          "empty": {
+            "storage": [
+              "OPEN-14"
+            ]
+          }
+        },
+        {
+          "id": "STEP-6",
+          "lane": "LANE-3",
+          "kind": "decision",
+          "label": "승인할지 판단",
+          "refs": [
+            "TR-11",
+            "TR-4",
+            "TR-5",
+            "TR-7",
+            "DEC-2",
+            "EX-7"
+          ],
+          "criterion": [
+            "DEC-2"
+          ]
+        },
+        {
+          "id": "STEP-7",
+          "lane": "LANE-2",
+          "kind": "action",
+          "label": "승인 문자 발송",
+          "refs": [
+            "TR-4",
+            "DEC-3",
+            "EX-8"
+          ]
+        },
+        {
+          "id": "STEP-8",
+          "lane": "LANE-1",
+          "kind": "outside",
+          "label": "공구 받으러 옴",
+          "refs": [
+            "EX-8"
+          ]
+        },
+        {
+          "id": "STEP-9",
+          "lane": "LANE-1",
+          "kind": "end",
+          "label": "공구를 받음",
+          "refs": [
+            "EX-8"
+          ],
+          "notify": [
+            "OPEN-13"
+          ],
+          "empty": {
+            "screens": [
+              "OPEN-13"
+            ],
+            "rules": [
+              "OPEN-13"
+            ],
+            "storage": [
+              "OPEN-13"
+            ],
+            "notices": [
+              "OPEN-13"
+            ]
+          }
+        },
+        {
+          "id": "STEP-10",
+          "lane": "LANE-2",
+          "kind": "decision",
+          "label": "거절 사유 문자 발송",
+          "refs": [
+            "TR-5",
+            "DEC-3",
+            "DEC-11",
+            "EX-18"
+          ],
+          "criterion": [
+            "OPEN-11"
+          ]
+        },
+        {
+          "id": "STEP-12",
+          "lane": "LANE-1",
+          "kind": "end",
+          "label": "대여 못 하고 끝남",
+          "refs": [
+            "ST-6",
+            "TR-7",
+            "DEC-5",
+            "EX-19"
+          ],
+          "empty": {
+            "storage": [
+              "OPEN-14"
+            ]
+          }
+        },
+        {
+          "id": "STEP-11",
+          "lane": "LANE-1",
+          "kind": "decision",
+          "label": "연장 신청",
+          "refs": [
+            "TASK-2",
+            "TR-9",
+            "TR-10",
+            "DEC-7",
+            "EX-20"
+          ],
+          "criterion": [
+            "OPEN-12"
+          ]
+        },
+        {
+          "id": "STEP-13",
+          "lane": "LANE-1",
+          "kind": "end",
+          "label": "연장됨",
+          "refs": [
+            "ST-10",
+            "TR-9",
+            "DEC-7"
+          ]
+        },
+        {
+          "id": "STEP-14",
+          "lane": "LANE-1",
+          "kind": "end",
+          "label": "연장할 수 없음",
+          "refs": [
+            "ST-11",
+            "TR-10",
+            "DEC-7",
+            "EX-21"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "id": "FLOW-2",
+          "from": "STEP-2",
+          "to": "STEP-3",
+          "kind": "main"
+        },
+        {
+          "id": "FLOW-3",
+          "from": "STEP-3",
+          "to": "STEP-4",
+          "kind": "main"
+        },
+        {
+          "id": "FLOW-4",
+          "from": "STEP-4",
+          "to": "STEP-5",
+          "kind": "main"
+        },
+        {
+          "id": "FLOW-5",
+          "from": "STEP-5",
+          "to": "STEP-6",
+          "kind": "main"
+        },
+        {
+          "id": "FLOW-6",
+          "from": "STEP-6",
+          "to": "STEP-7",
+          "kind": "main",
+          "label": "승인"
+        },
+        {
+          "id": "FLOW-7",
+          "from": "STEP-7",
+          "to": "STEP-8",
+          "kind": "main"
+        },
+        {
+          "id": "FLOW-8",
+          "from": "STEP-8",
+          "to": "STEP-9",
+          "kind": "main"
+        },
+        {
+          "id": "FLOW-9",
+          "from": "STEP-6",
+          "to": "STEP-10",
+          "kind": "branch",
+          "label": "거절"
+        },
+        {
+          "id": "FLOW-10",
+          "from": "STEP-10",
+          "to": "STEP-2",
+          "kind": "return",
+          "label": "다른 날짜가 가능할 때",
+          "refs": [
+            "TR-6",
+            "DEC-5"
+          ]
+        },
+        {
+          "id": "FLOW-12",
+          "from": "STEP-10",
+          "to": "STEP-12",
+          "kind": "branch",
+          "label": "다른 날짜가 없을 때",
+          "refs": [
+            "TR-7",
+            "DEC-5"
+          ]
+        },
+        {
+          "id": "FLOW-11",
+          "from": "STEP-9",
+          "to": "STEP-11",
+          "kind": "branch",
+          "label": "연장하려면",
+          "refs": [
+            "DEC-10",
+            "TR-9"
+          ]
+        },
+        {
+          "id": "FLOW-13",
+          "from": "STEP-11",
+          "to": "STEP-13",
+          "kind": "branch",
+          "label": "다음 예약자가 없을 때",
+          "refs": [
+            "TR-9",
+            "DEC-7"
+          ]
+        },
+        {
+          "id": "FLOW-14",
+          "from": "STEP-11",
+          "to": "STEP-14",
+          "kind": "branch",
+          "label": "다음 예약자가 있을 때",
+          "refs": [
+            "TR-10",
+            "EX-21"
+          ]
+        }
+      ]
+    },
+    "structure": {
+      "ui": [
+        {
+          "id": "PART-1",
+          "label": "주민 신청 화면",
+          "status": "decided",
+          "refs": [
+            "SCR-1",
+            "DEC-1",
+            "DEC-9"
+          ]
+        },
+        {
+          "id": "PART-2",
+          "label": "승인 대기 화면",
+          "status": "proposed",
+          "refs": [
+            "SCR-2",
+            "DEC-4"
+          ]
+        },
+        {
+          "id": "PART-3",
+          "label": "결과 화면, 다시 신청 버튼",
+          "status": "decided",
+          "refs": [
+            "SCR-4",
+            "DEC-5"
+          ]
+        },
+        {
+          "id": "PART-4",
+          "label": "연장 화면",
+          "status": "decided",
+          "refs": [
+            "SCR-5",
+            "DEC-7"
+          ]
+        },
+        {
+          "id": "PART-5",
+          "label": "봉사자 확인 목록",
+          "status": "decided",
+          "refs": [
+            "SCR-3",
+            "DEC-2"
+          ]
+        },
+        {
+          "id": "PART-21",
+          "label": "빠진 칸을 칸 옆에 표시",
+          "status": "proposed",
+          "refs": [
+            "SCR-1",
+            "DEC-13"
+          ]
+        },
+        {
+          "id": "PART-6",
+          "label": "저장 실패 화면, 입력을 남기고 다시 신청",
+          "status": "decided",
+          "refs": [
+            "SCR-6",
+            "DEC-16"
+          ]
+        }
+      ],
+      "design": [
+        {
+          "id": "PART-7",
+          "label": "신청 화면과 결과 화면의 시각 디자인",
+          "status": "decided",
+          "refs": [
+            "HAND-1"
+          ]
+        },
+        {
+          "id": "PART-8",
+          "label": "표시 규칙(색, 글자 크기)",
+          "status": "proposed",
+          "refs": [
+            "DEC-14"
+          ]
+        }
+      ],
+      "structure": [
+        {
+          "id": "PART-9",
+          "label": "공구, 날짜, 연락처 순서로 신청",
+          "status": "decided",
+          "refs": [
+            "DEC-1"
+          ]
+        },
+        {
+          "id": "PART-10",
+          "label": "대여는 최대 7일",
+          "status": "decided",
+          "refs": [
+            "DEC-6"
+          ]
+        },
+        {
+          "id": "PART-11",
+          "label": "연장은 한 번, 다음 예약이 있으면 불가",
+          "status": "decided",
+          "refs": [
+            "DEC-7"
+          ]
+        },
+        {
+          "id": "PART-12",
+          "label": "전동 공구는 교육 명단의 주민에게만",
+          "status": "decided",
+          "refs": [
+            "DEC-9"
+          ]
+        },
+        {
+          "id": "PART-13",
+          "label": "회원 가입과 결제 없음",
+          "status": "decided",
+          "refs": [
+            "DEC-8"
+          ]
+        },
+        {
+          "id": "PART-22",
+          "label": "로그인 화면 없음",
+          "status": "proposed",
+          "refs": [
+            "DEC-12"
+          ]
+        },
+        {
+          "id": "PART-23",
+          "label": "연장 신청은 승인 문자의 링크로",
+          "status": "proposed",
+          "refs": [
+            "DEC-10"
+          ]
+        },
+        {
+          "id": "PART-24",
+          "label": "거절 문자에 결과 화면 링크",
+          "status": "proposed",
+          "refs": [
+            "DEC-11"
+          ]
+        },
+        {
+          "id": "PART-14",
+          "label": "목록 위 휴대폰 번호로 명단 대조",
+          "status": "decided",
+          "refs": [
+            "DEC-15"
+          ]
+        },
+        {
+          "id": "PART-15",
+          "label": "같은 신청이 두 번 올 때",
+          "status": "open",
+          "refs": [
+            "OPEN-2"
+          ]
+        },
+        {
+          "id": "PART-16",
+          "label": "연장으로 늘어나는 기간",
+          "status": "open",
+          "refs": [
+            "OPEN-4"
+          ]
+        },
+        {
+          "id": "PART-25",
+          "label": "보낸 결정을 취소할 수 있는지",
+          "status": "open",
+          "refs": [
+            "OPEN-6"
+          ]
+        }
+      ],
+      "backend": [
+        {
+          "id": "PART-17",
+          "label": "신청 기록",
+          "status": "decided",
+          "refs": [
+            "DATA-1",
+            "DEC-1"
+          ],
+          "kind": "store",
+          "retention": {
+            "text": "undecided",
+            "refs": [
+              "OPEN-7"
+            ]
+          }
+        },
+        {
+          "id": "PART-18",
+          "label": "안전 교육 명단, 봉사자가 가짐",
+          "status": "open",
+          "refs": [
+            "DATA-3",
+            "EX-22",
+            "OPEN-8"
+          ]
+        },
+        {
+          "id": "PART-19",
+          "label": "결과 문자 발송",
+          "status": "decided",
+          "refs": [
+            "DATA-2",
+            "DEC-3"
+          ]
+        },
+        {
+          "id": "PART-20",
+          "label": "문자가 닿지 않을 때의 경로",
+          "status": "open",
+          "refs": [
+            "OPEN-5"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "from": "ui",
+          "to": "backend",
+          "label": "신청과 결정을 저장",
+          "refs": [
+            "DEC-1",
+            "DEC-2",
+            "TR-2"
+          ]
+        },
+        {
+          "from": "backend",
+          "to": "ui",
+          "label": "결과 화면에 결과를 보여 줌",
+          "refs": [
+            "DEC-5"
+          ]
+        },
+        {
+          "from": "structure",
+          "to": "ui",
+          "label": "화면 순서와 고를 수 있는 범위",
+          "refs": [
+            "DEC-1",
+            "DEC-6",
+            "DEC-9"
+          ]
+        },
+        {
+          "from": "structure",
+          "to": "backend",
+          "label": "명단 대조와 연장 규칙",
+          "refs": [
+            "DEC-9",
+            "DEC-7"
+          ]
+        },
+        {
+          "from": "design",
+          "to": "ui",
+          "label": "시각 디자인 인계",
+          "refs": [
+            "HAND-1"
+          ]
+        }
+      ]
+    },
+    "channels": [
+      {
+        "id": "CH-1",
+        "label": "문자",
+        "refs": [
+          "EX-8",
+          "DEC-3"
+        ]
+      }
+    ],
+    "data_flows": [
+      {
+        "id": "MOVE-1",
+        "from": "LANE-1",
+        "to": "PART-17",
+        "label": "이름, 휴대폰 번호, 공구, 날짜",
+        "refs": [
+          "DEC-1",
+          "TR-2",
+          "EX-6"
+        ],
+        "data": "DATA-1"
+      },
+      {
+        "id": "MOVE-2",
+        "from": "PART-18",
+        "to": "LANE-1",
+        "label": "전동 공구를 보여 줄지",
+        "refs": [
+          "DEC-9",
+          "DEC-15",
+          "OPEN-8"
+        ],
+        "data": "DATA-3"
+      },
+      {
+        "id": "MOVE-3",
+        "from": "PART-17",
+        "to": "LANE-3",
+        "label": "신청 목록",
+        "refs": [
+          "DEC-2",
+          "TR-11"
+        ],
+        "data": "DATA-1"
+      },
+      {
+        "id": "MOVE-4",
+        "from": "LANE-3",
+        "to": "PART-17",
+        "label": "승인 또는 거절, 거절 사유",
+        "refs": [
+          "DEC-2",
+          "TR-11"
+        ],
+        "data": "DATA-1"
+      },
+      {
+        "id": "MOVE-5",
+        "from": "PART-17",
+        "to": "PART-19",
+        "label": "결과와 휴대폰 번호",
+        "refs": [
+          "DEC-3"
+        ],
+        "data": "DATA-2"
+      },
+      {
+        "id": "MOVE-6",
+        "from": "PART-19",
+        "to": "CH-1",
+        "label": "결과 문자, 거절이면 사유",
+        "refs": [
+          "DEC-3"
+        ],
+        "data": "DATA-2"
+      },
+      {
+        "id": "MOVE-7",
+        "from": "CH-1",
+        "to": "LANE-1",
+        "label": "결과 문자",
+        "refs": [
+          "DEC-3",
+          "EX-8"
+        ],
+        "data": "DATA-2"
+      },
+      {
+        "id": "MOVE-8",
+        "from": "LANE-1",
+        "to": "PART-17",
+        "label": "연장 신청",
+        "refs": [
+          "DEC-7",
+          "TR-9"
+        ],
+        "data": "DATA-4"
+      }
+    ],
+    "intent_links": [
+      {
+        "id": "LINE-1",
+        "intent": {
+          "label": "온라인으로 공구와 날짜를 골라 신청",
+          "refs": [
+            "REQ-1"
+          ]
+        },
+        "rule": {
+          "label": "공구, 날짜, 연락처 순서로 신청",
+          "refs": [
+            "DEC-1"
+          ]
+        },
+        "experience": {
+          "label": "휴대폰과 컴퓨터에서 같은 순서로 신청함",
+          "refs": [
+            "XP-1",
+            "XP-9"
+          ]
+        },
+        "alignment": "aligned",
+        "note": "휴대폰과 컴퓨터 모두 같은 순서로 신청합니다.",
+        "refs": []
+      },
+      {
+        "id": "LINE-2",
+        "intent": {
+          "label": "교육을 받지 않은 주민은 전동 공구를 못 봄",
+          "refs": [
+            "REQ-6"
+          ]
+        },
+        "rule": {
+          "label": "목록 위 번호가 명단에 있을 때만 전동 공구를 보여 줌",
+          "refs": [
+            "DEC-9",
+            "DEC-15"
+          ]
+        },
+        "experience": {
+          "label": "명단에 있는 번호를 넣으면 전동 공구가 보임",
+          "refs": [
+            "XP-4"
+          ]
+        },
+        "alignment": "blank",
+        "note": "명단과 대조하는 방법은 정했지만, 명단을 서비스에 넣는 방법은 정해지지 않았습니다.",
+        "refs": [
+          "OPEN-8"
+        ]
+      },
+      {
+        "id": "LINE-3",
+        "intent": {
+          "label": "승인되면 문자로 안내를 받음",
+          "refs": [
+            "REQ-3"
+          ]
+        },
+        "rule": {
+          "label": "적어 둔 번호로 결과 문자를 보냄",
+          "refs": [
+            "DEC-3",
+            "CON-1"
+          ]
+        },
+        "experience": {
+          "label": "문자가 닿지 않으면 결과를 알 길이 없음",
+          "refs": [
+            "XP-5"
+          ]
+        },
+        "alignment": "blank",
+        "note": "결과가 주민에게 닿는 경로가 문자 하나이고, 닿지 않을 때의 경로는 정해지지 않았습니다.",
+        "refs": [
+          "MIS-2",
+          "OPEN-5"
+        ]
+      },
+      {
+        "id": "LINE-4",
+        "intent": {
+          "label": "이름과 번호를 넣고 신청",
+          "refs": [
+            "REQ-1"
+          ]
+        },
+        "rule": {
+          "label": "입력을 남기고 다시 신청, 안 되면 전화 안내",
+          "refs": [
+            "DEC-16"
+          ]
+        },
+        "experience": {
+          "label": "저장에 실패해도 입력이 남고 다시 신청함",
+          "refs": [
+            "XP-3"
+          ]
+        },
+        "alignment": "aligned",
+        "note": "저장에 실패해도 입력이 그대로 남고 다시 신청할 수 있습니다.",
+        "refs": []
+      },
+      {
+        "id": "LINE-5",
+        "intent": {
+          "label": "승인은 보통 하루 안에 끝남",
+          "refs": [
+            "EX-11"
+          ]
+        },
+        "rule": {
+          "label": "승인 대기 화면(제안), 걸리는 시간 안내 없음",
+          "refs": [
+            "DEC-4",
+            "HYP-1"
+          ]
+        },
+        "experience": {
+          "label": "금요일 저녁 신청은 월요일 이후에 문자가 올 수 있음",
+          "refs": [
+            "XP-2"
+          ]
+        },
+        "alignment": "unverified",
+        "note": "하루라는 승인 시간은 확인되지 않았고, 봉사자는 주말에 활동하지 않습니다.",
+        "refs": [
+          "HYP-1"
+        ]
+      },
+      {
+        "id": "LINE-6",
+        "intent": {
+          "label": "거절되면 사유를 문자로 받고 다시 신청",
+          "refs": [
+            "REQ-7"
+          ]
+        },
+        "rule": {
+          "label": "거절 문자에 사유, 가능할 때만 다시 신청 버튼",
+          "refs": [
+            "DEC-3",
+            "DEC-5",
+            "DEC-11"
+          ]
+        },
+        "experience": {
+          "label": "사유를 보고 다른 날짜로 다시 신청",
+          "refs": [
+            "XP-6"
+          ]
+        },
+        "alignment": "unverified",
+        "note": "다시 신청 버튼이 있는 결과 화면을 거절 문자의 링크로 여는 방법은 원문에 없는 제안입니다.",
+        "refs": []
+      },
+      {
+        "id": "LINE-7",
+        "intent": {
+          "label": "연장은 한 번, 주민이 직접 신청",
+          "refs": [
+            "REQ-5"
+          ]
+        },
+        "rule": {
+          "label": "연장은 한 번, 다음 예약이 있으면 불가",
+          "refs": [
+            "DEC-7",
+            "DEC-10",
+            "OPEN-4"
+          ]
+        },
+        "experience": {
+          "label": "한 번 연장하지만 며칠 늘어나는지 모름",
+          "refs": [
+            "XP-7"
+          ]
+        },
+        "alignment": "blank",
+        "note": "늘어나는 기간은 선택이 필요하고, 승인 문자의 링크로 신청하는 방법은 제안입니다.",
+        "refs": [
+          "OPEN-4"
+        ]
+      },
+      {
+        "id": "LINE-8",
+        "intent": {
+          "label": "봉사자가 확인하고 승인하거나 거절",
+          "refs": [
+            "REQ-2"
+          ]
+        },
+        "rule": {
+          "label": "목록에서 승인하거나 사유를 적어 거절",
+          "refs": [
+            "DEC-2"
+          ]
+        },
+        "experience": {
+          "label": "보낸 결정을 취소할 수 있는지 모름",
+          "refs": [
+            "XP-8"
+          ]
+        },
+        "alignment": "blank",
+        "note": "원문은 보낸 결정을 취소할 수 있는지 말하지 않습니다.",
+        "refs": [
+          "OPEN-6"
+        ]
+      }
+    ]
+  },
+  "rounds": [
+    {
+      "number": 1,
+      "asked_version": 4,
+      "version": 5,
+      "source": "SRC-3",
+      "asked": [
+        {
+          "pictured": [
+            "LINE-2",
+            "MOVE-2",
+            "PART-14",
+            "SCR-1",
+            "STEP-2"
+          ],
+          "question": "OPEN-3"
+        },
+        {
+          "pictured": [
+            "LINE-3",
+            "PART-20",
+            "STEP-7"
+          ],
+          "question": "OPEN-5"
+        },
+        {
+          "pictured": [
+            "LINE-4",
+            "PART-6",
+            "SCR-6",
+            "STEP-4"
+          ],
+          "question": "OPEN-1"
+        }
+      ],
+      "answers": [
+        {
+          "id": "ANS-1",
+          "question": "OPEN-3",
+          "kind": "free",
+          "excerpts": [
+            "EX-30"
+          ]
+        },
+        {
+          "id": "ANS-2",
+          "question": "OPEN-5",
+          "kind": "no_answer",
+          "excerpts": [
+            "EX-31"
+          ]
+        },
+        {
+          "id": "ANS-3",
+          "question": "OPEN-1",
+          "kind": "free",
+          "excerpts": [
+            "EX-32"
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "answer": "ANS-1",
+          "decisions": [
+            "DEC-15"
+          ],
+          "items": [
+            "OPEN-3",
+            "MIS-3",
+            "OPEN-9",
+            "STEP-2",
+            "PART-14",
+            "MOVE-2",
+            "LINE-2",
+            "SCR-1",
+            "DATA-3",
+            "XP-4"
+          ],
+          "note": "명단 대조를 목록 위 번호 칸으로 정했다. 명단을 넣는 방법은 아직 묻지 않았다."
+        },
+        {
+          "answer": "ANS-3",
+          "decisions": [
+            "DEC-16"
+          ],
+          "items": [
+            "OPEN-1",
+            "MIS-1",
+            "STEP-4",
+            "PART-6",
+            "LINE-4",
+            "SCR-6",
+            "REC-2",
+            "ST-14",
+            "TR-12",
+            "TR-13",
+            "XP-3",
+            "OP-1"
+          ],
+          "note": "저장 실패 때 입력을 남기고 다시 신청하게 정했다."
+        }
+      ]
+    }
+  ]
+}

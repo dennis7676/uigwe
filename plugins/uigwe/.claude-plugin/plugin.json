@@ -1,0 +1,9 @@
+{
+  "name": "uigwe",
+  "version": "1.0.0",
+  "description": "Find the open decisions in a PRD and agree on them with the planner before a coding agent starts to build.",
+  "license": "MIT",
+  "author": {
+    "name": "dennis7676"
+  }
+}

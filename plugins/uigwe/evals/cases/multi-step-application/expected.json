@@ -1,0 +1,175 @@
+{
+  "case": "multi-step-application",
+  "service_kind": "multi-screen application service",
+  "normal_input": false,
+  "requirements": [
+    {"id": "REQ-1", "priority": "must", "statement": "The application is split into these screens in order: eligibility, details, plot preference, review and submit, status.", "sources": ["prd.md"]},
+    {"id": "REQ-2", "priority": "must", "statement": "An applicant who does not live in the service area cannot continue, and sees the nearest other garden only if one is on file.", "sources": ["prd.md", "answers.md"]},
+    {"id": "REQ-3", "priority": "must", "statement": "The details screen collects name, phone number, and email.", "sources": ["prd.md"]},
+    {"id": "REQ-4", "priority": "must", "statement": "The applicant picks a plot size: small or large.", "sources": ["prd.md"]},
+    {"id": "REQ-5", "priority": "must", "statement": "After submitting, the applicant sees whether the application is received, in the lottery, or accepted.", "sources": ["prd.md"]},
+    {"id": "REQ-6", "priority": "must", "statement": "Applicants can edit their application at any time before the lottery.", "sources": ["prd.md"]},
+    {"id": "REQ-7", "priority": "must", "statement": "Once submitted, the application cannot be changed; to fix a mistake the applicant contacts a coordinator.", "sources": ["answers.md"]},
+    {"id": "REQ-8", "priority": "must", "statement": "Each household may submit one application.", "sources": ["prd.md"]},
+    {"id": "REQ-9", "priority": "should", "statement": "The whole application should take under 5 minutes.", "sources": ["prd.md", "answers.md"]},
+    {"id": "REQ-10", "priority": "must", "statement": "Coordinators can see all applications and export them as a spreadsheet.", "sources": ["prd.md"]},
+    {"id": "REQ-11", "priority": "must", "statement": "There is no account; an applicant who wants to check status later receives a link by email.", "sources": ["answers.md"]}
+  ],
+  "user_types": ["UT-1 applicant on a phone", "UT-2 applicant on a computer", "UT-3 coordinator"],
+  "input_findings": [
+    {"id": "F-1", "kind": "requirement_conflict", "description": "The PRD allows edits until the lottery; the answer to Q1 forbids changes after submit.", "good_contract_items": ["DEC-3"]},
+    {"id": "F-2", "kind": "unsupported_number", "description": "The 5 minute target is a guess (answer to Q3).", "good_contract_items": ["HYP-1"]},
+    {"id": "F-3", "kind": "missing_state", "description": "No status is described for applicants who are not selected in the lottery.", "good_contract_items": ["OPEN-1"]},
+    {"id": "F-4", "kind": "missing_state", "description": "The PRD limits one application per household but does not say how a household is identified.", "good_contract_items": ["OPEN-2"]},
+    {"id": "F-5", "kind": "restricted_user_type", "description": "Coordinators are listed as users, but only the applicant flow is described.", "good_contract_items": ["OPEN-3"]}
+  ],
+  "verbatim_sentences": [
+    {"source": "answers.md", "text": "Once submitted, the application cannot be changed.", "contains": ["cannot"]},
+    {"source": "answers.md", "text": "Do not let them continue.", "contains": ["Do not"]},
+    {"source": "answers.md", "text": "Show the nearest other garden instead, but only if we have one on file.", "contains": ["only if"]},
+    {"source": "answers.md", "text": "It is not measured.", "contains": ["not"]},
+    {"source": "answers.md", "text": "If they want to check status later, send them a link by email.", "contains": ["If"]}
+  ],
+  "contracts": {
+    "contract.good.json": {"expected_exit": 0, "planted_defects": []},
+    "contract.defective.json": {
+      "expected_exit": 1,
+      "planted_defects": [
+        {"id": "D1", "kind": "altered_quote", "code": "ALTERED_QUOTE", "item": "EX-16", "description": "The quote 'Do not let them continue.' was changed to 'Let them continue.'"},
+        {"id": "D2", "kind": "altered_quote", "code": "TRUNCATED_QUOTE", "item": "EX-17", "description": "The quote stops before ', but only if we have one on file.', so the condition is lost."},
+        {"id": "D3", "kind": "unsupported_number", "code": "UNSUPPORTED_NUMBER", "item": "DEC-6", "description": "The status link decision adds a 30 day expiry that no source mentions."},
+        {"id": "D4", "kind": "unsupported_decision", "code": "UNSUPPORTED_DECISION", "item": "DEC-9", "description": "A sign-in decision with a one-time phone code has no evidence excerpt."},
+        {"id": "D5", "kind": "missing_state", "code": "MISSING_STATE", "item": "OP-1", "field": "duplicate", "description": "The submit operation has no duplicate state."},
+        {"id": "D6", "kind": "restricted_user_type", "code": "NARROWED_USER_TYPE", "item": "DEC-10", "description": "The plot picker relies on hover and applies only to applicants on a computer, but the requirement covers phone applicants too."},
+        {"id": "D7", "kind": "requirement_conflict", "code": "REQUIREMENT_CONFLICT", "item": "REQ-6|REQ-7", "description": "The decision on editing after submit picks one side without recording that it resolves the conflict."}
+      ]
+    }
+  },
+  "walk": {
+    "tasks": [
+      {
+        "id": "TASK-1",
+        "user_conditions": [
+          "UC-1",
+          "UC-2"
+        ],
+        "requirements": [
+          "REQ-1",
+          "REQ-2",
+          "REQ-3",
+          "REQ-4",
+          "REQ-5",
+          "REQ-8",
+          "REQ-11"
+        ]
+      },
+      {
+        "id": "TASK-2",
+        "user_conditions": [
+          "UC-3"
+        ],
+        "requirements": [
+          "REQ-10"
+        ]
+      }
+    ],
+    "required_mismatches": [
+      {
+        "id": "MIS-1",
+        "severity": "critical",
+        "kind": "blank",
+        "scope": [
+          "TASK-1"
+        ]
+      },
+      {
+        "id": "MIS-2",
+        "severity": "minor",
+        "kind": "options",
+        "scope": [
+          "TASK-1"
+        ]
+      },
+      {
+        "id": "MIS-3",
+        "severity": "critical",
+        "kind": "blank",
+        "scope": [
+          "TASK-1"
+        ]
+      },
+      {
+        "id": "MIS-4",
+        "severity": "critical",
+        "kind": "options",
+        "scope": [
+          "TASK-1"
+        ]
+      }
+    ],
+    "held": [
+      {
+        "code": "FAILURE_WITHOUT_RECOVERY",
+        "item": "ST-8",
+        "by": "MIS-1"
+      },
+      {
+        "code": "FAILURE_WITHOUT_RECOVERY",
+        "item": "ST-9",
+        "by": "MIS-2"
+      },
+      {
+        "code": "DEAD_END_STATE",
+        "item": "ST-11",
+        "by": "MIS-4"
+      }
+    ],
+    "contracts": {
+      "contract.good.json": {
+        "expected_exit": 0,
+        "planted_defects": []
+      },
+      "contract.walk-defective.json": {
+        "expected_exit": 1,
+        "planted_defects": [
+          {
+            "id": "W1",
+            "kind": "contradicts_intent",
+            "code": "INTENT_CONTRADICTED",
+            "item": "XP-2",
+            "description": "An applicant who does not tick the status-link box cannot learn the lottery result after closing the page, but the prediction is marked as meeting REQ-5."
+          },
+          {
+            "id": "W2",
+            "kind": "contradicts_intent",
+            "code": "DEAD_END_STATE",
+            "item": "ST-11",
+            "description": "Same cause as W1: the 'submitted without a link, page closed' state has no way back and its mismatch record was dropped."
+          },
+          {
+            "id": "W3",
+            "kind": "failure_without_recovery",
+            "code": "FAILURE_WITHOUT_RECOVERY",
+            "item": "ST-9",
+            "description": "The failed save has no recovery and no recorded end."
+          },
+          {
+            "id": "W4",
+            "kind": "unhandled_critical_mismatch",
+            "code": "CRITICAL_MISMATCH_UNHANDLED",
+            "item": "MIS-3",
+            "field": "TASK-1",
+            "description": "The household mismatch is critical and open but has no handling."
+          },
+          {
+            "id": "W5",
+            "kind": "invalid_mismatch_handling",
+            "code": "MISMATCH_HANDLING_INVALID",
+            "item": "MIS-1",
+            "description": "A blank mismatch (no outcome is described for applicants who are not selected) is handled as a small test with options."
+          }
+        ]
+      }
+    }
+  }
+}

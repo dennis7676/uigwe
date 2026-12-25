@@ -1,0 +1,14 @@
+{
+  "name": "uigwe-catalog",
+  "owner": {
+    "name": "dennis7676"
+  },
+  "description": "Find the open decisions in a PRD and agree on them with the planner before a coding agent starts to build.",
+  "plugins": [
+    {
+      "name": "uigwe",
+      "source": "./plugins/uigwe",
+      "description": "Find the open decisions in a PRD and agree on them with the planner before a coding agent starts to build."
+    }
+  ]
+}
