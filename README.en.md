@@ -2,15 +2,31 @@
 
 [한국어](README.md)
 
-User Intent Governs What's Engineered.
+**Before a coding agent builds your plan, Uigwe finds what the plan forgot to decide and asks you.**
 
-Run Uigwe before you hand a plan to a coding agent. The agent copies the planner's sentences word for word, finds what the plan leaves open, and asks a few questions at a time. You get one HTML page with pictures and questions, a verdict on which parts can be built now, a hand-off for the implementer and, after the build, a comparison with what was agreed. It is for planners and developers who want the agent to build what the planner meant.
+![Asking about a missing decision before the build](docs/overview.svg)
 
-The name is the Korean word uigwe (의궤, pronounced "wee-gweh"): the records in which the Joseon royal court set down, in writing and in pictures, how its ceremonies were prepared and carried out.
+## When to use it
+
+- You have a plan but are not sure it covers everything.
+- An agent once filled a gap on its own without asking you.
+- You want to know which parts can be built today.
+
+## Get started
+
+1. In a terminal on a computer with Claude Code, run two lines.
+
+<pre>claude plugin marketplace add dennis7676/uigwe
+claude plugin install uigwe@uigwe-catalog</pre>
+
+2. Open a new session, type `/uigwe:uigwe` and say: **"Check this plan before we build it"**
+3. You get one HTML page with pictures and questions. Answer them, and Uigwe tells you which parts can be built now and writes a hand-off for the implementer. After the build, it compares the result with what was agreed.
+
+The planner's sentences are copied word for word. The name is the Korean word uigwe (의궤, pronounced "wee-gweh"): the records in which the Joseon royal court set down, in writing and in pictures, how its ceremonies were prepared and carried out. It also stands for User Intent Governs What's Engineered.
 
 ## Try it in 30 seconds
 
-From the project root, run the example. It checks, judges and draws one made-up plan in a temporary folder and reads nothing else on your computer.
+You can look before you install. Download the repository and, from its root, run the example. It checks, judges and draws one made-up plan in a temporary folder and reads nothing else on your computer.
 
 ```sh
 tool=plugins/uigwe/scripts/main.py
@@ -58,6 +74,8 @@ The agent writes one JSON file, the contract. The scripts only check that file a
 
 ## Install
 
+The quickest way is the two lines in [Get started](#get-started). Below is how to use a downloaded copy.
+
 Clone or unzip the project on macOS or Linux. You need Python 3.9 or newer. No additional packages are required.
 
 For Claude Code, run these commands from the project root.
@@ -67,7 +85,9 @@ claude plugin marketplace add .
 claude plugin install uigwe@uigwe-catalog
 ```
 
-In a new session, enter `/uigwe:uigwe` and say "plan this PRD before building". Disable it from the plugins menu at any time.
+In a new session, enter `/uigwe:uigwe` and say "plan this PRD before building". The first run may ask to read the documents in the plugin folder. Allow it, because the rules for each step are there. With `claude -p`, which shows no prompt, pass the plugin folder to `--add-dir`.
+
+Disable it from the plugins menu at any time.
 
 Another coding agent can follow the same procedure. Ask it to read `plugins/uigwe/skills/uigwe/SKILL.md` and tell it where the `plugins/uigwe` folder is.
 
@@ -112,7 +132,8 @@ With Git, run `git pull --ff-only`. With a ZIP, unpack the new release into a ne
 - "can't open file" means the UIGWE folder is wrong. Set it to the `plugins/uigwe` folder.
 - `ALTERED_QUOTE` means a quote no longer matches the source file. Copy the sentence again.
 - INSUFFICIENT INPUT means the plan states nothing the service must do. Add it to the plan first.
-- For a path error, check that the folder exists. In a new terminal, set the tool variable from the example again.
+- "No folder is set yet" means setup has not run. Follow "Set up a folder" first.
+- "Folder not found" means the folder does not exist. Create it or choose another one. In a new terminal, set the tool variable from the example again.
 
 ## Learn more
 

@@ -30,6 +30,7 @@ This file gives the order of the steps, the command for each and the points wher
   ```
 
   Every command in this file uses `"$UIGWE/scripts/..."`, so it runs from any folder. If Python prints `can't open file` and exits `2`, `UIGWE` is wrong. That exit `2` is not the checker's "insufficient input".
+- **Permission to read.** The plugin folder is outside the project, so the first read of `docs/` may need the user's approval. If a read is denied, stop, name the plugin folder and ask the user to allow reading it. Do not continue with a shorter check of your own: the rules for each step are only in `docs/`.
 - **Demo.** When the user only wants to see what this does, run `python3 "$UIGWE/scripts/main.py" example` (`--lang ko` for Korean) and stop there.
 - **Working folder.** Run the commands from the project folder. The contract goes to `uigwe/contract.json` there unless the user names another path. If the user wants plans kept outside the project, ask for an existing folder, save it with `python3 "$UIGWE/scripts/main.py" setup --directory "<chosen folder>"`, read it back with `python3 "$UIGWE/scripts/main.py" config`, and run the commands from a subfolder of it named after the project.
 - **PRD location.** Keep the PRD and every answer file in the contract's folder or below it (for example `uigwe/prd.md`). If the PRD lives elsewhere, copy it unchanged next to the contract and quote the copy.

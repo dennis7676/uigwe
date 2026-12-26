@@ -1,7 +1,7 @@
 {
   "name": "uigwe",
-  "version": "1.0.0",
-  "description": "Find the open decisions in a PRD and agree on them with the planner before a coding agent starts to build.",
+  "version": "1.0.1",
+  "description": "Before a coding agent builds your plan, find what the plan forgot to decide and ask you about it.",
   "license": "MIT",
   "author": {
     "name": "dennis7676"

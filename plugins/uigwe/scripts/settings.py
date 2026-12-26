@@ -44,10 +44,12 @@ def load(directory=None):
     choice = directory if directory is not None else os.getenv(PREFIX + "_DIRECTORY", local.get("directory", str(Path.home() / defaults["directory"])))
     if not isinstance(choice, str) or not choice:
         raise ValueError("Choose a directory.")
-    folder = Path(choice).expanduser().resolve(strict=True)
+    folder = Path(choice).expanduser()
     if not folder.is_dir():
-        raise ValueError("Choose an existing directory.")
-    effective["directory"] = str(folder)
+        if directory is None and PREFIX + "_DIRECTORY" not in os.environ and "directory" not in local:
+            raise ValueError("No folder is set yet. Run setup --directory with an existing folder first.")
+        raise ValueError("Folder not found: %s. Create it or choose an existing one." % folder)
+    effective["directory"] = str(folder.resolve())
     return effective
 
 

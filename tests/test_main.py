@@ -65,6 +65,12 @@ class Settings(unittest.TestCase):
             self.assertIn("기록 검사: PASS", run_main("example", HOME=home)[1])
             self.assertIn("Record check: PASS", run_main("example", "--lang", "en", HOME=home)[1])
 
+    def test_config_before_setup_says_what_to_do(self):
+        with tempfile.TemporaryDirectory() as home:
+            code, _, err = run_main("config", HOME=home)
+            self.assertEqual(code, 1)
+            self.assertIn("Run setup --directory", err)
+
     def test_a_missing_folder_is_reported(self):
         with tempfile.TemporaryDirectory() as home:
             code, _, err = run_main("setup", "--directory", os.path.join(home, "absent"), HOME=home)
